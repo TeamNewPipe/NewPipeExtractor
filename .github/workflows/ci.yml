@@ -62,6 +62,12 @@ jobs:
             -Ddownloader=$downloader_type \
             -Dcom.google.protobuf.error_on_unsafe_pre22_gencode
 
+      - name: Check aggregated JavaDocs
+        run: |
+          ./gradlew aggregatedJavadocs \
+            -Dorg.gradle.welcome=never \
+            --stacktrace
+
       - name: Upload test reports when failure occurs
         uses: actions/upload-artifact@v7
         if: failure()
