@@ -47,7 +47,7 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle') }}
           restore-keys: ${{ runner.os }}-gradle
 
-        # See gradle file for difference between downloaders
+        # See DownloaderFactory for more info on downloader types.
       - name: Build and run Tests
         run: |
           downloader_type="${{ github.event.inputs.downloaderType || 'MOCK' }}"
