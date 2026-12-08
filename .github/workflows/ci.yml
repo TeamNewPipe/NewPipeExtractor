@@ -63,6 +63,7 @@ jobs:
             -Dcom.google.protobuf.error_on_unsafe_pre22_gencode
 
       - name: Check aggregated JavaDocs
+        if: always()
         run: |
           ./gradlew aggregatedJavadocs \
             -Dorg.gradle.welcome=never \
