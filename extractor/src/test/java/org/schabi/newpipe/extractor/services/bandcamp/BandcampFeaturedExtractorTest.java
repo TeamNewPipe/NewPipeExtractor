@@ -24,7 +24,7 @@ import java.util.List;
  * Tests for {@link BandcampFeaturedExtractor}
  */
 public class BandcampFeaturedExtractorTest extends DefaultSimpleExtractorTest<BandcampFeaturedExtractor>
-    implements BaseListExtractorTest {
+    implements BaseListExtractorTest, InitBandcampTest {
 
     @Override
     protected BandcampFeaturedExtractor createExtractor() throws Exception {
