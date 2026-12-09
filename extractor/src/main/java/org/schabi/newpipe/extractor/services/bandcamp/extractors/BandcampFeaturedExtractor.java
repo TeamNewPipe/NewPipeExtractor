@@ -19,9 +19,11 @@ import org.schabi.newpipe.extractor.playlist.PlaylistInfoItemsCollector;
 import javax.annotation.Nonnull;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 import static org.schabi.newpipe.extractor.services.bandcamp.extractors.BandcampExtractorHelper.BASE_API_URL;
+import static org.schabi.newpipe.extractor.services.bandcamp.extractors.BandcampExtractorHelper.getRandomCartClientIdCookie;
 
 public class BandcampFeaturedExtractor extends KioskExtractor<PlaylistInfoItem> {
 
@@ -42,9 +44,11 @@ public class BandcampFeaturedExtractor extends KioskExtractor<PlaylistInfoItem> 
     public void onFetchPage(@Nonnull final Downloader downloader)
             throws IOException, ExtractionException {
         try {
-            json = JsonParser.object().from(getDownloader().postWithContentTypeJson(
+            final Map<String, List<String>> headers = Map.of(
+                    "Cookie", List.of(getRandomCartClientIdCookie()));
+            json = JsonParser.object().from(downloader.postWithContentTypeJson(
                             FEATURED_API_URL,
-                            Collections.emptyMap(),
+                            headers,
                             "{\"platform\":\"\",\"version\":0}".getBytes(StandardCharsets.UTF_8))
                     .responseBody());
         } catch (final JsonParserException e) {
@@ -106,8 +110,10 @@ public class BandcampFeaturedExtractor extends KioskExtractor<PlaylistInfoItem> 
 
         final JsonObject response;
         try {
+            final Map<String, List<String>> headers = Map.of(
+                    "Cookie", List.of(getRandomCartClientIdCookie()));
             response = JsonParser.object().from(
-                    getDownloader().get(page.getUrl()).responseBody()
+                    getDownloader().get(page.getUrl(), headers).responseBody()
             );
         } catch (final JsonParserException e) {
             throw new ParsingException("Could not parse Bandcamp featured API response", e);
