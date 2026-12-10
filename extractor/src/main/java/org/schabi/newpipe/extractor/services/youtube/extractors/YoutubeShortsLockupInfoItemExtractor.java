@@ -97,25 +97,35 @@ class YoutubeShortsLockupInfoItemExtractor implements StreamInfoItemExtractor {
 
     @Override
     public long getViewCount() throws ParsingException {
-        final String viewCountText = shortsLockupViewModel.getObject("overlayMetadata")
-                        .getObject("secondaryText")
-                        .getString("content");
-        if (!isNullOrEmpty(viewCountText)) {
-            if (viewCountText.contains("✪")) {
-                // If secondary text content contains ✪, this short should be a members first or a
-                // members only one, we can't extract its view count in this case
-                return -1;
-            }
+        final JsonObject overlayMetadata = shortsLockupViewModel.getObject("overlayMetadata");
+        String viewCountText = overlayMetadata.getObject("secondRow")
+                .getArray("metadataParts")
+                .getObject(0)
+                .getObject("text")
+                .getString("content");
 
-            // This approach is language dependent
-            if (viewCountText.toLowerCase().contains("no views")) {
-                return 0;
-            }
-
-            return Utils.mixedNumberWordToLong(viewCountText);
+        if (isNullOrEmpty(viewCountText)) {
+            // Old structure being removed
+            viewCountText = overlayMetadata.getObject("secondaryText")
+                    .getString("content");
         }
 
-        throw new ParsingException("Could not get short view count");
+        if (isNullOrEmpty(viewCountText)) {
+            throw new ParsingException("Could not get short view count");
+        }
+
+        if (viewCountText.contains("✪")) {
+            // If secondary text content contains ✪, this short should be a members first or a
+            // members only one, we can't extract its view count in this case
+            return -1;
+        }
+
+        // This approach is language dependent
+        if (viewCountText.toLowerCase().contains("no views")) {
+            return 0;
+        }
+
+        return Utils.mixedNumberWordToLong(viewCountText);
     }
 
     @Override
