@@ -71,6 +71,7 @@ import org.schabi.newpipe.extractor.services.youtube.YoutubeMetaInfoHelper;
 import org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper;
 import org.schabi.newpipe.extractor.services.youtube.YoutubeStreamHelper;
 import org.schabi.newpipe.extractor.services.youtube.linkHandler.YoutubeChannelLinkHandlerFactory;
+import org.schabi.newpipe.extractor.services.youtube.linkHandler.YoutubeStreamLinkHandlerFactory;
 import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.DeliveryMethod;
 import org.schabi.newpipe.extractor.stream.Description;
@@ -122,6 +123,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     private static final String TITLE = "title";
 
     private JsonObject playerResponse;
+    private String resolvedVideoId;
     private JsonObject nextResponse;
 
     @Nullable
@@ -826,19 +828,32 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     @Override
     public void onFetchPage(@Nonnull final Downloader downloader)
             throws IOException, ExtractionException {
-        final String videoId = getId();
+        resolvedVideoId = getId();
 
         final Localization localization = getExtractorLocalization();
         final ContentCountry contentCountry = getExtractorContentCountry();
 
-        fetchVisionOsClient(localization, contentCountry, videoId);
+        // some YouTube Music video are redirected to the canonical URL,
+        // so we need to resolve the video ID from the canonical URL
+        if (getOriginalUrl().contains("music.youtube.com/")) {
+            final String html = downloader.get(getOriginalUrl(), localization).responseBody();
+            try {
+                final String canonicalUrl = Parser.matchGroup1(
+                        "<link rel=\"canonical\" href=\"([^\"]+)\"", html);
+                resolvedVideoId = YoutubeStreamLinkHandlerFactory.getInstance().getId(canonicalUrl);
+            } catch (final ParsingException | UnsupportedOperationException ignored) {
+                // not all YouTube Music videos have a canonical URL
+            }
+        }
+
+        fetchVisionOsClient(localization, contentCountry, resolvedVideoId);
         setStreamType();
 
-        fetchWebClientMetadataAndSetThumbnails(localization, contentCountry, videoId);
+        fetchWebClientMetadataAndSetThumbnails(localization, contentCountry, resolvedVideoId);
 
         final byte[] nextBody = JsonWriter.string(
                 prepareDesktopJsonBuilder(localization, contentCountry)
-                        .value(VIDEO_ID, videoId)
+                        .value(VIDEO_ID, resolvedVideoId)
                         .value(CONTENT_CHECK_OK, true)
                         .value(RACY_CHECK_OK, true)
                         .done())
@@ -1069,13 +1084,12 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             final java.util.function.Function<ItagInfo, T> streamBuilderHelper,
             final String streamTypeExceptionMessage) throws ParsingException {
         try {
-            final String videoId = getId();
             final List<T> streamList = new ArrayList<>();
 
             java.util.stream.Stream.of(
                     new Pair<>(visionOsStreamingData, new Pair<>(visionOsCpn, (String) null)))
                     .flatMap(pair -> getStreamsFromStreamingDataKey(
-                            videoId,
+                            resolvedVideoId,
                             pair.getFirst(),
                             streamingDataKey,
                             itagTypeWanted,
