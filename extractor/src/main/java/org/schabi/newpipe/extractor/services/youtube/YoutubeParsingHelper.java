@@ -22,6 +22,9 @@ package org.schabi.newpipe.extractor.services.youtube;
 
 import static org.schabi.newpipe.extractor.NewPipe.getDownloader;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.DESKTOP_CLIENT_PLATFORM;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_CLIENT_VERSION;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_DEVICE_MODEL;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_USER_AGENT_VERSION;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.VISIONOS_CLIENT_VERSION;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.VISIONOS_DEVICE_MODEL;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.VISIONOS_USER_AGENT_VERSION;
@@ -1095,6 +1098,24 @@ public final class YoutubeParsingHelper {
                 + " like Mac OS X; "
                 + (localization != null ? localization : Localization.DEFAULT).getCountryCode()
                 + ")";
+    }
+
+    /**
+     * Get the user-agent string used as the user-agent for InnerTube requests with the
+     * {@code IOS_PRODUCER} client.
+     *
+     * <p>
+     * Unlike the one of the visionOS client, it contains no country code, like the user-agent
+     * yt-dlp uses for this client.
+     * </p>
+     *
+     * @return the user-agent used for InnerTube requests with the {@code IOS_PRODUCER} client
+     */
+    @Nonnull
+    public static String getIosProducerUserAgent() {
+        return "com.google.ios.youtubeproducer/" + IOS_PRODUCER_CLIENT_VERSION + " ("
+                + IOS_PRODUCER_DEVICE_MODEL + "; U; CPU iOS " + IOS_PRODUCER_USER_AGENT_VERSION
+                + " like Mac OS X;)";
     }
 
     /**

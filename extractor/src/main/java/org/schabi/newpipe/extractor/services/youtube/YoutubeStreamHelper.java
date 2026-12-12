@@ -25,6 +25,7 @@ import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.YOUTUBEI_V1_URL;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.generateTParameter;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getClientVersion;
+import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getIosProducerUserAgent;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getValidJsonResponseBody;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getVisionOsUserAgent;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getYouTubeHeaders;
@@ -75,12 +76,32 @@ public final class YoutubeStreamHelper {
                                                        @Nonnull final String videoId,
                                                        @Nonnull final String cpn)
             throws IOException, ExtractionException {
-        final InnertubeClientRequestInfo innertubeClientRequestInfo =
-                InnertubeClientRequestInfo.ofVisionOsClient();
+        return getAppleClientPlayerResponse(InnertubeClientRequestInfo.ofVisionOsClient(),
+                getVisionOsUserAgent(localization), contentCountry, localization, videoId, cpn);
+    }
 
-        final Map<String, List<String>> headers = Map.of("User-Agent",
-                List.of(getVisionOsUserAgent(localization)), "X-Goog-Api-Format-Version",
-                List.of("2"));
+    /**
+     * Get the player response of the {@code IOS_PRODUCER} client, which serves videos made for
+     * kids without requiring a poToken.
+     */
+    public static JsonObject getIosProducerPlayerResponse(
+            @Nonnull final ContentCountry contentCountry,
+            @Nonnull final Localization localization,
+            @Nonnull final String videoId,
+            @Nonnull final String cpn) throws IOException, ExtractionException {
+        return getAppleClientPlayerResponse(InnertubeClientRequestInfo.ofIosProducerClient(),
+                getIosProducerUserAgent(), contentCountry, localization, videoId, cpn);
+    }
+
+    private static JsonObject getAppleClientPlayerResponse(
+            @Nonnull final InnertubeClientRequestInfo innertubeClientRequestInfo,
+            @Nonnull final String userAgent,
+            @Nonnull final ContentCountry contentCountry,
+            @Nonnull final Localization localization,
+            @Nonnull final String videoId,
+            @Nonnull final String cpn) throws IOException, ExtractionException {
+        final Map<String, List<String>> headers = Map.of("User-Agent", List.of(userAgent),
+                "X-Goog-Api-Format-Version", List.of("2"));
 
         // We must always pass a valid visitorData to get valid player responses, which needs to be
         // got from YouTube

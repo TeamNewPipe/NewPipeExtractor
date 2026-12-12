@@ -43,4 +43,18 @@ final class ClientsConstants {
     // See https://theapplewiki.com/wiki/Firmware/Apple_Vision/26.x
     static final String VISIONOS_VERSION = "26.6.0.23O770";
     static final String VISIONOS_USER_AGENT_VERSION = "26_6_0";
+
+    // IOS_PRODUCER client fields
+    // This client serves videos made for kids, which the VISIONOS client answers as unplayable,
+    // and needs neither a poToken nor the JavaScript player; it only returns H.264 and AAC
+    // streams
+    // The values are the ones of the ios_producer client of yt-dlp, see
+    // https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_base.py
+
+    static final String IOS_PRODUCER_CLIENT_ID = "92";
+    static final String IOS_PRODUCER_CLIENT_NAME = "IOS_PRODUCER";
+    static final String IOS_PRODUCER_CLIENT_VERSION = "0.147.945";
+    static final String IOS_PRODUCER_DEVICE_MODEL = "iPhone16,2";
+    static final String IOS_PRODUCER_OS_VERSION = "18.3.2.22D82";
+    static final String IOS_PRODUCER_USER_AGENT_VERSION = "18_3_2";
 }

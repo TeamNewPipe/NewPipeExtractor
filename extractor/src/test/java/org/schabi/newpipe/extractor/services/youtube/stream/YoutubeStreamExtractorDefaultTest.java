@@ -212,7 +212,6 @@ public class YoutubeStreamExtractorDefaultTest {
         // @formatter:on
     }
 
-    @Disabled("Broken, as we cannot extract videos made for kids for now and this is one of them")
     public static class RatingsDisabledTest extends DefaultStreamExtractorTest
         implements InitYoutubeTest {
         private static final String ID = "it3OtbTxQk0";
@@ -243,6 +242,10 @@ public class YoutubeStreamExtractorDefaultTest {
         @Nullable @Override public String expectedTextualUploadDate() { return "2023-01-13T13:53:57-08:00"; }
         @Override public long expectedLikeCountAtLeast() { return -1; }
         @Override public long expectedDislikeCountAtLeast() { return -1; }
+        // This video is made for kids, so it is extracted with the IOS_PRODUCER client, which
+        // returns neither captions nor storyboards
+        @Override public boolean expectedHasSubtitles() { return false; }
+        @Override public boolean expectedHasFrames() { return false; }
         @Override public String expectedLicence() { return YOUTUBE_LICENCE; }
         @Override public String expectedCategory() { return "Education"; }
         // @formatter:on

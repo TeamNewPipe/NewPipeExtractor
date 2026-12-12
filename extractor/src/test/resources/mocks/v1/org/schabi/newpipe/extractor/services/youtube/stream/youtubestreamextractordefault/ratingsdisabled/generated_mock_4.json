@@ -1,7 +1,7 @@
 {
   "request": {
     "httpMethod": "GET",
-    "url": "https://www.youtube.com/sw.js",
+    "url": "https://www.youtube.com/sw.js_data",
     "headers": {
       "Referer": [
         "https://www.youtube.com"
@@ -35,31 +35,31 @@
         "h3\u003d\":443\"; ma\u003d2592000,h3-29\u003d\":443\"; ma\u003d2592000"
       ],
       "cache-control": [
-        "private, max-age\u003d0"
+        "no-cache, no-store, max-age\u003d0, must-revalidate"
+      ],
+      "content-disposition": [
+        "attachment; filename\u003d\"response.bin\"; filename*\u003dUTF-8\u0027\u0027response.bin"
       ],
       "content-security-policy": [
         "script-src \u0027unsafe-eval\u0027 \u0027self\u0027 \u0027unsafe-inline\u0027 https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.youtube.com https://*.google.com https://*.gstatic.com https://youtube.com https://www.youtube.com https://google.com https://*.doubleclick.net https://*.googleapis.com https://www.googleadservices.com https://tpc.googlesyndication.com https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://www-onepick-opensocial.googleusercontent.com;report-uri https://csp.withgoogle.com/csp/youtube_main/allowlist",
-        "require-trusted-types-for \u0027script\u0027",
-        "base-uri \u0027self\u0027;object-src \u0027none\u0027;script-src \u0027nonce-jUux_nmuxtesSRTlrbjpWg\u0027 \u0027unsafe-inline\u0027 \u0027strict-dynamic\u0027 https: http: \u0027unsafe-eval\u0027;report-uri https://csp.withgoogle.com/csp/youtube_main/strict"
+        "require-trusted-types-for \u0027script\u0027"
       ],
       "content-type": [
-        "text/javascript; charset\u003dutf-8"
+        "application/json; charset\u003dutf-8"
       ],
       "cross-origin-opener-policy": [
         "same-origin; report-to\u003d\"youtube_main\""
       ],
       "date": [
-        "Sun, 07 Jun 2026 21:45:52 GMT"
-      ],
-      "document-policy": [
-        "include-js-call-stacks-in-crash-reports"
+        "Sat, 12 Dec 2026 02:25:26 GMT"
       ],
       "expires": [
-        "Sun, 07 Jun 2026 21:45:52 GMT"
+        "Mon, 01 Jan 1990 00:00:00 GMT"
       ],
       "origin-trial": [
         "AmhMBR6zCLzDDxpW+HfpP67BqwIknWnyMOXOQGfzYswFmJe+fgaI6XZgAzcxOrzNtP7hEDsOo1jdjFnVr2IdxQ4AAAB4eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJXZWJWaWV3WFJlcXVlc3RlZFdpdGhEZXByZWNhdGlvbiIsImV4cGlyeSI6MTc1ODA2NzE5OSwiaXNTdWJkb21haW4iOnRydWV9",
-        "AiDEBptUfVeO93q48VdVMe/ubupazdAl8AaHP+NBzdnW8quUcHdzJUyGSfrmtpKJu7EOvwRp9ug2rEo3XU+WMAMAAAB2eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJEZXZpY2VCb3VuZFNlc3Npb25DcmVkZW50aWFsczIiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlfQ\u003d\u003d"
+        "AiDEBptUfVeO93q48VdVMe/ubupazdAl8AaHP+NBzdnW8quUcHdzJUyGSfrmtpKJu7EOvwRp9ug2rEo3XU+WMAMAAAB2eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJEZXZpY2VCb3VuZFNlc3Npb25DcmVkZW50aWFsczIiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlfQ\u003d\u003d",
+        "Ao9lPbOYlYWEB+SVHe5mV2bIoTe0cN+xJ2b6VhNakYPBFQ5MGU1Eg+nxeSLMbqnFlr2xj72d2bsU3ei2gfOpKg8AAABreyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJDb25uZWN0aW9uQWxsb3dsaXN0IiwiZXhwaXJ5IjoxNzg4ODI1NjAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0\u003d"
       ],
       "p3p": [
         "CP\u003d\"This is not a P3P policy! See http://support.google.com/accounts/answer/151657?hl\u003den-GB for more info.\""
@@ -67,19 +67,22 @@
       "permissions-policy": [
         "ch-ua-arch\u003d*, ch-ua-bitness\u003d*, ch-ua-full-version\u003d*, ch-ua-full-version-list\u003d*, ch-ua-model\u003d*, ch-ua-wow64\u003d*, ch-ua-form-factors\u003d*, ch-ua-platform\u003d*, ch-ua-platform-version\u003d*"
       ],
+      "pragma": [
+        "no-cache"
+      ],
       "report-to": [
         "{\"group\":\"youtube_main\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/youtube_main\"}]}"
-      ],
-      "reporting-endpoints": [
-        "crash-reporting\u003d\"/web-reports?context\u003deJwNyH9I1Hccx3G_PivEc9597_v9fj7vL8YaFazVzs5CYW7R5rYImybEoHLN0m4R2F3ZedPsF9EabUsSirKW2JDUYsIKgpLKBSXUaeWILLL2owjLGnNj6jTa948HrxfP9K7JMxdHjc_erDK-WxQ3_j0RN37sjBuf3K42ht5IGKXTE0blwxqjKbA8tebPdErn-Pil0MdQsY-zrT46T_sYeOIjtzqDC42v0XYuk5LuTBo8L15mkrfATyLix5fwc2Svn5xDfvQ1PxdmBug7GuD-SID6XJPvPzUZKDMpWmeydavJbk9BvcmlkyZZHSZTB01-HzXZkh_kVWGQotIgT2JB3u3zfpbFqWkWoVyL0aUW6TGLxzsttrRaLOq3ODBsMTFusTHD5lvbpkTblMdttjfadDTb3GyxGeq2iSZtTvXbbLhncyzF4SPlMEMcbmQ51E5zKFjm0L7H4advHIyDDj09DufuOqT-5nDeVIzPVazJUaxaokgrVhz37K9QJCsVI5sVdbWKtl2KBbsVHW2KA92KhX8oGgcVWWOKf1I1XW9pktmaOQs1Zwo0KYWasRrNVxc1aZc00Z81Dy5r7l3RtFzXDPZq4nc0G-5r8h9qVv2qKXjk7VNNg2f4uaZvWPPyb82-Ua95jP80z8Y1ryYJX6cJH6QLH_uFpSL05gjBd4TufMF9T6gtEuo925YJzcuF91cIXZ7kauHziGDFhJQ64ZEnsVdo8KxuEjb94DXPphYho13I9CQ7hZXXhc09QkmvcNUzcVvYd0do6hfyBwT1QOgYEvhLeH1MqJsQPsTl8CSXrikuO_wu12a5XJztsuJtl9QlLkFf2v6eQ7emBA6PnDCmh2pj1fHq8kj2l5Hy0BdVsWg8FImuDVVUrY-vr1hTWTYvPC8vnBeenx3OLdsY_h99zeC0\""
       ],
       "server": [
         "ESF"
       ],
       "set-cookie": [
-        "__Secure-YENID\u003d16.YTE\u003dTrewqb-sswZUjV3x9-Jca9NSkyijbnEGI4X1IRmRxzIxNVAzRPl6jTqHxSatNC4TOmrXPOiX360kx4x8ZaBBXdgAqNp-6xNht6zmF8CiCziLLlT3j7aF4DVGEWj-WCmQBjfs3GbAMSaZ2Tjx-StFrOeKuWzhPg8-FnEkjN_hk7XCjzNhNqNOmHySkzB8udVTW-YfC7mpthyJxvokrESs4WBwwo-FKfOPkFBO__Bj96ycp8tea2-P-drJzlkxwOqwlk4RJCZ49Os4yEGnWK8YQjTS12a_EPuXBgWkkZmotuztOsU-JbHvNgAL4ocSzfcF4mmwVyDVu38hYsR8xsLctw; expires\u003dWed, 07-Jul-2027 21:45:51 GMT; path\u003d/; domain\u003d.youtube.com; Secure; HttpOnly; SameSite\u003dlax",
-        "YSC\u003d53QtZtbcRPI; Domain\u003d.youtube.com; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone",
-        "VISITOR_INFO1_LIVE\u003d; Domain\u003d.youtube.com; Expires\u003dMon, 11-Sep-2023 21:45:52 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone"
+        "__Secure-YNID\u003dCtoBCAUSjAEBDB6PDEJe51Ovgj3T4A2bZrgz42c71nXkqzgFYRU2eCsqM0JxFb6rwoxPa6lp4i-nvGoOL9jBAqhhA4vmftB0NL6FhkR9vtInt96X544GDf8OUGvGIaPuXVpZwhleI9yGHEHioiBB0nC1j3MvjxFZ2x-LqwQBRVgl2qRIS573-KiXjWfzUT1GDCWTpygFMkUBHFj1assK5M9jnFyWAV5bkD5SKWyd-Z_evgWiiosT90k6WNbHA4hxBH4Pjjl1XC1L1VvColdZws2U4vIVrsp__XApuQI; expires\u003dThu, 10-Jun-2027 02:25:26 GMT; path\u003d/; domain\u003d.youtube.com; Secure; HttpOnly; SameSite\u003dnone",
+        "YSC\u003dorM9IZsqon4; Domain\u003d.youtube.com; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone",
+        "__Secure-ROLLOUT_TOKEN\u003dCMPCg8rnsK2GOBC-u5Gs6MyYAxi-u5Gs6MyYAw%3D%3D; Domain\u003dyoutube.com; Expires\u003dThu, 10-Jun-2027 02:25:26 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone; Partitioned",
+        "__Secure-YEC\u003d; Domain\u003d.youtube.com; Expires\u003dSun, 17-Mar-2024 02:25:26 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dlax",
+        "VISITOR_INFO1_LIVE\u003dtEdsaK-nyBo; Domain\u003d.youtube.com; Expires\u003dThu, 10-Jun-2027 02:25:26 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone",
+        "VISITOR_PRIVACY_METADATA\u003dCgJBVRIEGgAgKw%3D%3D; Domain\u003d.youtube.com; Expires\u003dThu, 10-Jun-2027 02:25:26 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone"
       ],
       "strict-transport-security": [
         "max-age\u003d31536000"
@@ -97,7 +100,7 @@
         "0"
       ]
     },
-    "responseBody": "\n  self.addEventListener(\u0027install\u0027, event \u003d\u003e {\n    event.waitUntil(self.skipWaiting());\n  });\n  self.addEventListener(\u0027activate\u0027, event \u003d\u003e {\n    event.waitUntil(\n      self.clients.claim().then(() \u003d\u003e self.registration.unregister()));\n  });\n  ",
-    "latestUrl": "https://www.youtube.com/sw.js"
+    "responseBody": ")]}\u0027\n\n[[\"yt.sw.adr\",null,[[[\"en-GB\",\"AU\",null,\"127.0.0.1\",null,null,null,null,null,null,null,\"\",\"\",\"Cgt0RWRzYUstbnlCbyiW4fLYBjIKCgJBVRIEGgAgK0gBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERFSmU1MU92Z2ozVDRBMmJacmd6NDJjNzFuWGtxemdGWVJVMmVDc3FNMEp4RmI2cndveFBhNmxwNGktbnZHb09MOWpCQXFoaEE0dm1mdEIwTkw2RmhrUjl2dEludDk2WDU0NEdEZjhPVUd2R0lhUHVYVnBad2hsZUk5eUdIRUhpb2lCQjBuQzFqM012anhGWjJ4LUxxd1FCUlZnbDJxUklTNTczLUtpWGpXZnpVVDFHRENXVHB5Z0ZNa1VCSEZqMWFzc0s1TTlqbkZ5V0FWNWJrRDVTS1d5ZC1aX2V2Z1dpaW9zVDkwazZXTmJIQTRoeEJINFBqamwxWEMxTDFWdkNvbGRad3MyVTR2SVZyc3BfX1hBcHVRSQ%3D%3D\",\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0,gzip(gfe)\",1,\"2.20261210.10.00\",\"Windows\",\"10.0\",null,null,null,\"https://www.youtube.com/sw.js_data\",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,null,null,null,0,{\"62\":[null,null,null,null,null,\"CJbh8tgGEMn2gBMQyvuAExC_ntMcEMGP0BwQ1IfSHBDJldMcEOLUrgUQvbauBRCO5NEcEKL-0RwQy9GxBRCYjbgiELjkzhwQ2vfOHBCHrM4cEOS60xwQ04rTHBCfz4ATEMzfrgUQzdGxBRDe0NMcEN68zhwQgc3OHBCZjbEFELXA0xwQ9quwBRCCj88cEL7X0xwQ18PTHBCv3NMcEOvq0xwQ9ZXTHBC6jLgiEK7WzxwQuISBExDQ19McEI_70xwQ8bTQHBDTpNIcEL6KsAUQ8eLTHBDSvdAcEJav0hwQ9dXOHBDJ1NMcEJmv0hwQjsvSHBCDltMcENbS0xwQx9LTHBDF1dMcEM_P0xwQyMbTHBCV2tMcEJy-0xwQ187THBCW8NMcEO380xwQ3LLTHBCkvNMcEOHn0xwQz9HTHBCV0tMcEKXb0xwQibDOHBD_vNIcENrH0hwQs5DPHBC23tEcEKyR0RwQvfjSHBDV4tMcEMSt0hwQsZjTHBC7_NIcEKSt0xwQzpDTHBCh-NAcEPb30RwQnfPTHBCWh9EcELeGzxwQiPnSHBC24K4FEPHu0xwQxdrSHBDPlYETKpgBQ0FNU2JCVnYtWnEtRExpVUVwUUNuUnU5OEFfY0ZOQUU4d1RwQk0wQmxRT1NBcU1Gbm9yZkNfQ3hFb2RNNWF3RWs4d0R0dVFHajVzRDFvTVBzNWtQMmRVRm55dkp1Z0d1V1BzbV9tbW1wZ1gxSjdZQ041c2M3OXNFWl85dDdlb0Z3TUVDMGFBRmpsMkVOd1dWSHdVZEJ3PT0wAA%3D%3D\"],\"87\":\"Firefox\",\"88\":\"153.0\",\"104\":\"ChxOemN4T0RJek9EQXlNVGMzT0RBMk9UazNNUT09EJbh8tgGGJbh8tgG\",\"108\":\"CMPCg8rnsK2GOBC-u5Gs6MyYAxi-u5Gs6MyYAw%3D%3D\"}],null,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,false],null,[null,null,null,null,null,null,true],[null,\"IhMIm7CRrOjMmAMVxYPYBR1rxTvt\"]],\"AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8\",null,null,\"\",\"QUlxb01IWXNzbFd1QllEMVNXWmdDUUlfbDBucnxBQnJ0NjlrbVhDa0g3R1MteHBsNkJXckh4dmRHX3Z3TW4zM21YWTBUWDVHNzV2Z2kwTnIybTlnUlQ1Y3ZQTHdlT19id2pVeXkzaWI5NG9DTmdXcVRMd09LM2tyd2ZJcmF1QU0\\u003d\",\"Cgt0RWRzYUstbnlCbyiW4fLYBjIKCgJBVRIEGgAgK0gBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERFSmU1MU92Z2ozVDRBMmJacmd6NDJjNzFuWGtxemdGWVJVMmVDc3FNMEp4RmI2cndveFBhNmxwNGktbnZHb09MOWpCQXFoaEE0dm1mdEIwTkw2RmhrUjl2dEludDk2WDU0NEdEZjhPVUd2R0lhUHVYVnBad2hsZUk5eUdIRUhpb2lCQjBuQzFqM012anhGWjJ4LUxxd1FCUlZnbDJxUklTNTczLUtpWGpXZnpVVDFHRENXVHB5Z0ZNa1VCSEZqMWFzc0s1TTlqbkZ5V0FWNWJrRDVTS1d5ZC1aX2V2Z1dpaW9zVDkwazZXTmJIQTRoeEJINFBqamwxWEMxTDFWdkNvbGRad3MyVTR2SVZyc3BfX1hBcHVRSQ%3D%3D\"],\"V3e2d60d0||\"]]",
+    "latestUrl": "https://www.youtube.com/sw.js_data"
   }
 }
