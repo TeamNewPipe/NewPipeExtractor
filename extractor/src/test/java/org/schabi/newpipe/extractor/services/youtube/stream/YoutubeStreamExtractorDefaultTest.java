@@ -687,7 +687,8 @@ public class YoutubeStreamExtractorDefaultTest {
                     }));
         }
     }
-        public static class YoutubeMusicRedirectTest extends DefaultSimpleExtractorTest<StreamExtractor>
+
+    public static class YoutubeMusicRedirectTest extends DefaultSimpleExtractorTest<StreamExtractor>
         implements InitYoutubeTest {
 
         @Override
