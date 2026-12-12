@@ -833,11 +833,17 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final Localization localization = getExtractorLocalization();
         final ContentCountry contentCountry = getExtractorContentCountry();
 
+        // some YouTube Music video are redirected to the canonical URL,
+        // so we need to resolve the video ID from the canonical URL
         if (getOriginalUrl().contains("music.youtube.com/")) {
             final String html = downloader.get(getOriginalUrl(), localization).responseBody();
-            final String canonicalUrl = Parser.matchGroup1(
-                    "<link rel=\"canonical\" href=\"([^\"]+)\"", html);
-            resolvedVideoId = YoutubeStreamLinkHandlerFactory.getInstance().getId(canonicalUrl);
+            try {
+                final String canonicalUrl = Parser.matchGroup1(
+                        "<link rel=\"canonical\" href=\"([^\"]+)\"", html);
+                resolvedVideoId = YoutubeStreamLinkHandlerFactory.getInstance().getId(canonicalUrl);
+            } catch (final ParsingException | UnsupportedOperationException ignored) {
+                // not all YouTube Music videos have a canonical URL
+            }
         }
 
         fetchVisionOsClient(localization, contentCountry, resolvedVideoId);
