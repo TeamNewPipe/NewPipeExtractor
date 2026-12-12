@@ -833,20 +833,33 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final Localization localization = getExtractorLocalization();
         final ContentCountry contentCountry = getExtractorContentCountry();
 
-        // some YouTube Music video are redirected to the canonical URL,
-        // so we need to resolve the video ID from the canonical URL
-        if (getOriginalUrl().contains("music.youtube.com/")) {
-            final String html = downloader.get(getOriginalUrl(), localization).responseBody();
+               // Some YouTube Music videos are redirected to the canonical URL.
+        try {
+            fetchVisionOsClient(localization, contentCountry, resolvedVideoId);
+        } catch (final ContentNotAvailableException e) {
+            if (!getOriginalUrl().contains("music.youtube.com/")) {
+                throw e;
+            }
+
             try {
+                final String html = downloader.get(
+                        getOriginalUrl(), localization).responseBody();
                 final String canonicalUrl = Parser.matchGroup1(
                         "<link rel=\"canonical\" href=\"([^\"]+)\"", html);
-                resolvedVideoId = YoutubeStreamLinkHandlerFactory.getInstance().getId(canonicalUrl);
-            } catch (final ParsingException | UnsupportedOperationException ignored) {
-                // not all YouTube Music videos have a canonical URL
+                final String canonicalVideoId =
+                        YoutubeStreamLinkHandlerFactory.getInstance().getId(canonicalUrl);
+
+                if (canonicalVideoId.equals(resolvedVideoId)) {
+                    throw e;
+                }
+
+                resolvedVideoId = canonicalVideoId;
+                fetchVisionOsClient(localization, contentCountry, resolvedVideoId);
+            } catch (final ParsingException | UnsupportedOperationException | IOException ignored) {
+                throw e;
             }
         }
 
-        fetchVisionOsClient(localization, contentCountry, resolvedVideoId);
         setStreamType();
 
         fetchWebClientMetadataAndSetThumbnails(localization, contentCountry, resolvedVideoId);
