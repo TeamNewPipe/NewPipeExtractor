@@ -43,4 +43,14 @@ final class ClientsConstants {
     // See https://theapplewiki.com/wiki/Firmware/Apple_Vision/26.x
     static final String VISIONOS_VERSION = "26.6.0.23O770";
     static final String VISIONOS_USER_AGENT_VERSION = "26_6_0";
+
+    // YouTube Studio for iOS, see yt-dlp's ios_producer profile in extractor/youtube/_base.py
+    static final String IOS_PRODUCER_CLIENT_ID = "92";
+    static final String IOS_PRODUCER_CLIENT_NAME = "IOS_PRODUCER";
+    static final String IOS_PRODUCER_CLIENT_VERSION = "0.147.945";
+    static final String IOS_PRODUCER_DEVICE_MODEL = "iPhone16,2";
+    static final String IOS_PRODUCER_OS_VERSION = "18.3.2.22D82";
+    static final String IOS_PRODUCER_USER_AGENT = "com.google.ios.youtubeproducer/"
+            + IOS_PRODUCER_CLIENT_VERSION + " (" + IOS_PRODUCER_DEVICE_MODEL
+            + "; U; CPU iOS 18_3_2 like Mac OS X;)";
 }
