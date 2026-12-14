@@ -116,6 +116,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             = "playerCaptionsTracklistRenderer";
     private static final String CAPTIONS = "captions";
     private static final String PLAYABILITY_STATUS = "playabilityStatus";
+    private static final String REASON = "reason";
     private static final String THUMBNAIL = "thumbnail";
     private static final String THUMBNAILS = "thumbnails";
     private static final String VIDEO_DETAILS = "videoDetails";
@@ -810,7 +811,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         try {
             return getTextFromObject(playerResponse.getObject(PLAYABILITY_STATUS)
                     .getObject("errorScreen").getObject("playerErrorMessageRenderer")
-                    .getObject("reason"));
+                    .getObject(REASON));
         } catch (final NullPointerException e) {
             return null; // No error message
         }
@@ -870,7 +871,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             return;
         }
 
-        final String reason = playabilityStatus.getString("reason");
+        final String reason = playabilityStatus.getString(REASON);
         final boolean loginRequired = status.equalsIgnoreCase("login_required");
         if (loginRequired && isAgeRestricted(playabilityStatus)) {
             throw new AgeRestrictedContentException(
@@ -924,7 +925,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     }
 
     private static boolean isAgeRestricted(@Nonnull final JsonObject playabilityStatus) {
-        final String reason = playabilityStatus.getString("reason", "");
+        final String reason = playabilityStatus.getString(REASON, "");
         return playabilityStatus.getInt("desktopLegacyAgeGateReason") == 1
                 || reason.contains("inappropriate for some users")
                 || reason.contains("Sign in to confirm your age");
