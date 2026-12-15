@@ -75,12 +75,34 @@ public final class YoutubeStreamHelper {
                                                        @Nonnull final String videoId,
                                                        @Nonnull final String cpn)
             throws IOException, ExtractionException {
-        final InnertubeClientRequestInfo innertubeClientRequestInfo =
-                InnertubeClientRequestInfo.ofVisionOsClient();
+        return getMobilePlayerResponse(InnertubeClientRequestInfo.ofVisionOsClient(),
+                getVisionOsUserAgent(localization), contentCountry, localization, videoId, cpn);
+    }
 
-        final Map<String, List<String>> headers = Map.of("User-Agent",
-                List.of(getVisionOsUserAgent(localization)), "X-Goog-Api-Format-Version",
-                List.of("2"));
+    /**
+     * Fetch the YouTube Studio player response for videos unavailable on visionOS.
+     */
+    @Nonnull
+    public static JsonObject getIosProducerPlayerResponse(
+            @Nonnull final ContentCountry contentCountry,
+            @Nonnull final Localization localization,
+            @Nonnull final String videoId,
+            @Nonnull final String cpn) throws IOException, ExtractionException {
+        return getMobilePlayerResponse(InnertubeClientRequestInfo.ofIosProducerClient(),
+                ClientsConstants.IOS_PRODUCER_USER_AGENT, contentCountry, localization, videoId,
+                cpn);
+    }
+
+    @Nonnull
+    private static JsonObject getMobilePlayerResponse(
+            @Nonnull final InnertubeClientRequestInfo innertubeClientRequestInfo,
+            @Nonnull final String userAgent,
+            @Nonnull final ContentCountry contentCountry,
+            @Nonnull final Localization localization,
+            @Nonnull final String videoId,
+            @Nonnull final String cpn) throws IOException, ExtractionException {
+        final Map<String, List<String>> headers = Map.of("User-Agent", List.of(userAgent),
+                "X-Goog-Api-Format-Version", List.of("2"));
 
         // We must always pass a valid visitorData to get valid player responses, which needs to be
         // got from YouTube

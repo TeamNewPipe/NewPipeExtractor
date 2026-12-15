@@ -32,6 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.schabi.newpipe.extractor.InitNewPipeTest;
 import org.schabi.newpipe.extractor.MetaInfo;
 import org.schabi.newpipe.extractor.StreamingService;
+import org.schabi.newpipe.extractor.exceptions.AgeRestrictedContentException;
 import org.schabi.newpipe.extractor.exceptions.GeographicRestrictionException;
 import org.schabi.newpipe.extractor.exceptions.PaidContentException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
@@ -75,8 +76,17 @@ public class YoutubeStreamExtractorDefaultTest {
             initNewPipe("restricted");
 
             final StreamExtractor extractor =
-                    YouTube.getStreamExtractor(BASE_URL + "_PL2HJKxnOM");
+                    YouTube.getStreamExtractor(BASE_URL + "sJL6WA-aGkQ");
             assertThrows(GeographicRestrictionException.class, extractor::fetchPage);
+        }
+
+        @Test
+        void ageRestrictedContent() throws Exception {
+            initNewPipe("ageRestricted");
+
+            final StreamExtractor extractor =
+                    YouTube.getStreamExtractor(BASE_URL + "rwcfPqbAx-0");
+            assertThrows(AgeRestrictedContentException.class, extractor::fetchPage);
         }
 
         @Test
@@ -212,7 +222,7 @@ public class YoutubeStreamExtractorDefaultTest {
         // @formatter:on
     }
 
-    @Disabled("Broken, as we cannot extract videos made for kids for now and this is one of them")
+    // Made for kids. VISIONOS returns UNPLAYABLE even though the video is public.
     public static class RatingsDisabledTest extends DefaultStreamExtractorTest
         implements InitYoutubeTest {
         private static final String ID = "it3OtbTxQk0";
@@ -239,6 +249,8 @@ public class YoutubeStreamExtractorDefaultTest {
         @Override public long expectedLength() { return 145; }
         @Override public long expectedTimestamp() { return TIMESTAMP; }
         @Override public long expectedViewCountAtLeast() { return 40000; }
+        @Override public boolean expectedHasSubtitles() { return false; }
+        @Override public boolean expectedHasFrames() { return false; }
         @Nullable @Override public String expectedUploadDate() { return "2023-01-13 21:53:57.000"; }
         @Nullable @Override public String expectedTextualUploadDate() { return "2023-01-13T13:53:57-08:00"; }
         @Override public long expectedLikeCountAtLeast() { return -1; }

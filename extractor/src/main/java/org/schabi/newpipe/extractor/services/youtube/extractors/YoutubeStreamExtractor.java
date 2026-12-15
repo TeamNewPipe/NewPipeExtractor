@@ -116,6 +116,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             = "playerCaptionsTracklistRenderer";
     private static final String CAPTIONS = "captions";
     private static final String PLAYABILITY_STATUS = "playabilityStatus";
+    private static final String REASON = "reason";
     private static final String THUMBNAIL = "thumbnail";
     private static final String THUMBNAILS = "thumbnails";
     private static final String VIDEO_DETAILS = "videoDetails";
@@ -125,7 +126,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     private JsonObject nextResponse;
 
     @Nullable
-    private JsonObject visionOsStreamingData;
+    private JsonObject playerStreamingData;
 
     private JsonObject videoPrimaryInfoRenderer;
     private JsonObject videoSecondaryInfoRenderer;
@@ -135,11 +136,8 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     private int ageLimit = -1;
     private StreamType streamType;
 
-    // We need to store the contentPlaybackNonces because we need to append them to videoplayback
-    // URLs (with the cpn parameter).
-    // Also because a nonce should be unique, it should be different between clients used, so
-    // three different strings are used.
-    private String visionOsCpn;
+    // The playback URLs need the nonce of the client that supplied the streams.
+    private String playerCpn;
     @Nullable
     private String liveChatContinuation;
 
@@ -319,7 +317,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             return Long.parseLong(duration);
         } catch (final Exception e) {
             return getDurationFromFirstAdaptiveFormat(Collections.singletonList(
-                    visionOsStreamingData));
+                    playerStreamingData));
         }
     }
 
@@ -620,7 +618,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         // response
         return getManifestUrl(
                 "hls",
-                List.of(new Pair<>(visionOsStreamingData, null)),
+                List.of(new Pair<>(playerStreamingData, null)),
                 "");
     }
 
@@ -813,7 +811,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         try {
             return getTextFromObject(playerResponse.getObject(PLAYABILITY_STATUS)
                     .getObject("errorScreen").getObject("playerErrorMessageRenderer")
-                    .getObject("reason"));
+                    .getObject(REASON));
         } catch (final NullPointerException e) {
             return null; // No error message
         }
@@ -831,7 +829,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final Localization localization = getExtractorLocalization();
         final ContentCountry contentCountry = getExtractorContentCountry();
 
-        fetchVisionOsClient(localization, contentCountry, videoId);
+        fetchPlayerResponse(localization, contentCountry, videoId);
         setStreamType();
 
         fetchWebClientMetadataAndSetThumbnails(localization, contentCountry, videoId);
@@ -873,15 +871,15 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             return;
         }
 
-        final String reason = playabilityStatus.getString("reason");
+        final String reason = playabilityStatus.getString(REASON);
+        final boolean loginRequired = status.equalsIgnoreCase("login_required");
+        if (loginRequired && isAgeRestricted(playabilityStatus)) {
+            throw new AgeRestrictedContentException(
+                    "This age-restricted video cannot be watched anonymously");
+        }
 
         if (reason != null) {
-            if (status.equalsIgnoreCase("login_required")) {
-                if (reason.contains("inappropriate for some users")) {
-                    throw new AgeRestrictedContentException(
-                            "This age-restricted video cannot be watched anonymously");
-                }
-
+            if (loginRequired) {
                 if (playabilityStatus.getArray("messages")
                         .stream()
                         .filter(String.class::isInstance)
@@ -926,24 +924,63 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         throw new ContentNotAvailableException("Got error " + status + ": \"" + reason + "\"");
     }
 
-    private void fetchVisionOsClient(@Nonnull final Localization localization,
+    private static boolean isAgeRestricted(@Nonnull final JsonObject playabilityStatus) {
+        final String reason = playabilityStatus.getString(REASON, "");
+        return playabilityStatus.getInt("desktopLegacyAgeGateReason") == 1
+                || reason.contains("inappropriate for some users")
+                || reason.contains("Sign in to confirm your age");
+    }
+
+    private void fetchPlayerResponse(@Nonnull final Localization localization,
                                      @Nonnull final ContentCountry contentCountry,
-                                     @Nonnull final String videoId) throws IOException,
-            ExtractionException {
-        visionOsCpn = generateContentPlaybackNonce();
-
+                                     @Nonnull final String videoId)
+            throws IOException, ExtractionException {
+        playerCpn = generateContentPlaybackNonce();
         playerResponse = YoutubeStreamHelper.getVisionOsPlayerResponse(contentCountry,
-                localization, videoId, visionOsCpn);
+                localization, videoId, playerCpn);
 
-        checkPlayabilityStatus(playerResponse.getObject(PLAYABILITY_STATUS));
-        if (isPlayerResponseNotValid(playerResponse, videoId)) {
-            throw new ExtractionException("VISIONOS player response is not valid");
+        try {
+            validatePlayerResponse(videoId, "VISIONOS");
+        } catch (final ContentNotAvailableException error) {
+            // VISIONOS returns a generic UNPLAYABLE with the requested video's details for
+            // made-for-kids videos. Never retry a more specific restriction (a subclass).
+            final JsonObject status = playerResponse.getObject(PLAYABILITY_STATUS);
+            if (error.getClass() != ContentNotAvailableException.class
+                    || !"UNPLAYABLE".equalsIgnoreCase(status.getString("status"))
+                    || isPlayerResponseNotValid(playerResponse, videoId)) {
+                throw error;
+            }
+
+            fetchIosProducerResponse(localization, contentCountry, videoId, error);
         }
 
-        visionOsStreamingData = playerResponse.getObject(STREAMING_DATA);
-
+        playerStreamingData = playerResponse.getObject(STREAMING_DATA);
         playerCaptionsTracklistRenderer = playerResponse.getObject(CAPTIONS)
                 .getObject(PLAYER_CAPTIONS_TRACKLIST_RENDERER);
+    }
+
+    private void fetchIosProducerResponse(@Nonnull final Localization localization,
+                                          @Nonnull final ContentCountry contentCountry,
+                                          @Nonnull final String videoId,
+                                          @Nonnull final ContentNotAvailableException original)
+            throws IOException, ExtractionException {
+        try {
+            playerCpn = generateContentPlaybackNonce();
+            playerResponse = YoutubeStreamHelper.getIosProducerPlayerResponse(contentCountry,
+                    localization, videoId, playerCpn);
+            validatePlayerResponse(videoId, "IOS_PRODUCER");
+        } catch (final IOException | ExtractionException e) {
+            e.addSuppressed(original);
+            throw e;
+        }
+    }
+
+    private void validatePlayerResponse(@Nonnull final String videoId,
+                                        @Nonnull final String client) throws ExtractionException {
+        checkPlayabilityStatus(playerResponse.getObject(PLAYABILITY_STATUS));
+        if (isPlayerResponseNotValid(playerResponse, videoId)) {
+            throw new ExtractionException(client + " player response is not valid");
+        }
     }
 
     private void fetchWebClientMetadataAndSetThumbnails(
@@ -1073,7 +1110,7 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             final List<T> streamList = new ArrayList<>();
 
             java.util.stream.Stream.of(
-                    new Pair<>(visionOsStreamingData, new Pair<>(visionOsCpn, (String) null)))
+                    new Pair<>(playerStreamingData, new Pair<>(playerCpn, (String) null)))
                     .flatMap(pair -> getStreamsFromStreamingDataKey(
                             videoId,
                             pair.getFirst(),

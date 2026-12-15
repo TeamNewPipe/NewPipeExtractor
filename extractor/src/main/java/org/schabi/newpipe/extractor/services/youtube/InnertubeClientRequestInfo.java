@@ -4,6 +4,11 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.DESKTOP_CLIENT_PLATFORM;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_CLIENT_ID;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_CLIENT_NAME;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_CLIENT_VERSION;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_DEVICE_MODEL;
+import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.IOS_PRODUCER_OS_VERSION;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.MOBILE_CLIENT_PLATFORM;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.VISIONOS_CLIENT_ID;
 import static org.schabi.newpipe.extractor.services.youtube.ClientsConstants.VISIONOS_CLIENT_NAME;
@@ -115,5 +120,14 @@ public final class InnertubeClientRequestInfo {
                         VISIONOS_CLIENT_VERSION, VISIONOS_CLIENT_ID, WATCH_CLIENT_SCREEN, null),
                 new InnertubeClientRequestInfo.DeviceInfo(MOBILE_CLIENT_PLATFORM, "Apple",
                         VISIONOS_DEVICE_MODEL, "visionOS", VISIONOS_VERSION, -1));
+    }
+
+    @Nonnull
+    static InnertubeClientRequestInfo ofIosProducerClient() {
+        return new InnertubeClientRequestInfo(
+                new ClientInfo(IOS_PRODUCER_CLIENT_NAME, IOS_PRODUCER_CLIENT_VERSION,
+                        IOS_PRODUCER_CLIENT_ID, WATCH_CLIENT_SCREEN, null),
+                new DeviceInfo(MOBILE_CLIENT_PLATFORM, "Apple", IOS_PRODUCER_DEVICE_MODEL,
+                        "iPhone", IOS_PRODUCER_OS_VERSION, -1));
     }
 }
