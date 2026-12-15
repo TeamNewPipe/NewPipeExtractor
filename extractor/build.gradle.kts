@@ -32,6 +32,12 @@ java {
     withJavadocJar()
 }
 
+sourceSets {
+    main {
+        kotlin.srcDir("../timeago-parser/src/main/kotlin")
+    }
+}
+
 // Protobuf files would uselessly end up in the JAR otherwise, see
 // https://github.com/google/protobuf-gradle-plugin/issues/390
 tasks.jar {
@@ -79,8 +85,6 @@ tasks.checkstyleTest {
 }
 
 dependencies {
-    api(projects.timeagoParser)
-
     implementation(libs.newpipe.nanojson)
     implementation(libs.jsoup)
     implementation(libs.google.jsr305)
