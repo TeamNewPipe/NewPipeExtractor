@@ -11,7 +11,7 @@ plugins {
 allprojects {
     apply(plugin = "java-library")
 
-    version = "v0.27.1"
+    version = "v0.27.2"
 
     tasks.withType<JavaCompile> {
         options.encoding = Charsets.UTF_8.toString()
@@ -19,7 +19,7 @@ allprojects {
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
-            languageVersion.set(JavaLanguageVersion.of(17))
+            languageVersion.set(JavaLanguageVersion.of(21))
         }
     }
 }
