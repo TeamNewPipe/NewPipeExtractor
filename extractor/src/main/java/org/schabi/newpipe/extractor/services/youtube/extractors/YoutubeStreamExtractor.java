@@ -56,8 +56,8 @@ import org.schabi.newpipe.extractor.exceptions.GeographicRestrictionException;
 import org.schabi.newpipe.extractor.exceptions.PaidContentException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.exceptions.PrivateContentException;
-import org.schabi.newpipe.extractor.exceptions.YoutubeMusicPremiumContentException;
 import org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException;
+import org.schabi.newpipe.extractor.exceptions.YoutubeMusicPremiumContentException;
 import org.schabi.newpipe.extractor.linkhandler.LinkHandler;
 import org.schabi.newpipe.extractor.localization.ContentCountry;
 import org.schabi.newpipe.extractor.localization.DateWrapper;
@@ -120,6 +120,10 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     private static final String THUMBNAILS = "thumbnails";
     private static final String VIDEO_DETAILS = "videoDetails";
     private static final String TITLE = "title";
+    private static final String DESCRIPTION_CHAPTERS_PANEL
+            = "engagement-panel-macro-markers-description-chapters";
+    private static final String AUTO_CHAPTERS_PANEL
+            = "engagement-panel-macro-markers-auto-chapters";
 
     private JsonObject playerResponse;
     private JsonObject nextResponse;
@@ -1491,21 +1495,13 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             return Collections.emptyList();
         }
 
-        final JsonArray segmentsArray = nextResponse.getArray("engagementPanels")
-                .streamAsJsonObjects()
-                // Check if the panel is the correct one
-                .filter(panel -> "engagement-panel-macro-markers-description-chapters".equals(
-                        panel
-                                .getObject("engagementPanelSectionListRenderer")
-                                .getString("panelIdentifier")))
-                // Extract the data
-                .map(panel -> panel
-                        .getObject("engagementPanelSectionListRenderer")
-                        .getObject("content")
-                        .getObject("macroMarkersListRenderer")
-                        .getArray("contents"))
-                .findFirst()
-                .orElse(null);
+        // Prefer creator ("description") chapters; fall back to YouTube's
+        // auto-generated chapters, which use the same renderers but a
+        // different panel identifier.
+        JsonArray segmentsArray = getChaptersPanelContents(DESCRIPTION_CHAPTERS_PANEL);
+        if (segmentsArray == null) {
+            segmentsArray = getChaptersPanelContents(AUTO_CHAPTERS_PANEL);
+        }
 
         // If no data was found exit
         if (segmentsArray == null) {
@@ -1515,14 +1511,23 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final long duration = getLength();
         final List<StreamSegment> segments = new ArrayList<>();
         final var segmentStream = segmentsArray.streamAsJsonObjects()
+                .filter(object -> object.has("macroMarkersListItemRenderer"))
                 .map(object -> object.getObject("macroMarkersListItemRenderer"));
         final var it = segmentStream.iterator();
 
         while (it.hasNext()) {
             final var segmentJson = it.next();
-            final int startTimeSeconds = segmentJson.getObject("onTap")
+            int startTimeSeconds = segmentJson.getObject("onTap")
                     .getObject("watchEndpoint").getInt("startTimeSeconds", -1);
-
+            if (startTimeSeconds == -1) {
+                final String time = getTextFromObject(segmentJson.getObject("timeDescription"));
+                if (!isNullOrEmpty(time)) {
+                    startTimeSeconds = 0;
+                    for (final String part : time.trim().split(":")) { // "2:02" / "1:02:03"
+                        startTimeSeconds = startTimeSeconds * 60 + Integer.parseInt(part.trim());
+                    }
+                }
+            }
             if (startTimeSeconds == -1) {
                 throw new ParsingException("Could not get stream segment start time.");
             }
@@ -1551,6 +1556,21 @@ public class YoutubeStreamExtractor extends StreamExtractor {
             segments.add(segment);
         }
         return segments;
+    }
+
+    @Nullable
+    private JsonArray getChaptersPanelContents(@Nonnull final String panelIdentifier) {
+        return nextResponse.getArray("engagementPanels")
+                .streamAsJsonObjects()
+                .map(panel -> panel.getObject("engagementPanelSectionListRenderer"))
+                .filter(panel -> panelIdentifier.equals(panel.getString("panelIdentifier")))
+                .map(panel -> panel
+                        .getObject("content")
+                        .getObject("macroMarkersListRenderer")
+                        .getArray("contents"))
+                .filter(contents -> !contents.isEmpty())
+                .findFirst()
+                .orElse(null);
     }
 
     @Nonnull
