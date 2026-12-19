@@ -1,0 +1,106 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://www.youtube.com/sw.js_data",
+    "headers": {
+      "Referer": [
+        "https://www.youtube.com"
+      ],
+      "Origin": [
+        "https://www.youtube.com"
+      ],
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "",
+    "responseHeaders": {
+      "accept-ch": [
+        "Sec-CH-Viewport-Width, Sec-CH-DPR, Device-Memory"
+      ],
+      "access-control-allow-credentials": [
+        "true"
+      ],
+      "access-control-allow-origin": [
+        "https://www.youtube.com"
+      ],
+      "alt-svc": [
+        "h3\u003d\":443\"; ma\u003d2592000,h3-29\u003d\":443\"; ma\u003d2592000"
+      ],
+      "cache-control": [
+        "no-cache, no-store, max-age\u003d0, must-revalidate"
+      ],
+      "content-disposition": [
+        "attachment; filename\u003d\"response.bin\"; filename*\u003dUTF-8\u0027\u0027response.bin"
+      ],
+      "content-security-policy": [
+        "script-src \u0027unsafe-eval\u0027 \u0027self\u0027 \u0027unsafe-inline\u0027 https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.youtube.com https://*.google.com https://*.gstatic.com https://youtube.com https://www.youtube.com https://google.com https://*.doubleclick.net https://*.googleapis.com https://www.googleadservices.com https://tpc.googlesyndication.com https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://www-onepick-opensocial.googleusercontent.com;report-uri https://csp.withgoogle.com/csp/youtube_main/allowlist",
+        "require-trusted-types-for \u0027script\u0027"
+      ],
+      "content-type": [
+        "application/json; charset\u003dutf-8"
+      ],
+      "cross-origin-opener-policy": [
+        "same-origin; report-to\u003d\"youtube_main\""
+      ],
+      "date": [
+        "Sat, 19 Dec 2026 15:48:01 GMT"
+      ],
+      "expires": [
+        "Mon, 01 Jan 1990 00:00:00 GMT"
+      ],
+      "origin-trial": [
+        "AmhMBR6zCLzDDxpW+HfpP67BqwIknWnyMOXOQGfzYswFmJe+fgaI6XZgAzcxOrzNtP7hEDsOo1jdjFnVr2IdxQ4AAAB4eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJXZWJWaWV3WFJlcXVlc3RlZFdpdGhEZXByZWNhdGlvbiIsImV4cGlyeSI6MTc1ODA2NzE5OSwiaXNTdWJkb21haW4iOnRydWV9",
+        "AiDEBptUfVeO93q48VdVMe/ubupazdAl8AaHP+NBzdnW8quUcHdzJUyGSfrmtpKJu7EOvwRp9ug2rEo3XU+WMAMAAAB2eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJEZXZpY2VCb3VuZFNlc3Npb25DcmVkZW50aWFsczIiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlfQ\u003d\u003d",
+        "Ao9lPbOYlYWEB+SVHe5mV2bIoTe0cN+xJ2b6VhNakYPBFQ5MGU1Eg+nxeSLMbqnFlr2xj72d2bsU3ei2gfOpKg8AAABreyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJDb25uZWN0aW9uQWxsb3dsaXN0IiwiZXhwaXJ5IjoxNzg4ODI1NjAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0\u003d"
+      ],
+      "p3p": [
+        "CP\u003d\"This is not a P3P policy! See http://support.google.com/accounts/answer/151657?hl\u003den-GB for more info.\""
+      ],
+      "permissions-policy": [
+        "ch-ua-arch\u003d*, ch-ua-bitness\u003d*, ch-ua-full-version\u003d*, ch-ua-full-version-list\u003d*, ch-ua-model\u003d*, ch-ua-wow64\u003d*, ch-ua-form-factors\u003d*, ch-ua-platform\u003d*, ch-ua-platform-version\u003d*"
+      ],
+      "pragma": [
+        "no-cache"
+      ],
+      "report-to": [
+        "{\"group\":\"youtube_main\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/youtube_main\"}]}"
+      ],
+      "server": [
+        "ESF"
+      ],
+      "set-cookie": [
+        "__Secure-YNID\u003dCtoBCAUSjAEBrdpOCXRehyzVAhOm8GE-r_N8koCjosxiHKRysZMFjCl5A-7m1e-iplTwXz5YQ0bGRYVEgB8e3RpYidn9aetiQ3NmFz6LpRS-M0QYVHXFx-JJzLmbF_TMyNU453jcXpJ_UycXjWmF8aFgbD5k2iOTxiIIhvp419pSFIT1YlrwZ-77m5cuIo35x-XO-SgFMkUBzx8w6uiXqBTeXRG0e390t2k2OqjNy7PTqs9YK90n3J98yabxc9yFvS0bc93rhD-w-ppcLK1z_kkTXOhL1daezxf7rws; expires\u003dThu, 17-Jun-2027 15:48:01 GMT; path\u003d/; domain\u003d.youtube.com; Secure; HttpOnly; SameSite\u003dnone",
+        "YSC\u003d3FwvVUs7wLc; Domain\u003d.youtube.com; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone",
+        "__Secure-YEC\u003d; Domain\u003d.youtube.com; Expires\u003dSun, 24-Mar-2024 15:48:01 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dlax",
+        "VISITOR_INFO1_LIVE\u003d8akK6TX9udU; Domain\u003d.youtube.com; Expires\u003dThu, 17-Jun-2027 15:48:01 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone",
+        "VISITOR_PRIVACY_METADATA\u003dCgJNQRIEGgAgVA%3D%3D; Domain\u003d.youtube.com; Expires\u003dThu, 17-Jun-2027 15:48:01 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone",
+        "__Secure-ROLLOUT_TOKEN\u003dCKvcl-rKzuS1DRCl15Xl6N-YAxil15Xl6N-YAw%3D%3D; Domain\u003dyoutube.com; Expires\u003dThu, 17-Jun-2027 15:48:01 GMT; Path\u003d/; Secure; HttpOnly; SameSite\u003dnone; Partitioned"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d31536000"
+      ],
+      "vary": [
+        "Sec-CH-Viewport-Width, Sec-CH-DPR, Device-Memory"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "SAMEORIGIN"
+      ],
+      "x-xss-protection": [
+        "0"
+      ]
+    },
+    "responseBody": ")]}\u0027\n\n[[\"yt.sw.adr\",null,[[[\"en-GB\",\"MA\",null,\"127.0.0.1\",null,null,null,null,null,null,null,\"\",\"\",\"Cgs4YWtLNlRYOXVkVSixzprZBjIKCgJNQRIEGgAgVEgBYqoCCqcCQ3RvQkNBVVNqQUVCcmRwT0NYUmVoeXpWQWhPbThHRS1yX044a29Dam9zeGlIS1J5c1pNRmpDbDVBLTdtMWUtaXBsVHdYejVZUTBiR1JZVkVnQjhlM1JwWWlkbjlhZXRpUTNObUZ6NkxwUlMtTTBRWVZIWEZ4LUpKekxtYkZfVE15TlU0NTNqY1hwSl9VeWNYaldtRjhhRmdiRDVrMmlPVHhpSUlodnA0MTlwU0ZJVDFZbHJ3Wi03N201Y3VJbzM1eC1YTy1TZ0ZNa1VCeng4dzZ1aVhxQlRlWFJHMGUzOTB0MmsyT3FqTnk3UFRxczlZSzkwbjNKOTh5YWJ4Yzl5RnZTMGJjOTNyaEQtdy1wcGNMSzF6X2trVFhPaEwxZGFlenhmN3J3cw%3D%3D\",\"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0,gzip(gfe)\",1,\"2.20261217.11.00\",\"Windows\",\"10.0\",null,null,null,\"https://www.youtube.com/sw.js_data\",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,null,null,null,0,{\"62\":[null,null,null,null,null,\"CLHOmtkGEMn2gBMQyvuAExDAntMcEMGP0BwQ1YfSHBDJldMcEOLUrgUQvbauBRD3itQcEM_-0xwQjuTRHBDL0bEFEJiNuCIQuOTOHBDa984cEIeszhwQ5LrTHBDTitMcEMzfrgUQzdGxBRDf0NMcEKaE1BwQ3rzOHBC729McEIHNzhwQmY2xBRC1wNMcEIKPzxwQh424IhC-19McEK_c0xwQ5d7THBD1ldMcELuMuCIQuISBExDQ19McEI_70xwQ8bTQHBDQ9NMcENOk0hwQvoqwBRDSvdAcEJev0hwQydTTHBCZr9IcEI7L0hwQg5bTHBDW0tMcENPg0xwQyNLTHBD96tMcELzv0xwQnNvTHBDUudMcEJy-0xwQkfDTHBDx9dMcEJfw0xwQlfDTHBCT8NMcEIqE1BwQ3bLTHBCkvNMcEPfU0xwQldLTHBCW_tMcEP3u0xwQpdvTHBDS59McEPLM0RwQibDOHBDax9IcELOQzxwQs5HRHBC9-NIcEMSt0hwQsZjTHBC7_NIcEKSt0xwQzpDTHBCh-NAcEPb30RwQlofRHBC3hs8cEIHU0xwQiPnSHBC24K4FEMTa0hwQ4eLTHBD4qtMcKpgBQ0FNU2JCVnYtWnEtRE1lVUVwVUMwcFFPM0JUTEFPa0V6UUdUQTdVRjR3VzlpTjhMOExFU184WVB0dVFHajVzRDFvTVBzNWtQMmRVRm55dl9td0Q3SnY1cHBxWUY5U2UyQWplYkhPX2JCR2ZfYmUzcUJaQ0dBZ1dyUXM1ajlpMEZvcVVGQlpvSTlBOEZnQXVMU2dVZEJ3PT0wAA%3D%3D\"],\"87\":\"Firefox\",\"88\":\"153.0\",\"104\":\"ChxOemN5TVRBME1qUTBNakExTURBMk1qTXhOUT09ELHOmtkGGLHOmtkG\",\"108\":\"CKvcl-rKzuS1DRCl15Xl6N-YAxil15Xl6N-YAw%3D%3D\"}],null,[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,false],null,[null,null,null,null,null,null,true],[null,\"IhMIh9GV5ejfmAMVxRVVCB02nyeJ\"]],\"AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8\",null,null,\"\",\"QVBBeU1haDVjUmRIejA5Nk5kbU5UcUxNYXpQQ3xBTnNnTVlTNTBpekhOLWhxSnNYSm84aEctNkZ2X1NFeXQtTDZxWlh1M2xjVjdteUFXc3dwdmVFN0p3alJvN1lsNkxVc1QwdjZobkdRWEk1a2NjTXFUT18zS2xUUkFvV05FNlE\\u003d\",\"Cgs4YWtLNlRYOXVkVSixzprZBjIKCgJNQRIEGgAgVEgBYqoCCqcCQ3RvQkNBVVNqQUVCcmRwT0NYUmVoeXpWQWhPbThHRS1yX044a29Dam9zeGlIS1J5c1pNRmpDbDVBLTdtMWUtaXBsVHdYejVZUTBiR1JZVkVnQjhlM1JwWWlkbjlhZXRpUTNObUZ6NkxwUlMtTTBRWVZIWEZ4LUpKekxtYkZfVE15TlU0NTNqY1hwSl9VeWNYaldtRjhhRmdiRDVrMmlPVHhpSUlodnA0MTlwU0ZJVDFZbHJ3Wi03N201Y3VJbzM1eC1YTy1TZ0ZNa1VCeng4dzZ1aVhxQlRlWFJHMGUzOTB0MmsyT3FqTnk3UFRxczlZSzkwbjNKOTh5YWJ4Yzl5RnZTMGJjOTNyaEQtdy1wcGNMSzF6X2trVFhPaEwxZGFlenhmN3J3cw%3D%3D\"],\"V131d5630||\"]]",
+    "latestUrl": "https://www.youtube.com/sw.js_data"
+  }
+}
