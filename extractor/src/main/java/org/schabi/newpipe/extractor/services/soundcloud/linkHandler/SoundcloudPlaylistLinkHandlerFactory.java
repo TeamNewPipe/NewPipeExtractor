@@ -1,6 +1,7 @@
 package org.schabi.newpipe.extractor.services.soundcloud.linkHandler;
 
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
+import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler;
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandlerFactory;
 import org.schabi.newpipe.extractor.services.soundcloud.SoundcloudParsingHelper;
 import org.schabi.newpipe.extractor.utils.Parser;
@@ -19,6 +20,12 @@ public final class SoundcloudPlaylistLinkHandlerFactory extends ListLinkHandlerF
 
     public static SoundcloudPlaylistLinkHandlerFactory getInstance() {
         return INSTANCE;
+    }
+
+    @Override
+    public ListLinkHandler fromUrl(final String url, final String baseUrl)
+            throws ParsingException {
+        return new ListLinkHandler(SoundcloudParsingHelper.resolveLinkHandler(url, this));
     }
 
     @Override

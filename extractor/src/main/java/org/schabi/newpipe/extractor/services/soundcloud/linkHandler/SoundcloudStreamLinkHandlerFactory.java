@@ -3,6 +3,7 @@ package org.schabi.newpipe.extractor.services.soundcloud.linkHandler;
 import java.util.regex.Pattern;
 
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
+import org.schabi.newpipe.extractor.linkhandler.LinkHandler;
 import org.schabi.newpipe.extractor.linkhandler.LinkHandlerFactory;
 import org.schabi.newpipe.extractor.services.soundcloud.SoundcloudParsingHelper;
 import org.schabi.newpipe.extractor.utils.Parser;
@@ -40,6 +41,12 @@ public final class SoundcloudStreamLinkHandlerFactory extends LinkHandlerFactory
         } catch (final Exception e) {
             throw new ParsingException(e.getMessage(), e);
         }
+    }
+
+    @Override
+    public LinkHandler fromUrl(final String url, final String baseUrl)
+            throws ParsingException {
+        return SoundcloudParsingHelper.resolveLinkHandler(url, this);
     }
 
     @Override
