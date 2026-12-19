@@ -34,8 +34,5 @@ org.schabi.newpipe.extractor.services.youtube.protos.video
 org.schabi.newpipe.extractor.stream
 org.schabi.newpipe.extractor.subscription
 org.schabi.newpipe.extractor.suggestion
-org.schabi.newpipe.extractor.timeago
-org.schabi.newpipe.extractor.timeago.patterns
 org.schabi.newpipe.extractor.utils
 org.schabi.newpipe.extractor.utils.jsextractor
-org.schabi.newpipe.timeago_generator
