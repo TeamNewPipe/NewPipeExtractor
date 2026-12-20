@@ -10,7 +10,10 @@ import org.schabi.newpipe.extractor.stream.StreamInfoItemsCollector;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 /*
  * Created by Christian Schabesberger on 12.02.17.
@@ -36,33 +39,52 @@ import java.util.List;
  * A collector that can handle many extractor types, to be used when a list contains items of
  * different types (e.g. search)
  * <p>
- * This collector can handle the following extractor types:
+ * By default, this collector registers collectors for the following extractor types:
  * <ul>
  *     <li>{@link StreamInfoItemExtractor}</li>
  *     <li>{@link ChannelInfoItemExtractor}</li>
  *     <li>{@link PlaylistInfoItemExtractor}</li>
  * </ul>
- * Calling {@link #extract(InfoItemExtractor)} or {@link #commit(InfoItemExtractor)} with any
- * other extractor type will raise an exception.
+ * Additional or custom collectors can be registered via {@link #registerCollector(Class,
+ * InfoItemsCollector)}. Calling {@link #extract(InfoItemExtractor)} or
+ * {@link #commit(InfoItemExtractor)} with an unregistered extractor type will raise an exception.
  */
 public class MultiInfoItemsCollector extends InfoItemsCollector<InfoItem, InfoItemExtractor> {
-    private final StreamInfoItemsCollector streamCollector;
-    private final ChannelInfoItemsCollector userCollector;
-    private final PlaylistInfoItemsCollector playlistCollector;
+    private final Map<Class<? extends InfoItemExtractor>,
+            InfoItemsCollector<? extends InfoItem, ? extends InfoItemExtractor>> collectors =
+            new LinkedHashMap<>();
 
     public MultiInfoItemsCollector(final int serviceId) {
         super(serviceId);
-        streamCollector = new StreamInfoItemsCollector(serviceId);
-        userCollector = new ChannelInfoItemsCollector(serviceId);
-        playlistCollector = new PlaylistInfoItemsCollector(serviceId);
+        registerCollector(StreamInfoItemExtractor.class, new StreamInfoItemsCollector(serviceId));
+        registerCollector(ChannelInfoItemExtractor.class, new ChannelInfoItemsCollector(serviceId));
+        registerCollector(
+                PlaylistInfoItemExtractor.class, new PlaylistInfoItemsCollector(serviceId));
+    }
+
+    /**
+     * Registers a collector for the given extractor type. If a collector is already registered
+     * for {@code extractorType}, it is replaced.
+     *
+     * @param <E>           the extractor type handled by the collector
+     * @param extractorType the extractor class to match using {@link Class#isInstance(Object)}
+     * @param collector     the collector to delegate extraction, error reporting, and reset to
+     */
+    public final <E extends InfoItemExtractor> void registerCollector(
+            final Class<E> extractorType,
+            final InfoItemsCollector<? extends InfoItem, E> collector) {
+        Objects.requireNonNull(extractorType, "extractorType must not be null");
+        Objects.requireNonNull(collector, "collector must not be null");
+        collectors.put(extractorType, collector);
     }
 
     @Override
     public List<Throwable> getErrors() {
         final List<Throwable> errors = new ArrayList<>(super.getErrors());
-        errors.addAll(streamCollector.getErrors());
-        errors.addAll(userCollector.getErrors());
-        errors.addAll(playlistCollector.getErrors());
+        for (final InfoItemsCollector<? extends InfoItem, ? extends InfoItemExtractor> collector
+                : collectors.values()) {
+            errors.addAll(collector.getErrors());
+        }
 
         return Collections.unmodifiableList(errors);
     }
@@ -70,22 +92,28 @@ public class MultiInfoItemsCollector extends InfoItemsCollector<InfoItem, InfoIt
     @Override
     public void reset() {
         super.reset();
-        streamCollector.reset();
-        userCollector.reset();
-        playlistCollector.reset();
+        for (final InfoItemsCollector<? extends InfoItem, ? extends InfoItemExtractor> collector
+                : collectors.values()) {
+            collector.reset();
+        }
     }
 
     @Override
     public InfoItem extract(final InfoItemExtractor extractor) throws ParsingException {
-        // Use the corresponding collector for each item extractor type
-        if (extractor instanceof StreamInfoItemExtractor) {
-            return streamCollector.extract((StreamInfoItemExtractor) extractor);
-        } else if (extractor instanceof ChannelInfoItemExtractor) {
-            return userCollector.extract((ChannelInfoItemExtractor) extractor);
-        } else if (extractor instanceof PlaylistInfoItemExtractor) {
-            return playlistCollector.extract((PlaylistInfoItemExtractor) extractor);
-        } else {
-            throw new IllegalArgumentException("Invalid extractor type: " + extractor);
+        for (final Map.Entry<Class<? extends InfoItemExtractor>,
+                InfoItemsCollector<? extends InfoItem, ? extends InfoItemExtractor>> entry
+                : collectors.entrySet()) {
+            if (entry.getKey().isInstance(extractor)) {
+                return extractWithCollector(entry.getValue(), extractor);
+            }
         }
+        throw new IllegalArgumentException("Invalid extractor type: " + extractor);
+    }
+
+    @SuppressWarnings("unchecked")
+    private <E extends InfoItemExtractor> InfoItem extractWithCollector(
+            final InfoItemsCollector<? extends InfoItem, E> collector,
+            final InfoItemExtractor extractor) throws ParsingException {
+        return collector.extract((E) extractor);
     }
 }
