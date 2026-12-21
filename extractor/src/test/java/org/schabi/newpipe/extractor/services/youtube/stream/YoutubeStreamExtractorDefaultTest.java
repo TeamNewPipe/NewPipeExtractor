@@ -70,12 +70,38 @@ public class YoutubeStreamExtractorDefaultTest {
             YoutubeTestsUtils.ensureStateless();
         }
 
+        /**
+         * <p>
+         * Geo-restricted in the following countries according to
+         * <a href="https://tools.watannetwork.com/blocked#url=3i_taK5yQZo">
+         *     Watan Network Restrictions Checker</a>.
+         * </p>
+         * <ul>
+         *     <li> IQ - Iraq</li>
+         *     <li> JO - Jordan</li>
+         *     <li> KW - Kuwait</li>
+         *     <li> LB - Lebanon</li>
+         *     <li> LY - Libya</li>
+         *     <li> MA - Morocco</li>
+         *     <li> OM - Oman</li>
+         *     <li> PS - Palestine</li>
+         *     <li> QA - Qatar</li>
+         *     <li> SA - Saudi Arabia</li>
+         *     <li> SY - Syria</li>
+         *     <li> TN - Tunisia</li>
+         *     <li> YE - Yemen</li>
+         * </ul>
+         * <p>
+         *     Make sure to use a VPN to one of these locations for recording this mock!
+         *     Oman causes GeographicRestrictionException.
+         * </p>
+         */
         @Test
         void geoRestrictedContent() throws Exception {
             initNewPipe("restricted");
 
             final StreamExtractor extractor =
-                    YouTube.getStreamExtractor(BASE_URL + "_PL2HJKxnOM");
+                    YouTube.getStreamExtractor(BASE_URL + "3i_taK5yQZo");
             assertThrows(GeographicRestrictionException.class, extractor::fetchPage);
         }
 
