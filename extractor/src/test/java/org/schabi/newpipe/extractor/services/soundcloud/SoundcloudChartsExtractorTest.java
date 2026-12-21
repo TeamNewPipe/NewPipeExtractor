@@ -14,7 +14,7 @@ import org.schabi.newpipe.extractor.services.soundcloud.extractors.SoundcloudCha
 
 public class SoundcloudChartsExtractorTest {
     @Nested
-    public static class NewAndHot extends DefaultSimpleExtractorTest<SoundcloudChartsExtractor>
+    public class NewAndHot extends DefaultSimpleExtractorTest<SoundcloudChartsExtractor>
         implements BaseListExtractorTest, InitSoundcloudTest {
 
         @Override
