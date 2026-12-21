@@ -30,6 +30,18 @@ public enum StreamingProtocol {
     HLS,
 
     /**
+     * YouTube's Server-side Adaptive Bitrate (SABR) protocol.
+     *
+     * <p>
+     * Unlike the URI-based protocols above, SABR streams are delivered by a stateful session:
+     * the client sends protobuf requests to an endpoint and receives a stream of media parts.
+     * The stream still exposes an HTTP delivery source for that endpoint, but its URL cannot
+     * be opened as a media file.
+     * </p>
+     */
+    SABR,
+
+    /**
      * A custom, service specific delivery protocol.
      */
     CUSTOM

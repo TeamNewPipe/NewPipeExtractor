@@ -40,6 +40,35 @@ public final class SabrData implements Serializable {
         this.clientVersion = clientVersion;
     }
 
+    /**
+     * Get the {@code videoPlaybackUstreamerConfig} value needed to play SABR streams.
+     *
+     * @return the ustreamer config
+     */
+    @Nonnull
+    public String getUstreamerConfig() {
+        return ustreamerConfig;
+    }
+
+    /**
+     * Get the ID of the YouTube client this SABR data comes from.
+     *
+     * @return the client ID
+     */
+    public int getClientId() {
+        return clientId;
+    }
+
+    /**
+     * Get the version of the YouTube client this SABR data comes from.
+     *
+     * @return the client version
+     */
+    @Nonnull
+    public String getClientVersion() {
+        return clientVersion;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (!(o instanceof SabrData that)) {

@@ -34,6 +34,12 @@ public final class UriObject implements Serializable {
     @Nonnull
     private final String uri;
     private final long expirationTimestamp;
+
+    /**
+     * A live callback bound to the extractor which produced it, so it cannot be serialized. It is
+     * {@code transient} rather than dropped: {@link #getRefresher()} is {@code nullable} and a
+     * serialized URI simply has nothing to refresh with.
+     */
     @Nullable
     private final transient UriRefresher refresher;
 

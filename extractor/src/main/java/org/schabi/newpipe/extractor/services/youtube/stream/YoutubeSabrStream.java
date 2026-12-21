@@ -64,7 +64,7 @@ public final class YoutubeSabrStream extends UriManifestStream implements BaseMu
             @Nonnull final SabrData sabrData,
             @Nullable final String poToken,
             @Nonnull final DeliverySource deliverySource) {
-        super(id, null, deliverySource, StreamingProtocol.CUSTOM);
+        super(id, null, deliverySource, StreamingProtocol.SABR);
         this.audioStreams = audioStreams;
         this.videoStreams = videoStreams;
         this.liveSubtitlesStreams = liveSubtitlesStreams;
@@ -88,6 +88,25 @@ public final class YoutubeSabrStream extends UriManifestStream implements BaseMu
     @Override
     public List<? extends BaseSubtitlesStream> getDemuxedSubtitlesStreams() {
         return liveSubtitlesStreams;
+    }
+
+    @Nonnull
+    public SabrData getSabrData() {
+        return sabrData;
+    }
+
+    @Nullable
+    public String getPoToken() {
+        return poToken;
+    }
+
+    public boolean isLive() {
+        return audioStreams.stream().anyMatch(stream -> isLiveItag(stream.getItag()))
+                || videoStreams.stream().anyMatch(stream -> isLiveItag(stream.getItag()));
+    }
+
+    private static boolean isLiveItag(@Nullable final Itag itag) {
+        return itag != null && itag.targetDurationSec != null;
     }
 
     @Nullable
