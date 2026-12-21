@@ -1,7 +1,7 @@
 {
   "request": {
     "httpMethod": "GET",
-    "url": "https://api-v2.soundcloud.com/users/73637815/tracks?client_id\u003d39AVoiZVrdvJEMFLH8T0c5WGshQaAPRJ\u0026limit\u003d20\u0026linked_partitioning\u003d1",
+    "url": "https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-10-28T19%3A50%3A54.000Z%2Ctracks%2C00000000002427979047\u0026limit\u003d20\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
     "headers": {
       "Accept-Language": [
         "en-GB, en;q\u003d0.9"
@@ -26,7 +26,7 @@
         "application/json; charset\u003dutf-8"
       ],
       "date": [
-        "Mon, 09 Nov 2026 09:09:29 GMT"
+        "Mon, 21 Dec 2026 18:01:07 GMT"
       ],
       "referrer-policy": [
         "no-referrer"
@@ -41,13 +41,13 @@
         "Origin"
       ],
       "via": [
-        "1.1 9a614f9e49eb2bcefba1d54afaaf7f80.cloudfront.net (CloudFront)"
+        "1.1 0f2cc30066f82a3492113a7d3ebae254.cloudfront.net (CloudFront)"
       ],
       "x-amz-cf-id": [
-        "zJkUbXejnefy21RvMcPrZsZsb-PVcRfnmQt-pmeNgwvshtt1d7AttA\u003d\u003d"
+        "_GA0BRRutHctOOChK2f855zRkdW-viKe1hZUcvBhz2OnW6Vy48xGAA\u003d\u003d"
       ],
       "x-amz-cf-pop": [
-        "FRA56-P11"
+        "FRA60-P14"
       ],
       "x-cache": [
         "Miss from cloudfront"
@@ -62,7 +62,7 @@
         "noindex"
       ]
     },
-    "responseBody": "{\"collection\":[{\"artwork_url\":\"https://i1.sndcdn.com/artworks-9zN3B5zdIVfyXQxY-AFtYzw-large.jpg\",\"caption\":null,\"commentable\":true,\"comment_count\":73,\"created_at\":\"2026-11-06T00:52:10Z\",\"description\":\"VIRTUAL SELF - GHOST VOICES (HURTBOX REMIX)\\n\\nCONNECT WITH HURTBOX\\nLINKTR.EE/HURTBOX\\nWWW.INSTAGRAM.COM/HURTBOXOFFICIAL\\nWWW.TWITTER.COM/HURTBOXOFFICIAL\",\"downloadable\":false,\"download_count\":0,\"duration\":170390,\"full_duration\":170343,\"embeddable_by\":\"all\",\"genre\":\"Dubstep\",\"has_downloads_left\":false,\"id\":2433095316,\"kind\":\"track\",\"label_name\":\"HURTBOX\",\"last_modified\":\"2026-11-06T05:03:40Z\",\"license\":\"all-rights-reserved\",\"likes_count\":1292,\"permalink\":\"virtual-self-ghost-voices-remix\",\"permalink_url\":\"https://soundcloud.com/hurtbox/virtual-self-ghost-voices-remix\",\"playback_count\":6804,\"public\":true,\"publisher_metadata\":{\"id\":2433095316,\"urn\":\"soundcloud:tracks:2433095316\",\"artist\":\"HURTBOX\",\"contains_music\":true,\"publisher\":\"HURTBOX\",\"isrc\":\"QZTGW2408609\",\"explicit\":false,\"p_line\":\"HURTBOX\",\"p_line_for_display\":\"℗ HURTBOX\",\"writer_composer\":\"HURTBOX\",\"release_title\":\"VIRTUAL SELF - GHOST VOICES (HURTBOX REMIX)\"},\"purchase_title\":null,\"purchase_url\":null,\"release_date\":\"2026-11-05T00:00:00Z\",\"reposts_count\":86,\"secret_token\":null,\"sharing\":\"public\",\"state\":\"finished\",\"streamable\":true,\"tag_list\":\"\",\"title\":\"VIRTUAL SELF - GHOST VOICES (HURTBOX REMIX)\",\"uri\":\"https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A2433095316\",\"urn\":\"soundcloud:tracks:2433095316\",\"user_id\":73637815,\"visuals\":null,\"waveform_url\":\"https://wave.sndcdn.com/j4fGJU3B6jPY_m.json\",\"display_date\":\"2026-11-06T05:03:40Z\",\"media\":{\"transcodings\":[{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2433095316/7b9eecac-bf2b-4d4c-8271-9b82a0caccba/stream/hls\",\"preset\":\"aac_160k\",\"duration\":170390,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2433095316/b24c1192-bd1e-470c-917a-8b29fffec061/stream/hls\",\"preset\":\"aac_96k\",\"duration\":170390,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"lq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2433095316/960e060e-ee24-48e4-9c07-8f67ef787257/stream/hls\",\"preset\":\"abr_sq\",\"duration\":170390,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mpegurl\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false}]},\"station_urn\":\"soundcloud:system-playlists:track-stations:2433095316\",\"station_permalink\":\"track-stations:2433095316\",\"track_authorization\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6ImI1NjA2MTM5LTA1MWQtNGFlNS05MDVjLWM4MWIzNDk2OTNlMSIsImlhdCI6MTc5NDIxNTM2OX0.RDG1oTyvrGi7bzxfARZGm3E4hpSjdjdJGPwth07b7wA\",\"monetization_model\":\"AD_SUPPORTED\",\"policy\":\"MONETIZE\",\"user\":{\"avatar_url\":\"https://i1.sndcdn.com/avatars-ETlfaab3lfH7NuVu-7ckpPg-large.jpg\",\"first_name\":\"Stranger\",\"followers_count\":29005,\"full_name\":\"Stranger Twins\",\"id\":73637815,\"kind\":\"user\",\"last_modified\":\"2026-11-06T20:04:05Z\",\"last_name\":\"Twins\",\"permalink\":\"hurtbox\",\"permalink_url\":\"https://soundcloud.com/hurtbox\",\"uri\":\"https://api.soundcloud.com/users/soundcloud%3Ausers%3A73637815\",\"urn\":\"soundcloud:users:73637815\",\"username\":\"HURTBOX\",\"verified\":true,\"city\":null,\"country_code\":null,\"badges\":{\"pro\":false,\"creator_mid_tier\":false,\"pro_unlimited\":true,\"verified\":true},\"station_urn\":\"soundcloud:system-playlists:artist-stations:73637815\",\"station_permalink\":\"artist-stations:73637815\"}}],\"next_href\":\"https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-10-28T19%3A50%3A54.000Z%2Ctracks%2C00000000002427979017\u0026limit\u003d20\",\"query_urn\":null}",
-    "latestUrl": "https://api-v2.soundcloud.com/users/73637815/tracks?client_id\u003d39AVoiZVrdvJEMFLH8T0c5WGshQaAPRJ\u0026limit\u003d20\u0026linked_partitioning\u003d1"
+    "responseBody": "{\"collection\":[],\"next_href\":\"https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-10-27T06%3A19%3A03.000Z%2Ctracks%2C00000000002426723661\u0026limit\u003d20\",\"query_urn\":null}",
+    "latestUrl": "https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-10-28T19%3A50%3A54.000Z%2Ctracks%2C00000000002427979047\u0026limit\u003d20\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t"
   }
 }

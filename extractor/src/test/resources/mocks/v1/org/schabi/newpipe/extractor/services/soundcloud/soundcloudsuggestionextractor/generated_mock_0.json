@@ -1,7 +1,7 @@
 {
   "request": {
     "httpMethod": "GET",
-    "url": "https://api-v2.soundcloud.com/search/queries?q\u003dlil+uzi+vert\u0026client_id\u003d39AVoiZVrdvJEMFLH8T0c5WGshQaAPRJ\u0026limit\u003d10",
+    "url": "https://api-v2.soundcloud.com/search/queries?q\u003dlil+uzi+vert\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026limit\u003d10",
     "headers": {
       "Accept-Language": [
         "en-GB, en;q\u003d0.9"
@@ -17,7 +17,7 @@
     "responseMessage": "OK",
     "responseHeaders": {
       "age": [
-        "68984"
+        "76225"
       ],
       "cache-control": [
         "max-age\u003d86400, must-revalidate"
@@ -29,7 +29,7 @@
         "application/json; charset\u003dutf-8"
       ],
       "date": [
-        "Sun, 08 Nov 2026 14:00:13 GMT"
+        "Sun, 20 Dec 2026 20:51:05 GMT"
       ],
       "referrer-policy": [
         "no-referrer"
@@ -44,13 +44,13 @@
         "Origin"
       ],
       "via": [
-        "1.1 9a614f9e49eb2bcefba1d54afaaf7f80.cloudfront.net (CloudFront)"
+        "1.1 def78bd9f6b4ff6109111fdb39be66f6.cloudfront.net (CloudFront)"
       ],
       "x-amz-cf-id": [
-        "RtrfGx9YasV8CzpVQjPjr6bQV6xOTz8lnZH0We8kNiQOt9rkvUndJQ\u003d\u003d"
+        "JxtRQhIKNeLZbvvQI6J1SCkSYBJ9BWynF6cBW3-C6zItCW2Gph0oGQ\u003d\u003d"
       ],
       "x-amz-cf-pop": [
-        "FRA56-P11"
+        "FRA60-P14"
       ],
       "x-cache": [
         "Hit from cloudfront"
@@ -65,7 +65,7 @@
         "noindex"
       ]
     },
-    "responseBody": "{\"collection\":[{\"output\":\"lil uzi vert unreleased\",\"query\":\"lil uzi vert unreleased\"},{\"output\":\"lil uzi vert xo tour life\",\"query\":\"lil uzi vert xo tour life\"},{\"output\":\"lil uzi vert pop\",\"query\":\"lil uzi vert pop\"},{\"output\":\"lil uzi vert balenciaga\",\"query\":\"lil uzi vert balenciaga\"},{\"output\":\"lil uzi vert 20 min\",\"query\":\"lil uzi vert 20 min\"},{\"output\":\"lil uzi vert poured\",\"query\":\"lil uzi vert poured\"},{\"output\":\"lil uzi vert money longer\",\"query\":\"lil uzi vert money longer\"},{\"output\":\"lil uzi vert x2\",\"query\":\"lil uzi vert x2\"}],\"next_href\":null,\"query_urn\":\"soundcloud:search-autocomplete:9f6575359f29436f8d15a0c3dc14f884\"}",
-    "latestUrl": "https://api-v2.soundcloud.com/search/queries?q\u003dlil+uzi+vert\u0026client_id\u003d39AVoiZVrdvJEMFLH8T0c5WGshQaAPRJ\u0026limit\u003d10"
+    "responseBody": "{\"collection\":[{\"output\":\"lil uzi vert unreleased\",\"query\":\"lil uzi vert unreleased\"},{\"output\":\"lil uzi vert xo tour life\",\"query\":\"lil uzi vert xo tour life\"},{\"output\":\"lil uzi vert what you saying\",\"query\":\"lil uzi vert what you saying\"},{\"output\":\"lil uzi vert london\",\"query\":\"lil uzi vert london\"},{\"output\":\"lil uzi vert forever young\",\"query\":\"lil uzi vert forever young\"},{\"output\":\"lil uzi vert poured\",\"query\":\"lil uzi vert poured\"},{\"output\":\"lil uzi vert 20 min\",\"query\":\"lil uzi vert 20 min\"},{\"output\":\"lil uzi vert snippet\",\"query\":\"lil uzi vert snippet\"},{\"output\":\"lil uzi vert ziggy\",\"query\":\"lil uzi vert ziggy\"}],\"next_href\":null,\"query_urn\":\"soundcloud:search-autocomplete:efab5ce02d6d46e791d9da08e49f3bf1\"}",
+    "latestUrl": "https://api-v2.soundcloud.com/search/queries?q\u003dlil+uzi+vert\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026limit\u003d10"
   }
 }

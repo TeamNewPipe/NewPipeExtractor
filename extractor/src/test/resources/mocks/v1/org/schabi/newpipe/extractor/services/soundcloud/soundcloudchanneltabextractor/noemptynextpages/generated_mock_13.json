@@ -1,0 +1,68 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-06-30T17%3A59%3A44.000Z%2Ctracks%2C00000000002350715453\u0026limit\u003d20\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "OK",
+    "responseHeaders": {
+      "cache-control": [
+        "private, max-age\u003d0"
+      ],
+      "connection": [
+        "keep-alive"
+      ],
+      "content-type": [
+        "application/json; charset\u003dutf-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 18:01:08 GMT"
+      ],
+      "referrer-policy": [
+        "no-referrer"
+      ],
+      "server": [
+        "am/2"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Origin"
+      ],
+      "via": [
+        "1.1 0f2cc30066f82a3492113a7d3ebae254.cloudfront.net (CloudFront)"
+      ],
+      "x-amz-cf-id": [
+        "NOHhsFWWIXbnTtrUMDWukQfeFQ-oRwH89qO5d2LUw4uJfSbFTTJ9cA\u003d\u003d"
+      ],
+      "x-amz-cf-pop": [
+        "FRA60-P14"
+      ],
+      "x-cache": [
+        "Miss from cloudfront"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "DENY"
+      ],
+      "x-robots-tag": [
+        "noindex"
+      ]
+    },
+    "responseBody": "{\"collection\":[{\"artwork_url\":\"https://i1.sndcdn.com/artworks-jXJp7CkPom2ebZlv-vEiv2g-large.png\",\"caption\":null,\"commentable\":true,\"comment_count\":88,\"created_at\":\"2026-06-16T19:00:27Z\",\"description\":\"MISSY ELLIOTT - GET UR FREAK ON (HURTBOX REMIX)\\n\\nFREE DOWNLOAD: https://www.toneden.io/hurtbox-2501-6967/post/missy-elliott-get-ur-freak-on-hurtbox-remix\\n\\nCONNECT WITH HURTBOX\\nLINKTR.EE/HURTBOX\\nWWW.INSTAGRAM.COM/HURTBOXOFFICIAL\\nWWW.TWITTER.COM/HURTBOXOFFICIAL\",\"downloadable\":false,\"download_count\":0,\"duration\":116635,\"full_duration\":116589,\"embeddable_by\":\"all\",\"genre\":\"Dubstep\",\"has_downloads_left\":false,\"id\":2340624308,\"kind\":\"track\",\"label_name\":\"\",\"last_modified\":\"2026-06-16T19:04:17Z\",\"license\":\"all-rights-reserved\",\"likes_count\":6299,\"permalink\":\"missy-elliott-get-ur-freak-1\",\"permalink_url\":\"https://soundcloud.com/hurtbox/missy-elliott-get-ur-freak-1\",\"playback_count\":109109,\"public\":true,\"publisher_metadata\":{\"id\":2340624308,\"urn\":\"soundcloud:tracks:2340624308\",\"artist\":\"HURTBOX\",\"contains_music\":true,\"publisher\":\"HURTBOX\",\"isrc\":\"QZTGW2408609\",\"explicit\":false,\"p_line\":\"HURTBOX\",\"p_line_for_display\":\"℗ HURTBOX\",\"writer_composer\":\"HURTBOX\",\"release_title\":\"MISSY ELLIOTT - GET UR FREAK ON (HURTBOX REMIX)\"},\"purchase_title\":\"FREE DOWNLOAD\",\"purchase_url\":\"https://www.toneden.io/hurtbox-2501-6967/post/missy-elliott-get-ur-freak-on-hurtbox-remix\",\"release_date\":\"2026-06-16T00:00:00Z\",\"reposts_count\":213,\"secret_token\":null,\"sharing\":\"public\",\"state\":\"finished\",\"streamable\":true,\"tag_list\":\"Dubstep \\\"Dance \u0026 EDM\\\"\",\"title\":\"MISSY ELLIOTT - GET UR FREAK ON (HURTBOX REMIX)\",\"uri\":\"https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A2340624308\",\"urn\":\"soundcloud:tracks:2340624308\",\"user_id\":73637815,\"visuals\":null,\"waveform_url\":\"https://wave.sndcdn.com/U6mDMdOviNQA_m.json\",\"display_date\":\"2026-06-16T19:00:27Z\",\"media\":{\"transcodings\":[{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2340624308/4c8150d2-774e-4235-940c-2d0113e7f018/stream/hls\",\"preset\":\"aac_160k\",\"duration\":116635,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2340624308/ac5a8cff-dde0-4d00-b486-9f09cbcebc88/stream/hls\",\"preset\":\"aac_96k\",\"duration\":116635,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"lq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2340624308/941938e6-fee5-404e-b464-f75b4d641a4d/stream/hls\",\"preset\":\"abr_sq\",\"duration\":116635,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mpegurl\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false}]},\"station_urn\":\"soundcloud:system-playlists:track-stations:2340624308\",\"station_permalink\":\"track-stations:2340624308\",\"track_authorization\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6ImRjYWViZjUzLWE5NDEtNGU3OC04NjA0LWIzM2M1YjZmY2UzOCIsImlhdCI6MTc5Nzg3NjA2OX0.Sp8ItfluEGeN7jqqdMEMyx2JY94KcQZLlFbdxweuCJo\",\"monetization_model\":\"AD_SUPPORTED\",\"policy\":\"MONETIZE\",\"user\":{\"avatar_url\":\"https://i1.sndcdn.com/avatars-ETlfaab3lfH7NuVu-7ckpPg-large.jpg\",\"first_name\":\"Stranger\",\"followers_count\":29843,\"full_name\":\"Stranger Twins\",\"id\":73637815,\"kind\":\"user\",\"last_modified\":\"2026-11-06T20:04:05Z\",\"last_name\":\"Twins\",\"permalink\":\"hurtbox\",\"permalink_url\":\"https://soundcloud.com/hurtbox\",\"uri\":\"https://api.soundcloud.com/users/soundcloud%3Ausers%3A73637815\",\"urn\":\"soundcloud:users:73637815\",\"username\":\"HURTBOX\",\"verified\":true,\"city\":null,\"country_code\":null,\"badges\":{\"pro\":false,\"creator_mid_tier\":false,\"pro_unlimited\":true,\"verified\":true},\"station_urn\":\"soundcloud:system-playlists:artist-stations:73637815\",\"station_permalink\":\"artist-stations:73637815\"}},{\"artwork_url\":\"https://i1.sndcdn.com/artworks-EdUzAyvoYlobSyod-czgG8A-large.jpg\",\"caption\":null,\"commentable\":true,\"comment_count\":261,\"created_at\":\"2026-05-26T18:59:02Z\",\"description\":\"HURTBOX \u0026 AKIRAH - REDLINE\\n\\nBUY / STREAM: https://createmusic.fm/redline\\n\\nCONNECT WITH HURTBOX\\nLINKTR.EE/HURTBOX\\nWWW.INSTAGRAM.COM/HURTBOXOFFICIAL\\nWWW.TWITTER.COM/HURTBOXOFFICIAL\\nWWW.TIKTOK.COM/@HURTBOXOFFICIAL\",\"downloadable\":false,\"download_count\":1,\"duration\":178376,\"full_duration\":178330,\"embeddable_by\":\"all\",\"genre\":\"Dubstep\",\"has_downloads_left\":false,\"id\":2327905304,\"kind\":\"track\",\"label_name\":\"HURTBOX\",\"last_modified\":\"2026-09-18T18:41:05Z\",\"license\":\"all-rights-reserved\",\"likes_count\":7577,\"permalink\":\"hurtbox-akirah-redline\",\"permalink_url\":\"https://soundcloud.com/hurtbox/hurtbox-akirah-redline\",\"playback_count\":134506,\"public\":true,\"publisher_metadata\":{\"id\":2327905304,\"urn\":\"soundcloud:tracks:2327905304\",\"artist\":\"HURTBOX, AKIRAH\",\"contains_music\":true,\"publisher\":\"BMI\",\"isrc\":\"QZTGW2602413\",\"explicit\":false,\"p_line\":\"℗ HURTBOX / Create Music Group Inc.\",\"p_line_for_display\":\"℗ HURTBOX / Create Music Group Inc.\"},\"purchase_title\":null,\"purchase_url\":\"https://createmusic.fm/redline\",\"release_date\":\"2026-05-23T00:00:00Z\",\"reposts_count\":378,\"secret_token\":null,\"sharing\":\"public\",\"state\":\"finished\",\"streamable\":true,\"tag_list\":\"Dubstep \\\"Dance \u0026 EDM\\\"\",\"title\":\"HURTBOX \u0026 AKIRAH - REDLINE\",\"uri\":\"https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A2327905304\",\"urn\":\"soundcloud:tracks:2327905304\",\"user_id\":73637815,\"visuals\":null,\"waveform_url\":\"https://wave.sndcdn.com/OV16yNpy2JWX_m.json\",\"display_date\":\"2026-05-27T04:00:46Z\",\"media\":{\"transcodings\":[{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2327905304/2885a0c2-40df-4443-ab2b-385ebeec5b66/stream/hls\",\"preset\":\"aac_160k\",\"duration\":178376,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2327905304/c5cbbd4e-604a-4e0a-9123-a59ed084abb4/stream/hls\",\"preset\":\"aac_96k\",\"duration\":178376,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"lq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2327905304/b47880f7-8f82-477f-8c87-38da173e00a4/stream/hls\",\"preset\":\"abr_sq\",\"duration\":178376,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mpegurl\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false}]},\"station_urn\":\"soundcloud:system-playlists:track-stations:2327905304\",\"station_permalink\":\"track-stations:2327905304\",\"track_authorization\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjU4NDU3MjBhLWM3OTMtNDI4OS1iM2ZjLWQzZTM2YjBkNTJlNiIsImlhdCI6MTc5Nzg3NjA2OX0.JF_uCQETkv0ZCo32TT-WDUSjCuK9ZvHkwM1ur2XBjHY\",\"monetization_model\":\"AD_SUPPORTED\",\"policy\":\"MONETIZE\",\"user\":{\"avatar_url\":\"https://i1.sndcdn.com/avatars-ETlfaab3lfH7NuVu-7ckpPg-large.jpg\",\"first_name\":\"Stranger\",\"followers_count\":29843,\"full_name\":\"Stranger Twins\",\"id\":73637815,\"kind\":\"user\",\"last_modified\":\"2026-11-06T20:04:05Z\",\"last_name\":\"Twins\",\"permalink\":\"hurtbox\",\"permalink_url\":\"https://soundcloud.com/hurtbox\",\"uri\":\"https://api.soundcloud.com/users/soundcloud%3Ausers%3A73637815\",\"urn\":\"soundcloud:users:73637815\",\"username\":\"HURTBOX\",\"verified\":true,\"city\":null,\"country_code\":null,\"badges\":{\"pro\":false,\"creator_mid_tier\":false,\"pro_unlimited\":true,\"verified\":true},\"station_urn\":\"soundcloud:system-playlists:artist-stations:73637815\",\"station_permalink\":\"artist-stations:73637815\"}}],\"next_href\":\"https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-05-21T19%3A20%3A24.000Z%2Ctracks%2C00000000002325130124\u0026limit\u003d20\",\"query_urn\":null}",
+    "latestUrl": "https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-06-30T17%3A59%3A44.000Z%2Ctracks%2C00000000002350715453\u0026limit\u003d20\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t"
+  }
+}

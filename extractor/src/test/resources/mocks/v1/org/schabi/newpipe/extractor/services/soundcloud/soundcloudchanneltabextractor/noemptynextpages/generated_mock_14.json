@@ -1,0 +1,68 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-05-21T19%3A20%3A24.000Z%2Ctracks%2C00000000002325130124\u0026limit\u003d20\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "OK",
+    "responseHeaders": {
+      "cache-control": [
+        "private, max-age\u003d0"
+      ],
+      "connection": [
+        "keep-alive"
+      ],
+      "content-type": [
+        "application/json; charset\u003dutf-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 18:01:08 GMT"
+      ],
+      "referrer-policy": [
+        "no-referrer"
+      ],
+      "server": [
+        "am/2"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Origin"
+      ],
+      "via": [
+        "1.1 0f2cc30066f82a3492113a7d3ebae254.cloudfront.net (CloudFront)"
+      ],
+      "x-amz-cf-id": [
+        "h104B3O8VfPjGad-u35WXES-OzF93W_ogJ0UeNush94dRYsVOMNydQ\u003d\u003d"
+      ],
+      "x-amz-cf-pop": [
+        "FRA60-P14"
+      ],
+      "x-cache": [
+        "Miss from cloudfront"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "DENY"
+      ],
+      "x-robots-tag": [
+        "noindex"
+      ]
+    },
+    "responseBody": "{\"collection\":[{\"artwork_url\":\"https://i1.sndcdn.com/artworks-lLCrgOyymLKDCesz-8AMoqw-large.png\",\"caption\":null,\"commentable\":true,\"comment_count\":110,\"created_at\":\"2026-04-23T23:31:08Z\",\"description\":\"HURTBOX - IN MY HOUSE\\n\\nBUY / STREAM: https://createmusic.fm/inmyhouse\\n\\nCONNECT WITH HURTBOX\\nLINKTR.EE/HURTBOX\\nWWW.INSTAGRAM.COM/HURTBOXOFFICIAL\\nWWW.TWITTER.COM/HURTBOXOFFICIAL\\nWWW.TIKTOK.COM/@HURTBOXOFFICIAL\",\"downloadable\":false,\"download_count\":0,\"duration\":171586,\"full_duration\":171572,\"embeddable_by\":\"all\",\"genre\":\"Dubstep\",\"has_downloads_left\":false,\"id\":2308252793,\"kind\":\"track\",\"label_name\":\"HURTBOX\",\"last_modified\":\"2026-04-24T04:05:53Z\",\"license\":\"all-rights-reserved\",\"likes_count\":3663,\"permalink\":\"hurtbox-in-my-house\",\"permalink_url\":\"https://soundcloud.com/hurtbox/hurtbox-in-my-house\",\"playback_count\":56292,\"public\":true,\"publisher_metadata\":{\"id\":2308252793,\"urn\":\"soundcloud:tracks:2308252793\",\"artist\":\"HURTBOX\",\"contains_music\":true,\"publisher\":\"BMI\",\"isrc\":\"QZTGW2601843\",\"explicit\":false,\"p_line\":\"HURTBOX / Create Music Group Inc.\",\"p_line_for_display\":\"℗ HURTBOX / Create Music Group Inc.\",\"writer_composer\":\"HURTBOX\",\"release_title\":\"HURTBOX - IN MY HOUSE\"},\"purchase_title\":null,\"purchase_url\":null,\"release_date\":\"2026-04-23T00:00:00Z\",\"reposts_count\":185,\"secret_token\":null,\"sharing\":\"public\",\"state\":\"finished\",\"streamable\":true,\"tag_list\":\"\",\"title\":\"HURTBOX - IN MY HOUSE\",\"uri\":\"https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A2308252793\",\"urn\":\"soundcloud:tracks:2308252793\",\"user_id\":73637815,\"visuals\":null,\"waveform_url\":\"https://wave.sndcdn.com/kpsn9xR0qZQT_m.json\",\"display_date\":\"2026-04-24T04:05:53Z\",\"media\":{\"transcodings\":[{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2308252793/f0862513-baa1-41fb-a6e1-b29930923471/stream/hls\",\"preset\":\"aac_160k\",\"duration\":171586,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2308252793/dc904414-aa18-4594-b895-e1dcf1b04236/stream/hls\",\"preset\":\"aac_96k\",\"duration\":171586,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mp4; codecs\u003d\\\"mp4a.40.2\\\"\"},\"quality\":\"lq\",\"is_legacy_transcoding\":false},{\"url\":\"https://api-v2.soundcloud.com/media/soundcloud:tracks:2308252793/5c001fb8-ded4-4fef-a501-0032c2332ccd/stream/hls\",\"preset\":\"abr_sq\",\"duration\":171586,\"snipped\":false,\"format\":{\"protocol\":\"hls\",\"mime_type\":\"audio/mpegurl\"},\"quality\":\"sq\",\"is_legacy_transcoding\":false}]},\"station_urn\":\"soundcloud:system-playlists:track-stations:2308252793\",\"station_permalink\":\"track-stations:2308252793\",\"track_authorization\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjA1N2QwZGZiLTc2MzUtNDUzOC1hNWExLTRiOTc1OGY2NzcwZiIsImlhdCI6MTc5Nzg3NjA2OX0.2civr6r9Ee_DvUXyztvZndCBY0F-zJCcRFAn-5TXrzc\",\"monetization_model\":\"AD_SUPPORTED\",\"policy\":\"MONETIZE\",\"user\":{\"avatar_url\":\"https://i1.sndcdn.com/avatars-ETlfaab3lfH7NuVu-7ckpPg-large.jpg\",\"first_name\":\"Stranger\",\"followers_count\":29843,\"full_name\":\"Stranger Twins\",\"id\":73637815,\"kind\":\"user\",\"last_modified\":\"2026-11-06T20:04:05Z\",\"last_name\":\"Twins\",\"permalink\":\"hurtbox\",\"permalink_url\":\"https://soundcloud.com/hurtbox\",\"uri\":\"https://api.soundcloud.com/users/soundcloud%3Ausers%3A73637815\",\"urn\":\"soundcloud:users:73637815\",\"username\":\"HURTBOX\",\"verified\":true,\"city\":null,\"country_code\":null,\"badges\":{\"pro\":false,\"creator_mid_tier\":false,\"pro_unlimited\":true,\"verified\":true},\"station_urn\":\"soundcloud:system-playlists:artist-stations:73637815\",\"station_permalink\":\"artist-stations:73637815\"}}],\"next_href\":\"https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-04-20T21%3A11%3A36.000Z%2Ctracks%2C00000000002306218643\u0026limit\u003d20\",\"query_urn\":null}",
+    "latestUrl": "https://api-v2.soundcloud.com/users/73637815/tracks?offset\u003d2026-05-21T19%3A20%3A24.000Z%2Ctracks%2C00000000002325130124\u0026limit\u003d20\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t"
+  }
+}
