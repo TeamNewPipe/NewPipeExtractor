@@ -1,0 +1,68 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/53f11517-b688-4691-aca1-9c36d087e5c7/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5Nzg3OTc1N30.pPIXogyGK-BXK7AdEF0Db4xsHOVh1n-xnw0VrAIntiA",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 404,
+    "responseMessage": "Not Found",
+    "responseHeaders": {
+      "cache-control": [
+        "private, max-age\u003d0"
+      ],
+      "connection": [
+        "keep-alive"
+      ],
+      "content-type": [
+        "application/json; charset\u003dutf-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 19:02:38 GMT"
+      ],
+      "referrer-policy": [
+        "no-referrer"
+      ],
+      "server": [
+        "am/2"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Origin"
+      ],
+      "via": [
+        "1.1 476fd70bdb0e3f01a7cdbc322ceae0d8.cloudfront.net (CloudFront)"
+      ],
+      "x-amz-cf-id": [
+        "d8_9H_5drpe5jZbiZXlJ1Yh_fqeMJ-LRkJIf2ZP4tFAGWRBQesU8bQ\u003d\u003d"
+      ],
+      "x-amz-cf-pop": [
+        "FRA60-P14"
+      ],
+      "x-cache": [
+        "Error from cloudfront"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "DENY"
+      ],
+      "x-robots-tag": [
+        "noindex"
+      ]
+    },
+    "responseBody": "{}",
+    "latestUrl": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/53f11517-b688-4691-aca1-9c36d087e5c7/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5Nzg3OTc1N30.pPIXogyGK-BXK7AdEF0Db4xsHOVh1n-xnw0VrAIntiA"
+  }
+}

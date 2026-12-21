@@ -265,8 +265,8 @@ public class SoundcloudStreamExtractorTest {
 
     @Nested
     class LongTrackId extends DefaultStreamExtractorTest implements InitSoundcloudTest {
-        private static final String ID = "hard-to-break";
-        private static final String UPLOADER = SOUNDCLOUD + "blakewhiten";
+        private static final String ID = "free-for-all-1";
+        private static final String UPLOADER = SOUNDCLOUD + "rommulas";
         private static final int TIMESTAMP = 130;
         private static final String URL = UPLOADER + "/" + ID + "#t=" + TIMESTAMP;
 
@@ -276,21 +276,21 @@ public class SoundcloudStreamExtractorTest {
         }
 
         @Override public StreamingService expectedService() { return SoundCloud; }
-        @Override public String expectedName() { return "Hard to Break"; }
-        @Override public String expectedId() { return "2167944333"; }
+        @Override public String expectedName() { return "Free for All"; }
+        @Override public String expectedId() { return "2457611280"; }
         @Override public String expectedUrlContains() { return UPLOADER + "/" + ID; }
         @Override public String expectedOriginalUrlContains() { return URL; }
 
         @Override public StreamType expectedStreamType() { return StreamType.AUDIO_STREAM; }
-        @Override public String expectedUploaderName() { return "Blake Whiten"; }
+        @Override public String expectedUploaderName() { return "rommulas"; }
         @Override public String expectedUploaderUrl() { return UPLOADER; }
-        @Override public boolean expectedDescriptionIsEmpty() { return true; }
-        @Override public List<String> expectedDescriptionContains() { return Collections.emptyList(); }
-        @Override public long expectedLength() { return 201; }
+        @Override public boolean expectedUploaderVerified() { return true; }
+        @Override public List<String> expectedDescriptionContains() { return List.of("70X7"); }
+        @Override public long expectedLength() { return 229; }
         @Override public long expectedTimestamp() { return TIMESTAMP; }
-        @Override public long expectedViewCountAtLeast() { return 120222; }
-        @Nullable @Override public String expectedUploadDate() { return "2025-09-10 02:24:00.000"; }
-        @Nullable @Override public String expectedTextualUploadDate() { return "2025-09-10T02:24:00Z"; }
+        @Override public long expectedViewCountAtLeast() { return 46661; }
+        @Nullable @Override public String expectedUploadDate() { return "2026-12-15 20:11:11.000"; }
+        @Nullable @Override public String expectedTextualUploadDate() { return "2026-12-15T20:11:11Z"; }
         @Override public long expectedLikeCountAtLeast() { return 1970; }
         @Override public long expectedDislikeCountAtLeast() { return -1; }
         @Override public boolean expectedHasVideoStreams() { return false; }
@@ -298,6 +298,6 @@ public class SoundcloudStreamExtractorTest {
         @Override public boolean expectedHasFrames() { return false; }
         @Override public int expectedStreamSegmentsCount() { return 0; }
         @Override public String expectedLicence() { return "all-rights-reserved"; }
-        @Override public String expectedCategory() { return "Country"; }
+        @Override public String expectedCategory() { return "Ambient"; }
     }
 }
