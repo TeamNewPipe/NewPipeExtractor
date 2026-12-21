@@ -1,11 +1,10 @@
 package org.schabi.newpipe.extractor.services.soundcloud;
 
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Test;
-import org.schabi.newpipe.extractor.InitNewPipeTest;
-
-class SoundcloudParsingHelperTest implements InitNewPipeTest {
+class SoundcloudParsingHelperTest implements InitSoundcloudTest {
     @Test
     void resolveUrlWithEmbedPlayerTest() throws Exception {
         assertEquals("https://soundcloud.com/trapcity", SoundcloudParsingHelper.resolveUrlWithEmbedPlayer("https://api.soundcloud.com/users/26057743"));

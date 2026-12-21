@@ -5,6 +5,7 @@ import static org.schabi.newpipe.extractor.ServiceList.SoundCloud;
 import static org.schabi.newpipe.extractor.services.DefaultTests.defaultTestMoreItems;
 import static org.schabi.newpipe.extractor.services.DefaultTests.defaultTestRelatedItems;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.services.BaseListExtractorTest;
@@ -12,8 +13,9 @@ import org.schabi.newpipe.extractor.services.DefaultSimpleExtractorTest;
 import org.schabi.newpipe.extractor.services.soundcloud.extractors.SoundcloudChartsExtractor;
 
 public class SoundcloudChartsExtractorTest {
+    @Nested
     public static class NewAndHot extends DefaultSimpleExtractorTest<SoundcloudChartsExtractor>
-        implements BaseListExtractorTest {
+        implements BaseListExtractorTest, InitSoundcloudTest {
 
         @Override
         protected SoundcloudChartsExtractor createExtractor() throws Exception {

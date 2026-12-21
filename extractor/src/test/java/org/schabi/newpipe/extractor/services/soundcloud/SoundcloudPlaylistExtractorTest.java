@@ -28,7 +28,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfoItem;
  */
 public class SoundcloudPlaylistExtractorTest {
     static abstract class Base extends DefaultSimpleExtractorTest<PlaylistExtractor>
-        implements BasePlaylistExtractorTest {
+        implements BasePlaylistExtractorTest, InitSoundcloudTest {
 
         @Override
         protected PlaylistExtractor createExtractor() throws Exception {

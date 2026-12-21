@@ -29,7 +29,7 @@ public class SoundcloudStreamExtractorTest {
     private static final String SOUNDCLOUD = "https://soundcloud.com/";
 
     @Nested
-    class SoundcloudGeoRestrictedTrack extends DefaultStreamExtractorTest {
+    class SoundcloudGeoRestrictedTrack extends DefaultStreamExtractorTest implements InitSoundcloudTest {
         private static final String ID = "one-touch";
         private static final String UPLOADER = SOUNDCLOUD + "jessglynne";
         private static final int TIMESTAMP = 0;
@@ -85,7 +85,7 @@ public class SoundcloudStreamExtractorTest {
     }
 
     @Nested
-    class SoundcloudGoPlusTrack extends DefaultStreamExtractorTest {
+    class SoundcloudGoPlusTrack extends DefaultStreamExtractorTest implements InitSoundcloudTest {
         private static final String ID = "places";
         private static final String UPLOADER = SOUNDCLOUD + "martinsolveig";
         private static final int TIMESTAMP = 0;
@@ -143,7 +143,7 @@ public class SoundcloudStreamExtractorTest {
     }
 
     @Nested
-    class CreativeCommonsOpenMindsEp21 extends DefaultStreamExtractorTest {
+    class CreativeCommonsOpenMindsEp21 extends DefaultStreamExtractorTest implements InitSoundcloudTest {
         private static final String ID = "open-minds-ep-21-dr-beth-harris-and-dr-steven-zucker-of-smarthistory";
         private static final String UPLOADER = SOUNDCLOUD + "wearecc";
         private static final int TIMESTAMP = 69;
@@ -226,7 +226,7 @@ public class SoundcloudStreamExtractorTest {
     }
 
     @Nested
-    class SmallTrackId extends DefaultStreamExtractorTest {
+    class SmallTrackId extends DefaultStreamExtractorTest implements InitSoundcloudTest {
         private static final String ID = "technicality";
         private static final String UPLOADER = SOUNDCLOUD + "garrett-cameron-1";
         private static final int TIMESTAMP = 34;
@@ -264,7 +264,7 @@ public class SoundcloudStreamExtractorTest {
     }
 
     @Nested
-    class LongTrackId extends DefaultStreamExtractorTest {
+    class LongTrackId extends DefaultStreamExtractorTest implements InitSoundcloudTest {
         private static final String ID = "hard-to-break";
         private static final String UPLOADER = SOUNDCLOUD + "blakewhiten";
         private static final int TIMESTAMP = 130;

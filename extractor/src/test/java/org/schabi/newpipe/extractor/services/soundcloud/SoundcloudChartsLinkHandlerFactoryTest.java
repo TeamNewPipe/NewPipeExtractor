@@ -13,12 +13,12 @@ import org.schabi.newpipe.extractor.services.soundcloud.linkHandler.SoundcloudCh
 /**
  * Test for {@link SoundcloudChartsLinkHandlerFactory}
  */
-public class SoundcloudChartsLinkHandlerFactoryTest {
+public class SoundcloudChartsLinkHandlerFactoryTest  implements InitNewPipeTest {
     private static SoundcloudChartsLinkHandlerFactory linkHandler;
 
     @BeforeAll
-    public static void setUp() {
-        InitNewPipeTest.initEmpty();
+    public void setUp() throws Exception {
+        InitNewPipeTest.super.setUp();
         linkHandler = SoundcloudChartsLinkHandlerFactory.getInstance();
     }
 
