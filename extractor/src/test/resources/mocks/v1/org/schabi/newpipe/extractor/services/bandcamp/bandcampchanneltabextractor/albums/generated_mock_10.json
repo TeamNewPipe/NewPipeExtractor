@@ -1,0 +1,62 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d2162369226\u0026tralbum_type\u003da",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "",
+    "responseHeaders": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "cache-control": [
+        "no-cache, no-store"
+      ],
+      "content-type": [
+        "application/json; charset\u003dUTF-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 20:48:02 GMT"
+      ],
+      "server": [
+        "nginx"
+      ],
+      "set-cookie": [
+        "BACKENDID3\u003dflexocentral-r0r4-4; path\u003d/; Secure"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "via": [
+        "1.1 varnish, 1.1 varnish"
+      ],
+      "x-cache": [
+        "MISS, MISS"
+      ],
+      "x-cache-hits": [
+        "0, 0"
+      ],
+      "x-served-by": [
+        "cache-ber1080034-BER, cache-ber1080034-BER, cache-ber1080055-BER"
+      ],
+      "x-timer": [
+        "S1797886083.595903,VS0,VE194"
+      ]
+    },
+    "responseBody": "{\"id\":2162369226,\"type\":\"a\",\"title\":\"PM\",\"bandcamp_url\":\"https://cropscropscrops.bandcamp.com/album/pm\",\"art_id\":419990891,\"band\":{\"band_id\":2831644810,\"name\":\"cropscropscrops\",\"image_id\":48041167,\"bio\":\"ohio-born/montreal-based indie rapper, producer, and video slicer. builder of glitch, narrative, and cracking staircases. here for the longest of hauls.\\n\\nINQUIRIES --\u003e cropsx3@gmail.com\",\"location\":\"Montreal, Québec\"},\"tralbum_artist\":\"cropscropscrops\",\"package_art\":[],\"featured_track_id\":1129363685,\"tracks\":[{\"track_id\":1129363685,\"track_license_id\":null,\"title\":\"9pm\",\"track_num\":1,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d1129363685\u0026ts\u003d1797886082\u0026t\u003dde226193e77e39d8522d961ddefadf3f3ea0b4f8\"},\"duration\":145.306,\"encodings_id\":4036305278,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":2162369226,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/9pm-2\"},{\"track_id\":2169593416,\"track_license_id\":null,\"title\":\"back n forth (or a heated argument about what’s for dinner)\",\"track_num\":2,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2169593416\u0026ts\u003d1797886082\u0026t\u003dd33446c9e2ae6ab86db1b0f81b456b7a5117604a\"},\"duration\":161.495,\"encodings_id\":778620360,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":2162369226,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/back-n-forth-or-a-heated-argument-about-what-s-for-dinner\"},{\"track_id\":1773323173,\"track_license_id\":null,\"title\":\"gallons\",\"track_num\":3,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d1773323173\u0026ts\u003d1797886082\u0026t\u003d8c18e1137aed9a570fdc955b3af66bf973940263\"},\"duration\":108.0,\"encodings_id\":602759647,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":2162369226,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/gallons\"},{\"track_id\":2002492887,\"track_license_id\":null,\"title\":\"tape\",\"track_num\":4,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2002492887\u0026ts\u003d1797886082\u0026t\u003d9213ad62923839a29190a2a0fae5d4e38cc39b52\"},\"duration\":149.189,\"encodings_id\":1977319017,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":2162369226,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/tape\"},{\"track_id\":1703158219,\"track_license_id\":null,\"title\":\"parachutes\",\"track_num\":5,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d1703158219\u0026ts\u003d1797886082\u0026t\u003df55e8e88a3cd3ae2c614b99cff4994f451e131e3\"},\"duration\":158.538,\"encodings_id\":2398258220,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":2162369226,\"is_streamable\":true,\"has_lyrics\":false,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/parachutes-2\"}],\"credits\":\"all tracks written \u0026 performed by cropscropscrops\\r\\nall tracks produced by lev dev\\r\\nall tracks mixed by cropscropscrops, lev dev \u0026 steel tipped dove\\r\\nall tracks mastered by steel tipped dove\\r\\nrecorded at cropscropscrops home studio\\r\\nin Montreal, QC late 2024 - early 2025\",\"about\":\"PM came from hitting a wall. feeling like I could only make the same thing over and over. and that every day was slipping into an over and over. so i leaned in. i\u0027m always hearing something along the lines of \\\"what is there to write about\\\" but at the same time.. \\\"what isn\u0027t this?\\\" \\r\\n\\r\\nPM is about a regular day. about the smallest things. something overlooked. something ordinary. and how strange and full they start to feel if you let them.\",\"album_id\":2162369226,\"album_title\":\"PM\",\"release_date\":1750896000,\"is_purchasable\":true,\"free_download\":false,\"is_preorder\":false,\"tags\":[{\"name\":\"Hip-Hop/Rap\",\"norm_name\":\"hip-hop-rap\",\"url\":\"/discover/hip-hop-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"abstract rap\",\"norm_name\":\"abstract-rap\",\"url\":\"/discover/abstract-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"alternative hip-hop\",\"norm_name\":\"alternative-hip-hop\",\"url\":\"/discover/alternative-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"art rap\",\"norm_name\":\"art-rap\",\"url\":\"/discover/art-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"experimental hip-hop\",\"norm_name\":\"experimental-hip-hop\",\"url\":\"/discover/experimental-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"indie rap\",\"norm_name\":\"indie-rap\",\"url\":\"/discover/indie-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"Montreal\",\"norm_name\":\"montreal\",\"url\":\"/discover/montreal\",\"isloc\":true,\"loc_id\":2925499043,\"geoname\":{\"id\":6077243,\"name\":\"Montreal\",\"fullname\":\"Montreal, Quebec\"}}],\"currency\":\"USD\",\"is_set_price\":false,\"price\":0.0,\"require_email\":true,\"label\":null,\"label_id\":null,\"package_details_lite\":{},\"has_digital_download\":true,\"num_downloadable_tracks\":5,\"merch_sold_out\":true,\"streaming_limit\":3}",
+    "latestUrl": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d2162369226\u0026tralbum_type\u003da"
+  }
+}

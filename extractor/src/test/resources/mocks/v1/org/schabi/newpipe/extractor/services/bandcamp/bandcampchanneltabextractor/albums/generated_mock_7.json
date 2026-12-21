@@ -1,0 +1,62 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d346865330\u0026tralbum_type\u003da",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "",
+    "responseHeaders": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "cache-control": [
+        "no-cache, no-store"
+      ],
+      "content-type": [
+        "application/json; charset\u003dUTF-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 20:48:00 GMT"
+      ],
+      "server": [
+        "nginx"
+      ],
+      "set-cookie": [
+        "BACKENDID3\u003dflexocentral-d3dr-5; path\u003d/; Secure"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "via": [
+        "1.1 varnish, 1.1 varnish"
+      ],
+      "x-cache": [
+        "MISS, MISS"
+      ],
+      "x-cache-hits": [
+        "0, 0"
+      ],
+      "x-served-by": [
+        "cache-ber1080023-BER, cache-ber1080023-BER, cache-ber1080055-BER"
+      ],
+      "x-timer": [
+        "S1797886080.496853,VS0,VE187"
+      ]
+    },
+    "responseBody": "{\"id\":346865330,\"type\":\"a\",\"title\":\"from here, out there\",\"bandcamp_url\":\"https://cropscropscrops.bandcamp.com/album/from-here-out-there\",\"art_id\":1674804987,\"band\":{\"band_id\":2831644810,\"name\":\"cropscropscrops\",\"image_id\":48041167,\"bio\":\"ohio-born/montreal-based indie rapper, producer, and video slicer. builder of glitch, narrative, and cracking staircases. here for the longest of hauls.\\n\\nINQUIRIES --\u003e cropsx3@gmail.com\",\"location\":\"Montreal, Québec\"},\"tralbum_artist\":\"cropscropscrops \u0026 vaygrnt\",\"package_art\":[],\"featured_track_id\":2481463474,\"tracks\":[{\"track_id\":538053320,\"track_license_id\":null,\"title\":\"arancini from a street vendor\",\"track_num\":1,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d538053320\u0026ts\u003d1797886080\u0026t\u003de7a16956e87fb147c2fec12a6c2d29b686843305\"},\"duration\":137.077,\"encodings_id\":3349983433,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/arancini-from-a-street-vendor\"},{\"track_id\":3374409989,\"track_license_id\":null,\"title\":\"coffee stain\",\"track_num\":2,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d3374409989\u0026ts\u003d1797886080\u0026t\u003d8175d0d5bbe8e11a32095dc56a9abb2d8e68c6cc\"},\"duration\":74.048,\"encodings_id\":3027722643,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/coffee-stain\"},{\"track_id\":2481463474,\"track_license_id\":null,\"title\":\"towards the sun\",\"track_num\":3,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2481463474\u0026ts\u003d1797886080\u0026t\u003ddd3ae9f101eff32ff37e8dc547aff3c9b0c48712\"},\"duration\":149.538,\"encodings_id\":468048937,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":2200559269,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":false,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":false,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/towards-the-sun-2\"},{\"track_id\":3281395527,\"track_license_id\":null,\"title\":\"my phones recommended photos\",\"track_num\":4,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d3281395527\u0026ts\u003d1797886080\u0026t\u003d60c8e00952af4c3fd8ca710d2b967b9ee826dbdd\"},\"duration\":171.429,\"encodings_id\":2423395312,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/my-phones-recommended-photos\"},{\"track_id\":2204542861,\"track_license_id\":null,\"title\":\"taking a line for a walk\",\"track_num\":5,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2204542861\u0026ts\u003d1797886080\u0026t\u003d8491fea30b0a569b553be18311208adff74f60a2\"},\"duration\":131.707,\"encodings_id\":1767556799,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/taking-a-line-for-a-walk\"},{\"track_id\":2323250492,\"track_license_id\":null,\"title\":\"-2.5 / +2.5\",\"track_num\":6,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2323250492\u0026ts\u003d1797886080\u0026t\u003d845734688f05f14f7afa35ea0bb2696ab1ce623a\"},\"duration\":129.301,\"encodings_id\":1655675092,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/25-25\"},{\"track_id\":2680719847,\"track_license_id\":null,\"title\":\"takeout\",\"track_num\":7,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2680719847\u0026ts\u003d1797886080\u0026t\u003d28f37467247f3ced6741f81faf22dc497feb6c01\"},\"duration\":184.39,\"encodings_id\":2726131494,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/takeout-2\"},{\"track_id\":3102352733,\"track_license_id\":null,\"title\":\"2 truths \u0026 a lie\",\"track_num\":8,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d3102352733\u0026ts\u003d1797886080\u0026t\u003d3871aee7991eaebecd11aaaa8b2ea2eab4e5501a\"},\"duration\":153.684,\"encodings_id\":1945120060,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":346865330,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/2-truths-a-lie\"}],\"credits\":\"relevant to all songs --\u003e \\r\\nwritten \u0026 performed by cropscropscrops\\r\\nproduced by vaygrnt\\r\\nmixed by vaygrnt \u0026 steel tipped dove\\r\\nmastered by steel tipped dove\\r\\nrecorded in cropscropscrops home studio montreal, qc\",\"about\":\"on location on time on elsewhere\\r\\n\\r\\n\\\"everything is barely weeks. everything is days. we have minutes to live\\\" - don delillo\\r\\n\\r\\nfrom here, out there is the first outing between cropscropscrops and vaygrnt. written, recorded and worked through through the 2nd half of 2023 the project is a succinct 18 minutes that exist like a short film, a novella, a memorable lunch. \\r\\n\\r\\nfrom here, out there shows its cards right from the first track. the thesis only 75 seconds in:\\r\\n\\r\\n\\\"first comes (1) the hunger, (2) the travel, (3) the enclosing abyss\\\"\\r\\n\\r\\nwhich begs the question... what else is there?\",\"album_id\":346865330,\"album_title\":\"from here, out there\",\"release_date\":1706140800,\"is_purchasable\":true,\"free_download\":false,\"is_preorder\":false,\"tags\":[{\"name\":\"Hip-Hop/Rap\",\"norm_name\":\"hip-hop-rap\",\"url\":\"/discover/hip-hop-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"abstract rap\",\"norm_name\":\"abstract-rap\",\"url\":\"/discover/abstract-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"alternative hip-hop\",\"norm_name\":\"alternative-hip-hop\",\"url\":\"/discover/alternative-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"art rap\",\"norm_name\":\"art-rap\",\"url\":\"/discover/art-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"experimental hip-hop\",\"norm_name\":\"experimental-hip-hop\",\"url\":\"/discover/experimental-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"indie rap\",\"norm_name\":\"indie-rap\",\"url\":\"/discover/indie-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"Montreal\",\"norm_name\":\"montreal\",\"url\":\"/discover/montreal\",\"isloc\":true,\"loc_id\":2925499043,\"geoname\":{\"id\":6077243,\"name\":\"Montreal\",\"fullname\":\"Montreal, Quebec\"}}],\"currency\":\"USD\",\"is_set_price\":false,\"price\":0.0,\"require_email\":true,\"label\":null,\"label_id\":null,\"package_details_lite\":{},\"has_digital_download\":true,\"num_downloadable_tracks\":8,\"merch_sold_out\":true,\"streaming_limit\":3}",
+    "latestUrl": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d346865330\u0026tralbum_type\u003da"
+  }
+}

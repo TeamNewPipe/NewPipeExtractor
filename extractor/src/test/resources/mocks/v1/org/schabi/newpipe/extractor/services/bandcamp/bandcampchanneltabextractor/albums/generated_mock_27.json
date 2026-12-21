@@ -1,0 +1,62 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d386481160\u0026tralbum_type\u003da",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "",
+    "responseHeaders": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "cache-control": [
+        "no-cache, no-store"
+      ],
+      "content-type": [
+        "application/json; charset\u003dUTF-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 20:48:13 GMT"
+      ],
+      "server": [
+        "nginx"
+      ],
+      "set-cookie": [
+        "BACKENDID3\u003dflexocentral-ss3b-4; path\u003d/; Secure"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "via": [
+        "1.1 varnish, 1.1 varnish"
+      ],
+      "x-cache": [
+        "MISS, MISS"
+      ],
+      "x-cache-hits": [
+        "0, 0"
+      ],
+      "x-served-by": [
+        "cache-ber1080047-BER, cache-ber1080047-BER, cache-ber1080055-BER"
+      ],
+      "x-timer": [
+        "S1797886094.635469,VS0,VE145"
+      ]
+    },
+    "responseBody": "{\"id\":386481160,\"type\":\"a\",\"title\":\"from here, out there (DELUXE)\",\"bandcamp_url\":\"https://cropscropscrops.bandcamp.com/album/from-here-out-there-deluxe\",\"art_id\":2200178034,\"band\":{\"band_id\":2831644810,\"name\":\"cropscropscrops\",\"image_id\":48041167,\"bio\":\"ohio-born/montreal-based indie rapper, producer, and video slicer. builder of glitch, narrative, and cracking staircases. here for the longest of hauls.\\n\\nINQUIRIES --\u003e cropsx3@gmail.com\",\"location\":\"Montreal, Québec\"},\"tralbum_artist\":\"cropscropscrops \u0026 vaygrnt\",\"package_art\":[],\"featured_track_id\":1312623412,\"tracks\":[{\"track_id\":1312623412,\"track_license_id\":null,\"title\":\"hands\",\"track_num\":1,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d1312623412\u0026ts\u003d1797886083\u0026t\u003d57972a26db458aa0d3d36d1f1f4b2d459730ca45\"},\"duration\":137.173,\"encodings_id\":2831671822,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":386481160,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/hands\"},{\"track_id\":853721142,\"track_license_id\":null,\"title\":\"out of the woods (feat. Static Res)\",\"track_num\":2,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d853721142\u0026ts\u003d1797886083\u0026t\u003d924b74a2ab33b5deb2634cae506454581bbaece9\"},\"duration\":141.892,\"encodings_id\":2501701884,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":386481160,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/out-of-the-woods-feat-static-res\"},{\"track_id\":2410125999,\"track_license_id\":null,\"title\":\"blubird\",\"track_num\":3,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2410125999\u0026ts\u003d1797886083\u0026t\u003d12c7f0147d5d7d3c8696dc0ff2c3ce4b6fd0c001\"},\"duration\":88.7308,\"encodings_id\":1850491827,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":386481160,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/blubird\"},{\"track_id\":2861291643,\"track_license_id\":null,\"title\":\"boulangerie POM\",\"track_num\":4,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2861291643\u0026ts\u003d1797886083\u0026t\u003d2d546d7517f59dc4386b44888a8b2e9c04c5e6cc\"},\"duration\":123.315,\"encodings_id\":1401552771,\"album_title\":null,\"band_name\":\"cropscropscrops \u0026 vaygrnt\",\"art_id\":null,\"album_id\":386481160,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/boulangerie-pom\"}],\"credits\":\"relevant to all songs --\u003e\\r\\nwritten \u0026 performed by cropscropscrops\\r\\nadditional vocal performance by Static Res (track 2)\\r\\nproduced by vaygrnt\\r\\nmixed \u0026 mastered by vaygrnt\\r\\nrecorded in cropscropscrops home studio montreal, qc, in an airbnb in Medellin Colombia and wherever Static recorded his verse we\u0027ll have to ask him\",\"about\":\"more location more time more elsewhere\\r\\n\\r\\nvaygrnt and I put a lot of heart and soul into this project and we wanted to send this era out with one final kick\\r\\n\\r\\nhere are 4 additional songs that we believe fit right within the landscape of this project\\r\\n\\r\\nwhether they be the person sitting on the beach looking out at the rock, the bird searching the water for something to take home, or someone yet to enter the scene, we hope each one touches on what we tried to convey across this work\\r\\n\\r\\nspecial thanks to Static Res for his contribution on track 2, out of the woods\\r\\n\\r\\nthanks for listening!\\r\\n\\r\\nthe description from \\\"from here, out there\\\" still obviously applies... here it is in full:\\r\\n\\r\\n\\\"everything is barely weeks. everything is days. we have minutes to live\\\" - don delillo\\r\\n\\r\\nfrom here, out there is the first outing between cropscropscrops and vaygrnt. written, recorded and worked through through the 2nd half of 2023 the project is a succinct 18 minutes that exist like a short film, a novella, a memorable lunch.\\r\\n\\r\\nfrom here, out there shows its cards right from the first track. the thesis only 75 seconds in:\\r\\n\\r\\n\\\"first comes (1) the hunger, (2) the travel, (3) the enclosing abyss\\\"\\r\\n\\r\\nwhich begs the question... what else is there?\\r\\ncredits\\r\\n\\r\\nDELUXE released March, 7th 2024\",\"album_id\":386481160,\"album_title\":\"from here, out there (DELUXE)\",\"release_date\":1709769600,\"is_purchasable\":true,\"free_download\":false,\"is_preorder\":false,\"tags\":[{\"name\":\"Hip-Hop/Rap\",\"norm_name\":\"hip-hop-rap\",\"url\":\"/discover/hip-hop-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"abstract rap\",\"norm_name\":\"abstract-rap\",\"url\":\"/discover/abstract-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"alternative hip-hop\",\"norm_name\":\"alternative-hip-hop\",\"url\":\"/discover/alternative-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"art rap\",\"norm_name\":\"art-rap\",\"url\":\"/discover/art-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"experimental hip-hop\",\"norm_name\":\"experimental-hip-hop\",\"url\":\"/discover/experimental-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"indie rap\",\"norm_name\":\"indie-rap\",\"url\":\"/discover/indie-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"Montreal\",\"norm_name\":\"montreal\",\"url\":\"/discover/montreal\",\"isloc\":true,\"loc_id\":2925499043,\"geoname\":{\"id\":6077243,\"name\":\"Montreal\",\"fullname\":\"Montreal, Quebec\"}}],\"currency\":\"USD\",\"is_set_price\":false,\"price\":0.0,\"require_email\":true,\"label\":null,\"label_id\":null,\"package_details_lite\":{},\"has_digital_download\":true,\"num_downloadable_tracks\":4,\"merch_sold_out\":true,\"streaming_limit\":3}",
+    "latestUrl": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d386481160\u0026tralbum_type\u003da"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d626805619\u0026tralbum_type\u003da",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "",
+    "responseHeaders": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "cache-control": [
+        "no-cache, no-store"
+      ],
+      "content-type": [
+        "application/json; charset\u003dUTF-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 20:48:03 GMT"
+      ],
+      "server": [
+        "nginx"
+      ],
+      "set-cookie": [
+        "BACKENDID3\u003dflexocentral-dqxg-1; path\u003d/; Secure"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "via": [
+        "1.1 varnish, 1.1 varnish"
+      ],
+      "x-cache": [
+        "MISS, MISS"
+      ],
+      "x-cache-hits": [
+        "0, 0"
+      ],
+      "x-served-by": [
+        "cache-ber1080030-BER, cache-ber1080030-BER, cache-ber1080055-BER"
+      ],
+      "x-timer": [
+        "S1797886083.276078,VS0,VE188"
+      ]
+    },
+    "responseBody": "{\"id\":626805619,\"type\":\"a\",\"title\":\"up/down \u0026 fair enough\",\"bandcamp_url\":\"https://cropscropscrops.bandcamp.com/album/up-down-fair-enough\",\"art_id\":1175071298,\"band\":{\"band_id\":2831644810,\"name\":\"cropscropscrops\",\"image_id\":48041167,\"bio\":\"ohio-born/montreal-based indie rapper, producer, and video slicer. builder of glitch, narrative, and cracking staircases. here for the longest of hauls.\\n\\nINQUIRIES --\u003e cropsx3@gmail.com\",\"location\":\"Montreal, Québec\"},\"tralbum_artist\":\"cropscropscrops\",\"package_art\":[],\"featured_track_id\":1125890171,\"tracks\":[{\"track_id\":1125890171,\"track_license_id\":null,\"title\":\"up/down\",\"track_num\":1,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d1125890171\u0026ts\u003d1797886083\u0026t\u003d2744b13a70f5cdbad3d0e50feae12700715bbce6\"},\"duration\":118.0,\"encodings_id\":713942549,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":626805619,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":false,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/up-down\"},{\"track_id\":3401444626,\"track_license_id\":null,\"title\":\"fair enough\",\"track_num\":2,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d3401444626\u0026ts\u003d1797886083\u0026t\u003d5b7b98be39cf6bb2711e209f6908636ad79ac52b\"},\"duration\":153.158,\"encodings_id\":4144292932,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":626805619,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":false,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/fair-enough\"}],\"credits\":\"written \u0026 performed by cropscropscrops\\r\\nproduced by klwn cat\\r\\nmixed by cropscropscrops, klwn cat \u0026 steel tipped dove\\r\\nmastered by steel tipped dove\",\"about\":\"2 tracks\",\"album_id\":626805619,\"album_title\":\"up/down \u0026 fair enough\",\"release_date\":1739923200,\"is_purchasable\":true,\"free_download\":false,\"is_preorder\":false,\"tags\":[{\"name\":\"Hip-Hop/Rap\",\"norm_name\":\"hip-hop-rap\",\"url\":\"/discover/hip-hop-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"abstract rap\",\"norm_name\":\"abstract-rap\",\"url\":\"/discover/abstract-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"alternative hip-hop\",\"norm_name\":\"alternative-hip-hop\",\"url\":\"/discover/alternative-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"art rap\",\"norm_name\":\"art-rap\",\"url\":\"/discover/art-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"experimental hip-hop\",\"norm_name\":\"experimental-hip-hop\",\"url\":\"/discover/experimental-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"indie rap\",\"norm_name\":\"indie-rap\",\"url\":\"/discover/indie-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"Montreal\",\"norm_name\":\"montreal\",\"url\":\"/discover/montreal\",\"isloc\":true,\"loc_id\":2925499043,\"geoname\":{\"id\":6077243,\"name\":\"Montreal\",\"fullname\":\"Montreal, Quebec\"}}],\"currency\":\"USD\",\"is_set_price\":false,\"price\":0.0,\"require_email\":false,\"label\":null,\"label_id\":null,\"package_details_lite\":{},\"has_digital_download\":true,\"num_downloadable_tracks\":2,\"merch_sold_out\":true,\"streaming_limit\":3}",
+    "latestUrl": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d626805619\u0026tralbum_type\u003da"
+  }
+}
