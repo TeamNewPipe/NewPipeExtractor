@@ -1,0 +1,68 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:135535700/3876ce95-8bfb-479b-b43e-fa77ce6b3b32/stream/progressive?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjNhNGVjMDg0LWM3MGYtNDVhZS04ODQwLTBiNzJlOGRlMDlkOCIsImlhdCI6MTc5Nzg3NjA1OH0.yzVP04zbl-fw6Cyub7YE5Jo93L4imJHY72qDeFAgg8w",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "OK",
+    "responseHeaders": {
+      "cache-control": [
+        "private, max-age\u003d0"
+      ],
+      "connection": [
+        "keep-alive"
+      ],
+      "content-type": [
+        "application/json; charset\u003dutf-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 18:00:59 GMT"
+      ],
+      "referrer-policy": [
+        "no-referrer"
+      ],
+      "server": [
+        "am/2"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Origin"
+      ],
+      "via": [
+        "1.1 0f2cc30066f82a3492113a7d3ebae254.cloudfront.net (CloudFront)"
+      ],
+      "x-amz-cf-id": [
+        "YFy03lKLd3JFZjrvVlSakdURAnMf5ayLg3jYQ0Clmy6jueGiFqTSKQ\u003d\u003d"
+      ],
+      "x-amz-cf-pop": [
+        "FRA60-P14"
+      ],
+      "x-cache": [
+        "Miss from cloudfront"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "DENY"
+      ],
+      "x-robots-tag": [
+        "noindex"
+      ]
+    },
+    "responseBody": "{\"url\":\"https://cf-media.sndcdn.com/LLAz2k0c4uom.128.mp3?Policy\u003deyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiKjovL2NmLW1lZGlhLnNuZGNkbi5jb20vTExBejJrMGM0dW9tLjEyOC5tcDMqIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk3ODc2MzYyfX19XX0_\u0026Signature\u003dM9qApld8vtjKTeL-Vrx0zxHO3SvxhSpiEftaGTT7CqrdJuknM1GmNWcuKL14JuQXG8B2c30QF1ufLv2xtFJc-~vsiOBOdeK~YJAIGAmb5zbHeOqvB4AScUI8X-HIH6Z81QiZnqv7iCij8e1AvqDyigo7K~r4SrWvy0zx0TpJ7VXLsR~TFMApgJxZc2e2EZ6CWkWs2eT2j8TRXJ2iyUYW3Eqckmmk~tV6umvedDWI-uGQDJudKizlCLPL3idi3GQnK8uOBMVbvvjaLTULS7sBHlN9uWowPqSzg5ryMwFXQ0Ot7HBTovh7wd-XLDgcSrxnathsX1Ukv1TYTbVkOMVUEw__\u0026Key-Pair-Id\u003dAPKAI6TU7MMXM5DG6EPQ\"}",
+    "latestUrl": "https://api-v2.soundcloud.com/media/soundcloud:tracks:135535700/3876ce95-8bfb-479b-b43e-fa77ce6b3b32/stream/progressive?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjNhNGVjMDg0LWM3MGYtNDVhZS04ODQwLTBiNzJlOGRlMDlkOCIsImlhdCI6MTc5Nzg3NjA1OH0.yzVP04zbl-fw6Cyub7YE5Jo93L4imJHY72qDeFAgg8w"
+  }
+}

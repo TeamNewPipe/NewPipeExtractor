@@ -1,7 +1,7 @@
 {
   "request": {
     "httpMethod": "GET",
-    "url": "https://w.soundcloud.com/player/?url\u003dhttps%3A%2F%2Fapi.soundcloud.com%2Fusers%2F8553751",
+    "url": "https://api-widget.soundcloud.com/resolve?url\u003dhttp%3A%2F%2Fsoundcloud.com%2Fmonstercat\u0026format\u003djson\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
     "headers": {
       "Accept-Language": [
         "en-GB, en;q\u003d0.9"
@@ -14,16 +14,22 @@
   },
   "response": {
     "responseCode": 200,
-    "responseMessage": "",
+    "responseMessage": "OK",
     "responseHeaders": {
       "cache-control": [
-        "public, max-age\u003d300"
+        "private, max-age\u003d0"
+      ],
+      "connection": [
+        "keep-alive"
       ],
       "content-type": [
-        "text/html"
+        "application/json; charset\u003dutf-8"
       ],
       "date": [
-        "Mon, 09 Nov 2026 09:09:56 GMT"
+        "Mon, 21 Dec 2026 18:01:29 GMT"
+      ],
+      "referrer-policy": [
+        "no-referrer"
       ],
       "server": [
         "am/2"
@@ -32,22 +38,31 @@
         "max-age\u003d63072000"
       ],
       "vary": [
-        "Accept-Encoding"
+        "Origin"
       ],
       "via": [
-        "sssr, 1.1 2d148e8afd5950255ce014a0e33236f4.cloudfront.net (CloudFront)"
+        "1.1 a95e3ddc09a8118950740e900d11ffc8.cloudfront.net (CloudFront)"
       ],
       "x-amz-cf-id": [
-        "x--J86uBKfgZV_5O3QAoZmOZx3IHBrV-t4ig5mn0m2V405x6UP7ahQ\u003d\u003d"
+        "T604KsuJJycN7fKEmzgUHZoqkLfao4d9kwQT9DqIrRZbkmKWECk7jg\u003d\u003d"
       ],
       "x-amz-cf-pop": [
-        "FRA56-P14"
+        "FRA60-P12"
       ],
       "x-cache": [
-        "Hit from cloudfront"
+        "Miss from cloudfront"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "DENY"
+      ],
+      "x-robots-tag": [
+        "noindex"
       ]
     },
-    "responseBody": "\u003c!DOCTYPE html\u003e\n\u003chtml lang\u003d\"en\"\u003e\n\u003chead\u003e\n  \u003cmeta charset\u003d\"UTF-8\"\u003e\n\n  \n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//api-widget.soundcloud.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//sb.scorecardresearch.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//api.soundcloud.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//va.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//i1.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//i2.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//i3.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//i4.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//w1.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//wis.sndcdn.com\"\u003e\n  \u003clink rel\u003d\"dns-prefetch\" href\u003d\"//style.sndcdn.com\"\u003e\n  \n  \u003cmeta name\u003d\"robots\" content\u003d\"noindex, follow\"\u003e\n  \u003cmeta http-equiv\u003d\"X-UA-Compatible\" content\u003d\"IE\u003dedge,chrome\u003d1\"\u003e\n  \u003cmeta name\u003d\"viewport\" content\u003d\"width\u003ddevice-width,minimum-scale\u003d1,maximum-scale\u003d1,user-scalable\u003dno\"\u003e\n  \u003clink rel\u003d\"canonical\" href\u003d\"https://soundcloud.com/monstercat\"\u003e\n\n  \u003ctitle\u003eSoundCloud Widget\u003c/title\u003e\n\n  \n  \u003cscript\u003e\n  (function () {\n    window.ddjskey \u003d \u00277FC6D561817844F25B65CDD97F28A1\u0027;\n    // https://docs.datadome.co/docs/how-to-configure-the-javascript-tag\n    window.ddoptions \u003d {\n      ajaxListenerPath: [{\"host\":\"api-widget.soundcloud.com\",\"path\":\"/me\",\"strict\":true},{\"host\":\"api-widget.soundcloud.com\",\"path\":\"/users/*/track_likes/*\",\"strict\":true},{\"host\":\"api-widget.soundcloud.com\",\"path\":\"/me/followings/*\",\"strict\":true},{\"host\":\"api-widget.soundcloud.com\",\"path\":\"/users/*/tracks\",\"strict\":true}],\n      overrideAbortFetch: true,\n      sessionByHeader: true,\n      cookieName: \u0027datadome\u0027,\n      endpoint: \u0027https://dwt.soundcloud.com/js/\u0027,\n      disableAutoRefreshOnCaptchaPassed: true,\n      enableTagEvents: true,\n      abortAsyncOnCaptchaDisplay: false,\n    };\n  })();\n\u003c/script\u003e\n\u003cscript src\u003d\"https://dwt.soundcloud.com/tags.js\" async\u003e\u003c/script\u003e\n\n\n  \n  \u003cbase target\u003d\"_blank\"\u003e\n  \n\u003c/head\u003e\n\u003cbody style\u003d\"margin:0\"\u003e\n  \u003cdiv id\u003d\"widget\" class\u003d\"widget g-background-default g-shadow-inset\" style\u003d\"height:100%\"\u003e\u003c/div\u003e\n  \u003cscript src\u003d\"https://widget.sndcdn.com/widget-4-ad7257f4af62.js\" crossorigin\u003e\u003c/script\u003e\n  \n    \u003cscript crossorigin src\u003d\"https://widget.sndcdn.com/widget-8-763ec017f00f.js\"\u003e\u003c/script\u003e\n  \n    \u003cscript crossorigin src\u003d\"https://widget.sndcdn.com/widget-9-4c43fee4c24f.js\"\u003e\u003c/script\u003e\n  \n  \n  \u003cscript\u003ewindow.innerHeight\u003c\u003d20\u0026\u0026document.body.classList.add(\"mini-player\")\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003e\n",
-    "latestUrl": "https://w.soundcloud.com/player/?url\u003dhttps%3A%2F%2Fapi.soundcloud.com%2Fusers%2F8553751"
+    "responseBody": "{\"avatar_url\":\"https://i1.sndcdn.com/avatars-sidBHub4V2cPOKYS-0qNGsA-large.jpg\",\"city\":\"Vancouver\",\"comments_count\":0,\"country_code\":\"CA\",\"created_at\":null,\"creator_subscriptions\":[{\"product\":{\"id\":\"creator-pro-unlimited\"}}],\"creator_subscription\":{\"product\":{\"id\":\"creator-pro-unlimited\"}},\"description\":\"Empowering a creative and passionate community through innovation. Welcome to the Family!\",\"followers_count\":1145681,\"followings_count\":61,\"first_name\":\"\",\"full_name\":\"\",\"groups_count\":0,\"id\":8553751,\"kind\":\"user\",\"last_modified\":\"2024-10-31T21:27:57Z\",\"last_name\":\"\",\"likes_count\":97,\"playlist_likes_count\":18,\"permalink\":\"monstercat\",\"permalink_url\":\"https://soundcloud.com/monstercat\",\"playlist_count\":623,\"reposts_count\":null,\"track_count\":5383,\"uri\":\"https://api.soundcloud.com/users/soundcloud%3Ausers%3A8553751\",\"urn\":\"soundcloud:users:8553751\",\"username\":\"Monstercat\",\"verified\":true,\"visuals\":{\"urn\":\"soundcloud:users:8553751\",\"enabled\":true,\"visuals\":[{\"urn\":\"soundcloud:visuals:158479158\",\"entry_time\":0,\"visual_url\":\"https://i1.sndcdn.com/visuals-000008553751-v0Qs0Z-original.jpg\"}],\"tracking\":null},\"badges\":{\"pro\":false,\"creator_mid_tier\":false,\"pro_unlimited\":true,\"verified\":true},\"station_urn\":\"soundcloud:system-playlists:artist-stations:8553751\",\"station_permalink\":\"artist-stations:8553751\",\"date_of_birth\":null}",
+    "latestUrl": "https://api-widget.soundcloud.com/resolve?url\u003dhttp%3A%2F%2Fsoundcloud.com%2Fmonstercat\u0026format\u003djson\u0026client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t"
   }
 }

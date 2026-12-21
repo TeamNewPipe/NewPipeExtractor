@@ -1,7 +1,7 @@
 {
   "request": {
     "httpMethod": "GET",
-    "url": "https://api-widget.soundcloud.com/resolve?url\u003dhttps%3A%2F%2Fsoundcloud.com%2Fithinkthatthisuserdontexist\u0026format\u003djson\u0026client_id\u003d39AVoiZVrdvJEMFLH8T0c5WGshQaAPRJ",
+    "url": "https://api-v2.soundcloud.com/tracks/565847238/comments?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026threaded\u003d0\u0026filter_replies\u003d1",
     "headers": {
       "Accept-Language": [
         "en-GB, en;q\u003d0.9"
@@ -13,8 +13,8 @@
     }
   },
   "response": {
-    "responseCode": 404,
-    "responseMessage": "Not Found",
+    "responseCode": 200,
+    "responseMessage": "OK",
     "responseHeaders": {
       "cache-control": [
         "private, max-age\u003d0"
@@ -26,7 +26,7 @@
         "application/json; charset\u003dutf-8"
       ],
       "date": [
-        "Mon, 09 Nov 2026 09:09:58 GMT"
+        "Mon, 21 Dec 2026 18:01:13 GMT"
       ],
       "referrer-policy": [
         "no-referrer"
@@ -41,16 +41,16 @@
         "Origin"
       ],
       "via": [
-        "1.1 265dfe1af97e54936c7a17fedf2ee5ca.cloudfront.net (CloudFront)"
+        "1.1 0f2cc30066f82a3492113a7d3ebae254.cloudfront.net (CloudFront)"
       ],
       "x-amz-cf-id": [
-        "bzOoW-Jy583Tz5SB0-ppg8DAYMvvpFfNwfD90PrlJr-qN1E95ZpMxg\u003d\u003d"
+        "wC631K9ZqC8g4QLnPnG1DIf-RAW5RVW1pKBUlvqELbcjX4G1MqQ7xg\u003d\u003d"
       ],
       "x-amz-cf-pop": [
-        "FRA60-P12"
+        "FRA60-P14"
       ],
       "x-cache": [
-        "Error from cloudfront"
+        "Miss from cloudfront"
       ],
       "x-content-type-options": [
         "nosniff"
@@ -62,7 +62,7 @@
         "noindex"
       ]
     },
-    "responseBody": "{}",
-    "latestUrl": "https://api-widget.soundcloud.com/resolve?url\u003dhttps%3A%2F%2Fsoundcloud.com%2Fithinkthatthisuserdontexist\u0026format\u003djson\u0026client_id\u003d39AVoiZVrdvJEMFLH8T0c5WGshQaAPRJ"
+    "responseBody": "{\"collection\":[],\"next_href\":null,\"query_urn\":null}",
+    "latestUrl": "https://api-v2.soundcloud.com/tracks/565847238/comments?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026threaded\u003d0\u0026filter_replies\u003d1"
   }
 }
