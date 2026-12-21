@@ -1,0 +1,68 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/91916142-2a51-41aa-8911-dd3099e1c2d1/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5Nzg3OTc1N30.pPIXogyGK-BXK7AdEF0Db4xsHOVh1n-xnw0VrAIntiA",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "OK",
+    "responseHeaders": {
+      "cache-control": [
+        "private, max-age\u003d0"
+      ],
+      "connection": [
+        "keep-alive"
+      ],
+      "content-type": [
+        "application/json; charset\u003dutf-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 19:02:38 GMT"
+      ],
+      "referrer-policy": [
+        "no-referrer"
+      ],
+      "server": [
+        "am/2"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Origin"
+      ],
+      "via": [
+        "1.1 476fd70bdb0e3f01a7cdbc322ceae0d8.cloudfront.net (CloudFront)"
+      ],
+      "x-amz-cf-id": [
+        "W5uz4rZYMm3szryOXPDz8N5ki-LLkSDDAVj5rwG96EtMr9g6RIX7xw\u003d\u003d"
+      ],
+      "x-amz-cf-pop": [
+        "FRA60-P14"
+      ],
+      "x-cache": [
+        "Miss from cloudfront"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "DENY"
+      ],
+      "x-robots-tag": [
+        "noindex"
+      ]
+    },
+    "responseBody": "{\"url\":\"https://playback.media-streaming.soundcloud.cloud/c0pKdm873wVA/aac_96k/91916142-2a51-41aa-8911-dd3099e1c2d1/playlist.m3u8?expires\u003d1797887187\u0026Policy\u003deyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wbGF5YmFjay5tZWRpYS1zdHJlYW1pbmcuc291bmRjbG91ZC5jbG91ZC9jMHBLZG04NzN3VkEvYWFjXzk2ay85MTkxNjE0Mi0yYTUxLTQxYWEtODkxMS1kZDMwOTllMWMyZDEvcGxheWxpc3QubTN1OD9leHBpcmVzPTE3OTc4ODcxODciLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTc4ODAxMDd9fX1dfQ__\u0026Signature\u003dKaFRWt6gdTu-yLySSex75o8vkY6EpicFahMLg2EynbZuZKnM1sAV4GtPaB12jJ4HHIsHy7zFqs96xcS1l44uT5V5MdXEexymmjmPWzc6OLelLv3mXnyT4JjwnU~eoCPLdBB1umRJUvr9B0ei53kz2i3~KQtGNHW0cd8jLEYHAGLtxUTJVNFsTX2MZI3vM8PLNGDwmRS5IENwNt5io75opcIC1HrK4V64b1Tci8LfdpDvMGPBL7VqccpfIH4SMTKnXQYT0dj1xZXQ8PWrjcI1FaNk8uF8bHtVnCY1CvkcjHxXCDFnbTQHnPGuQoXhxseMb~vS2UMaTxjfEMs5zN0UYw__\u0026Key-Pair-Id\u003dK34606QXLEIRF3\"}",
+    "latestUrl": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/91916142-2a51-41aa-8911-dd3099e1c2d1/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5Nzg3OTc1N30.pPIXogyGK-BXK7AdEF0Db4xsHOVh1n-xnw0VrAIntiA"
+  }
+}
