@@ -29,7 +29,8 @@ public class SoundcloudStreamExtractorTest {
     private static final String SOUNDCLOUD = "https://soundcloud.com/";
 
     @Nested
-    class SoundcloudGeoRestrictedTrack extends DefaultStreamExtractorTest implements InitSoundcloudTest {
+    @Disabled("This is a SoundcloudGoPlus Track now. We need a different track.")
+    class  SoundcloudGeoRestrictedTrack extends DefaultStreamExtractorTest implements InitSoundcloudTest {
         private static final String ID = "one-touch";
         private static final String UPLOADER = SOUNDCLOUD + "jessglynne";
         private static final int TIMESTAMP = 0;
@@ -174,7 +175,6 @@ public class SoundcloudStreamExtractorTest {
         @Nullable @Override public String expectedTextualUploadDate() { return "2022-10-03T18:49:49Z"; }
         @Override public long expectedLikeCountAtLeast() { return 10; }
         @Override public long expectedDislikeCountAtLeast() { return -1; }
-        @Override public boolean expectedHasRelatedItems() { return false; }
         @Override public boolean expectedHasVideoStreams() { return false; }
         @Override public boolean expectedHasSubtitles() { return false; }
         @Override public boolean expectedHasFrames() { return false; }
