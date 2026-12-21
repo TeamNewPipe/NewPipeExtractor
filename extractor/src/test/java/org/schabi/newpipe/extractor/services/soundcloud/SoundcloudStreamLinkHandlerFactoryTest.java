@@ -9,20 +9,19 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.schabi.newpipe.extractor.InitNewPipeTest;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.services.soundcloud.linkHandler.SoundcloudStreamLinkHandlerFactory;
 
 /**
  * Test for {@link SoundcloudStreamLinkHandlerFactory}
  */
-public class SoundcloudStreamLinkHandlerFactoryTest implements InitNewPipeTest {
+public class SoundcloudStreamLinkHandlerFactoryTest implements InitSoundcloudTest {
     private SoundcloudStreamLinkHandlerFactory linkHandler;
 
     @Override
     @BeforeAll
     public void setUp() throws Exception {
-        InitNewPipeTest.super.setUp();
+        InitSoundcloudTest.super.setUp();
         linkHandler = SoundcloudStreamLinkHandlerFactory.getInstance();
     }
 

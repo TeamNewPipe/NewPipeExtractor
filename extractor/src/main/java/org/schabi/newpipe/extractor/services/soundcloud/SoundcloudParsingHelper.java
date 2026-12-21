@@ -138,6 +138,13 @@ public final class SoundcloudParsingHelper {
         throw new ExtractionException("Couldn't extract client id");
     }
 
+    /**
+     * Reset the SoundCloud client id. Should only be used by tests.
+     */
+    public static synchronized void resetClientId() {
+        clientId = null;
+    }
+
     @Nullable
     public static DateWrapper parseDate(final String uploadDate) throws ParsingException {
         try {

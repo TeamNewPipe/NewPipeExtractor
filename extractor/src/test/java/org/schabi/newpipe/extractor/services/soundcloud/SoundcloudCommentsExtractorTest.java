@@ -29,7 +29,7 @@ public class SoundcloudCommentsExtractorTest {
      * exception propagates and kills the app.</p>
      */
     @Nested
-    class TrackWithComments extends DefaultSimpleExtractorTest<CommentsExtractor> {
+    class TrackWithComments extends DefaultSimpleExtractorTest<CommentsExtractor> implements InitSoundcloudTest {
         // This track is known to reproduce issue #1243: it has comments, but when pagination
         // exhausts the pages the API returns next_href=null, which previously caused a crash.
         private static final String URL = "https://soundcloud.com/user-722618400/a-real-playa";
@@ -74,7 +74,7 @@ public class SoundcloudCommentsExtractorTest {
      * the initial page must load without error, return no items, and have no next page.</p>
      */
     @Nested
-    class TrackWithNoComments extends DefaultSimpleExtractorTest<CommentsExtractor> {
+    class TrackWithNoComments extends DefaultSimpleExtractorTest<CommentsExtractor> implements InitSoundcloudTest {
         private static final String URL = "https://soundcloud.com/user285130010/jdkskls";
 
         @Override

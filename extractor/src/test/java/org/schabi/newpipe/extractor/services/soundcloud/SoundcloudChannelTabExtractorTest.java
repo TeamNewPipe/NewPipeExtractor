@@ -18,7 +18,7 @@ import java.util.List;
 
 class SoundcloudChannelTabExtractorTest {
 
-    static class Tracks extends DefaultListExtractorTest<ChannelTabExtractor> {
+    static class Tracks extends DefaultListExtractorTest<ChannelTabExtractor> implements InitSoundcloudTest {
         @Override
         protected ChannelTabExtractor createExtractor() throws Exception {
             return SoundCloud.getChannelTabExtractorFromId("10494998", ChannelTabs.TRACKS);
@@ -39,7 +39,7 @@ class SoundcloudChannelTabExtractorTest {
         }
     }
 
-    static class Playlists extends DefaultListExtractorTest<ChannelTabExtractor> {
+    static class Playlists extends DefaultListExtractorTest<ChannelTabExtractor> implements InitSoundcloudTest {
         @Override
         protected ChannelTabExtractor createExtractor() throws Exception {
             return SoundCloud.getChannelTabExtractorFromId("157193072", ChannelTabs.PLAYLISTS);
@@ -53,7 +53,7 @@ class SoundcloudChannelTabExtractorTest {
         @Override public InfoItem.InfoType expectedInfoItemType() { return InfoItem.InfoType.PLAYLIST; }
     }
 
-    static class Albums extends DefaultListExtractorTest<ChannelTabExtractor> {
+    static class Albums extends DefaultListExtractorTest<ChannelTabExtractor> implements InitSoundcloudTest {
         @Override
         protected ChannelTabExtractor createExtractor() throws Exception {
             return SoundCloud.getChannelTabExtractorFromId("4803918", ChannelTabs.ALBUMS);
@@ -67,7 +67,7 @@ class SoundcloudChannelTabExtractorTest {
         @Override public InfoItem.InfoType expectedInfoItemType() { return InfoItem.InfoType.PLAYLIST; }
     }
 
-    static class LikesOnlyTracks extends DefaultListExtractorTest<ChannelTabExtractor> {
+    static class LikesOnlyTracks extends DefaultListExtractorTest<ChannelTabExtractor> implements InitSoundcloudTest {
         @Override
         protected ChannelTabExtractor createExtractor() throws Exception {
             return SoundCloud.getChannelTabExtractorFromId("30854092", ChannelTabs.LIKES);
@@ -81,7 +81,7 @@ class SoundcloudChannelTabExtractorTest {
         @Override public InfoItem.InfoType expectedInfoItemType() { return InfoItem.InfoType.STREAM; }
     }
 
-    static class LikesOnlyPlaylists extends DefaultListExtractorTest<ChannelTabExtractor> {
+    static class LikesOnlyPlaylists extends DefaultListExtractorTest<ChannelTabExtractor> implements InitSoundcloudTest {
         @Override
         protected ChannelTabExtractor createExtractor() throws Exception {
             return SoundCloud.getChannelTabExtractorFromId("1280839267", ChannelTabs.LIKES);
@@ -95,7 +95,7 @@ class SoundcloudChannelTabExtractorTest {
         @Override public InfoItem.InfoType expectedInfoItemType() { return InfoItem.InfoType.PLAYLIST; }
     }
 
-    static class NoEmptyNextPages extends DefaultListExtractorTest<ChannelTabExtractor> {
+    static class NoEmptyNextPages extends DefaultListExtractorTest<ChannelTabExtractor> implements InitSoundcloudTest {
         @Override
         protected ChannelTabExtractor createExtractor() throws Exception {
             return SoundCloud.getChannelTabExtractorFromId("73637815", ChannelTabs.TRACKS);

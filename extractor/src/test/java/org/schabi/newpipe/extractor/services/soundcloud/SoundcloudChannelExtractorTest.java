@@ -31,7 +31,7 @@ public class SoundcloudChannelExtractorTest {
         protected abstract String extractorUrl();
     }
 
-    public static class LilUzi extends Base {
+    public static class LilUzi extends Base implements InitSoundcloudTest {
 
         @Override
         protected String extractorUrl() {
@@ -117,7 +117,7 @@ public class SoundcloudChannelExtractorTest {
         }
     }
 
-    public static class DubMatix extends Base {
+    public static class DubMatix extends Base implements InitSoundcloudTest {
 
         @Override
         protected String extractorUrl() {
