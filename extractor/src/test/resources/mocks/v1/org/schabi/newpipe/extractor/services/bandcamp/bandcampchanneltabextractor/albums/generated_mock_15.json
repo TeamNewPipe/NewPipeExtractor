@@ -1,0 +1,62 @@
+{
+  "request": {
+    "httpMethod": "GET",
+    "url": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d3463372936\u0026tralbum_type\u003da",
+    "headers": {
+      "Accept-Language": [
+        "en-GB, en;q\u003d0.9"
+      ]
+    },
+    "localization": {
+      "languageCode": "en",
+      "countryCode": "GB"
+    }
+  },
+  "response": {
+    "responseCode": 200,
+    "responseMessage": "",
+    "responseHeaders": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "cache-control": [
+        "no-cache, no-store"
+      ],
+      "content-type": [
+        "application/json; charset\u003dUTF-8"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 20:48:06 GMT"
+      ],
+      "server": [
+        "nginx"
+      ],
+      "set-cookie": [
+        "BACKENDID3\u003dflexocentral-2s5x-7; path\u003d/; Secure"
+      ],
+      "strict-transport-security": [
+        "max-age\u003d63072000"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "via": [
+        "1.1 varnish, 1.1 varnish"
+      ],
+      "x-cache": [
+        "MISS, MISS"
+      ],
+      "x-cache-hits": [
+        "0, 0"
+      ],
+      "x-served-by": [
+        "cache-ber1080036-BER, cache-ber1080036-BER, cache-ber1080055-BER"
+      ],
+      "x-timer": [
+        "S1797886086.801357,VS0,VE205"
+      ]
+    },
+    "responseBody": "{\"id\":3463372936,\"type\":\"a\",\"title\":\"w/ a window\",\"bandcamp_url\":\"https://cropscropscrops.bandcamp.com/album/w-a-window\",\"art_id\":3681383784,\"band\":{\"band_id\":2831644810,\"name\":\"cropscropscrops\",\"image_id\":48041167,\"bio\":\"ohio-born/montreal-based indie rapper, producer, and video slicer. builder of glitch, narrative, and cracking staircases. here for the longest of hauls.\\n\\nINQUIRIES --\u003e cropsx3@gmail.com\",\"location\":\"Montreal, Québec\"},\"tralbum_artist\":\"cropscropscrops\",\"package_art\":[],\"featured_track_id\":1975680595,\"tracks\":[{\"track_id\":1975680595,\"track_license_id\":null,\"title\":\"altitude (feat. static res)\",\"track_num\":1,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d1975680595\u0026ts\u003d1797886085\u0026t\u003d1925c89ca3587b0278a68301a6cca03ae45350e0\"},\"duration\":138.857,\"encodings_id\":1433146641,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":3463372936,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/altitude-feat-static-res\"},{\"track_id\":849101111,\"track_license_id\":null,\"title\":\"future tenses\",\"track_num\":2,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d849101111\u0026ts\u003d1797886085\u0026t\u003d9b532c99f9840e5c822c918b0efd80238832ec82\"},\"duration\":173.793,\"encodings_id\":1367784928,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":3463372936,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/future-tenses\"},{\"track_id\":3126411316,\"track_license_id\":null,\"title\":\"couch sore\",\"track_num\":3,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d3126411316\u0026ts\u003d1797886085\u0026t\u003dc5a7f9568861a6a0c245d76e7fff07c2f542a5fa\"},\"duration\":174.737,\"encodings_id\":2791280210,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":3463372936,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/couch-sore\"},{\"track_id\":2758713442,\"track_license_id\":null,\"title\":\"venn diagrams\",\"track_num\":4,\"streaming_url\":{\"mp3-128\":\"https://bandcamp.com/stream_redirect?enc\u003dmp3-128\u0026track_id\u003d2758713442\u0026ts\u003d1797886085\u0026t\u003daba542e5618daae4b7009db6d0a10784015d52df\"},\"duration\":169.716,\"encodings_id\":2897277752,\"album_title\":null,\"band_name\":\"cropscropscrops\",\"art_id\":null,\"album_id\":3463372936,\"is_streamable\":true,\"has_lyrics\":true,\"is_set_price\":false,\"price\":0.0,\"has_digital_download\":true,\"merch_ids\":null,\"merch_sold_out\":null,\"currency\":\"USD\",\"require_email\":true,\"is_purchasable\":true,\"band_id\":2831644810,\"label\":null,\"label_id\":null,\"track_url\":\"https://cropscropscrops.bandcamp.com/track/venn-diagrams\"}],\"credits\":\"all tracks written and performed by cropscropscrops\\r\\nall tracks recorded at cropscropscrops home studio in montreal\\r\\nfeatured artist Static Res on altitude\\r\\nall tracks produced by stale brick\\r\\nadditional production on future tenses from Callan Reese\\r\\nall tracks mixed by Steel Tipped Dove and cropscropscrops\\r\\nall tracks mastered by Steel Tipped Dove\",\"about\":null,\"album_id\":3463372936,\"album_title\":\"w/ a window\",\"release_date\":1693440000,\"is_purchasable\":true,\"free_download\":false,\"is_preorder\":false,\"tags\":[{\"name\":\"Hip-Hop/Rap\",\"norm_name\":\"hip-hop-rap\",\"url\":\"/discover/hip-hop-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"abstract rap\",\"norm_name\":\"abstract-rap\",\"url\":\"/discover/abstract-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"alternative hip-hop\",\"norm_name\":\"alternative-hip-hop\",\"url\":\"/discover/alternative-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"art rap\",\"norm_name\":\"art-rap\",\"url\":\"/discover/art-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"experimental hip-hop\",\"norm_name\":\"experimental-hip-hop\",\"url\":\"/discover/experimental-hip-hop\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"indie rap\",\"norm_name\":\"indie-rap\",\"url\":\"/discover/indie-rap\",\"isloc\":false,\"loc_id\":null,\"geoname\":null},{\"name\":\"Montreal\",\"norm_name\":\"montreal\",\"url\":\"/discover/montreal\",\"isloc\":true,\"loc_id\":2925499043,\"geoname\":{\"id\":6077243,\"name\":\"Montreal\",\"fullname\":\"Montreal, Quebec\"}}],\"currency\":\"USD\",\"is_set_price\":false,\"price\":0.0,\"require_email\":true,\"label\":null,\"label_id\":null,\"package_details_lite\":{},\"has_digital_download\":true,\"num_downloadable_tracks\":4,\"merch_sold_out\":true,\"streaming_limit\":3}",
+    "latestUrl": "https://bandcamp.com/api/mobile/22/tralbum_details?band_id\u003d2831644810\u0026tralbum_id\u003d3463372936\u0026tralbum_type\u003da"
+  }
+}
