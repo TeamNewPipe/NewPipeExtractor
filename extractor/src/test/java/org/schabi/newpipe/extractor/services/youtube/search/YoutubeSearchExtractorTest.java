@@ -402,6 +402,7 @@ public class YoutubeSearchExtractorTest {
         @Nullable @Override public String expectedSearchSuggestion() { return null; }
         @Override public InfoItem.InfoType expectedInfoItemType() { return InfoItem.InfoType.STREAM; }
 
+        @Disabled("Shorts are now served in their own renderers and sections which are not yet extracted")
         @Test
         void testShortFormContent() throws IOException, ExtractionException {
             assertTrue(extractor().getInitialPage()
