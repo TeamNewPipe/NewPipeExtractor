@@ -25,7 +25,7 @@ import java.util.Locale;
  */
 public class DownloaderFactory {
 
-    private static final DownloaderType DEFAULT_DOWNLOADER = DownloaderType.REAL;
+    private static final DownloaderType DEFAULT_DOWNLOADER = DownloaderType.MOCK;
 
     private static DownloaderType cachedDownloaderType;
 
