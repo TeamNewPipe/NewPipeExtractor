@@ -1,4 +1,8 @@
-// Created by Fynn Godau 2019, licensed GNU GPL version 3 or later
+/*
+ * SPDX-FileCopyrightText: 2019 Fynn Godau
+ * SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 
 package org.schabi.newpipe.extractor.services.bandcamp;
 
@@ -6,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.schabi.newpipe.extractor.ExtractorAsserts.assertContains;
 import static org.schabi.newpipe.extractor.ExtractorAsserts.assertTabsContain;
 import static org.schabi.newpipe.extractor.ServiceList.Bandcamp;
 
@@ -20,13 +25,13 @@ public class BandcampChannelExtractorTest extends DefaultSimpleExtractorTest<Cha
 
     @Override
     protected ChannelExtractor createExtractor() throws Exception {
-        return Bandcamp.getChannelExtractor("https://toupie.bandcamp.com/releases");
+        return Bandcamp.getChannelExtractor("https://cropscropscrops.bandcamp.com/releases");
     }
 
     @Test
     @Override
     public void testDescription() throws Exception {
-        assertEquals("making music:)", extractor().getDescription());
+        assertContains("montreal-based", extractor().getDescription());
     }
 
     @Test
@@ -68,31 +73,31 @@ public class BandcampChannelExtractorTest extends DefaultSimpleExtractorTest<Cha
     @Test
     @Override
     public void testName() throws Exception {
-        assertEquals("toupie", extractor().getName());
+        assertEquals("cropscropscrops", extractor().getName());
     }
 
     @Test
     @Override
     public void testId() throws Exception {
-        assertEquals("2450875064", extractor().getId());
+        assertEquals("2831644810", extractor().getId());
     }
 
     @Test
     @Override
     public void testUrl() throws Exception {
-        assertEquals("https://toupie.bandcamp.com", extractor().getUrl());
+        assertEquals("https://cropscropscrops.bandcamp.com", extractor().getUrl());
     }
 
     @Test
     @Override
     public void testOriginalUrl() throws Exception {
-        assertEquals("https://toupie.bandcamp.com", extractor().getUrl());
+        assertEquals("https://cropscropscrops.bandcamp.com", extractor().getUrl());
     }
 
     @Test
     @Override
     public void testTabs() throws Exception {
-        assertTabsContain(extractor().getTabs(), ChannelTabs.ALBUMS);
+        assertTabsContain(extractor().getTabs(), ChannelTabs.ALBUMS, ChannelTabs.TRACKS);
     }
 
     @Test

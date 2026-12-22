@@ -407,8 +407,7 @@ public final class SoundcloudParsingHelper {
 
         final JsonArray responseCollection = responseObject.getArray("collection");
         for (final Object o : responseCollection) {
-            if (o instanceof JsonObject) {
-                final JsonObject object = (JsonObject) o;
+            if (o instanceof JsonObject object) {
                 collector.commit(new SoundcloudStreamInfoItemExtractor(charts
                         ? object.getObject("track") : object));
             }

@@ -1,5 +1,6 @@
 package org.schabi.newpipe.extractor.services.youtube;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.schabi.newpipe.extractor.ServiceList.YouTube;
 
@@ -188,8 +189,7 @@ class YoutubeChannelTabExtractorTest {
         @Test
         @Override
         public void testRelatedItems() throws Exception {
-            // this channel has no shorts, so an empty page is returned by the playlist extractor
-            assertTrue(extractor().getInitialPage().getItems().isEmpty());
+            assertFalse(extractor().getInitialPage().getItems().isEmpty());
             assertTrue(extractor().getInitialPage().getErrors().isEmpty());
         }
     }
