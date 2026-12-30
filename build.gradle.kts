@@ -11,7 +11,7 @@ plugins {
 allprojects {
     apply(plugin = "java-library")
 
-    version = "v0.27.2"
+    version = "v0.27.3"
 
     tasks.withType<JavaCompile> {
         options.encoding = Charsets.UTF_8.toString()
