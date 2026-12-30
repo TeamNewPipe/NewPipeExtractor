@@ -1,7 +1,7 @@
 {
   "request": {
     "httpMethod": "GET",
-    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/6278c839-18bf-4243-a40d-75e23fb9b978/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5Nzg3OTc1N30.pPIXogyGK-BXK7AdEF0Db4xsHOVh1n-xnw0VrAIntiA",
+    "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/6278c839-18bf-4243-a40d-75e23fb9b978/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5ODY0ODcyOH0.2z8kL2eFestrHwNtWc0nn6QzF_D9LVReaFAl5En8_FU",
     "headers": {
       "Accept-Language": [
         "en-GB, en;q\u003d0.9"
@@ -26,7 +26,7 @@
         "application/json; charset\u003dutf-8"
       ],
       "date": [
-        "Mon, 21 Dec 2026 19:02:37 GMT"
+        "Wed, 30 Dec 2026 16:38:48 GMT"
       ],
       "referrer-policy": [
         "no-referrer"
@@ -41,10 +41,10 @@
         "Origin"
       ],
       "via": [
-        "1.1 476fd70bdb0e3f01a7cdbc322ceae0d8.cloudfront.net (CloudFront)"
+        "1.1 c20b1585cc14f7313af71d342a8c81a4.cloudfront.net (CloudFront)"
       ],
       "x-amz-cf-id": [
-        "f2Gy3LNXxgqpcIXw4iShmR7LQnIkrV_Fq2MqJOn8YHZ31CmNlzFfFw\u003d\u003d"
+        "2KfQtcHwN49ssiGEKJHm1owq22xg-W0dAVQoBNZcK9A6AhKHTrpYKQ\u003d\u003d"
       ],
       "x-amz-cf-pop": [
         "FRA60-P14"
@@ -62,7 +62,7 @@
         "noindex"
       ]
     },
-    "responseBody": "{\"url\":\"https://playback.media-streaming.soundcloud.cloud/c0pKdm873wVA/aac_160k/6278c839-18bf-4243-a40d-75e23fb9b978/playlist.m3u8?expires\u003d1797887187\u0026Policy\u003deyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wbGF5YmFjay5tZWRpYS1zdHJlYW1pbmcuc291bmRjbG91ZC5jbG91ZC9jMHBLZG04NzN3VkEvYWFjXzE2MGsvNjI3OGM4MzktMThiZi00MjQzLWE0MGQtNzVlMjNmYjliOTc4L3BsYXlsaXN0Lm0zdTg~ZXhwaXJlcz0xNzk3ODg3MTg3IiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk3ODgwMTA3fX19XX0_\u0026Signature\u003dgJSRz-Ya7oHq-G3~43-3JxtFBLc0501K7l3E2hTpWc4IZoyQlVZIRIXtukHg33Wnjryk6cEqEDGc42Bgq-9~bIIcyZJdVHCljD92uDuacdt-SsWJO~WpJSa6MyR~5GZoLpweXhyPXyXUa-4TZAHhL89JCa-7TS1n09qWXJceG~ERe7904rlkkAnV8XqSXki4wOkZT5ZDLOJaLmEk3DcIqaKigoiF3ojbra5e2olbF8Z7elFIMCb1NawpZbcTRyULGiERJtVDwavTVdYxSptSeNWFaXJNKEaEqLb6mk1hOHfR2lxvDeEgxc~-2SbD8718nMGe57wfXCT1YL9c3d48cw__\u0026Key-Pair-Id\u003dK34606QXLEIRF3\"}",
-    "latestUrl": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/6278c839-18bf-4243-a40d-75e23fb9b978/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5Nzg3OTc1N30.pPIXogyGK-BXK7AdEF0Db4xsHOVh1n-xnw0VrAIntiA"
+    "responseBody": "{\"url\":\"https://playback.media-streaming.soundcloud.cloud/c0pKdm873wVA/aac_160k/6278c839-18bf-4243-a40d-75e23fb9b978/playlist.m3u8?expires\u003d1798656158\u0026Policy\u003deyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wbGF5YmFjay5tZWRpYS1zdHJlYW1pbmcuc291bmRjbG91ZC5jbG91ZC9jMHBLZG04NzN3VkEvYWFjXzE2MGsvNjI3OGM4MzktMThiZi00MjQzLWE0MGQtNzVlMjNmYjliOTc4L3BsYXlsaXN0Lm0zdTg~ZXhwaXJlcz0xNzk4NjU2MTU4IiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NjQ5MDc4fX19XX0_\u0026Signature\u003dSV2TjP3Nah8UIFcvN5m~DS2bJ-JPV3oTnHAUa0pRqBf449waTzQzb2Z6Oy9JsZ3QJKRdrWiajv9FB2gS2aPKnuRS-VremwKwunly~niSSDfapns3NXB4fhYZqwDkyr-P2ABGYbAcRqZW3MDNytIKumWlqIXQ8FRCOic7TyLcn-5A1hV8X4ugxmwc02FSiAB-x5Q9QPqlS0Iamw0cNRo9ag1GIUeCojiC0K8nr3dOybRQxIr8SpDBssUhUYJahpQneJuoKfXKcL9JPQGck1XkFKo1v6Ds9r8i9Jv2iJzUVphbm663PTMl0apWbU9nkqYiinQh4FGupKdcsUpcjG2okQ__\u0026Key-Pair-Id\u003dK34606QXLEIRF3\"}",
+    "latestUrl": "https://api-v2.soundcloud.com/media/soundcloud:tracks:2457611280/6278c839-18bf-4243-a40d-75e23fb9b978/stream/hls?client_id\u003dwWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t\u0026track_authorization\u003deyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJnZW8iOiJERSIsInN1YiI6IiIsInJpZCI6IjZlZTY1OTA2LTg0YTAtNDhiOC04MWIwLTRkMjExMDMzZWNlOSIsImlhdCI6MTc5ODY0ODcyOH0.2z8kL2eFestrHwNtWc0nn6QzF_D9LVReaFAl5En8_FU"
   }
 }
