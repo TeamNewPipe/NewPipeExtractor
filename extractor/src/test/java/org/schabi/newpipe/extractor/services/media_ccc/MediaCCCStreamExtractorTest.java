@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.schabi.newpipe.extractor.ExtractorAsserts.assertContainsImageUrlInImageCollection;
 import static org.schabi.newpipe.extractor.ServiceList.MediaCCC;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.schabi.newpipe.extractor.InitNewPipeTest;
 import org.schabi.newpipe.extractor.StreamingService;
@@ -29,7 +30,8 @@ import javax.annotation.Nullable;
 public class MediaCCCStreamExtractorTest {
     private static final String BASE_URL = "https://media.ccc.de/v/";
 
-    public static class Gpn18Tmux extends DefaultStreamExtractorTest implements InitNewPipeTest {
+    @Nested
+    public class Gpn18Tmux extends DefaultStreamExtractorTest implements InitNewPipeTest {
         private static final String ID = "gpn18-105-tmux-warum-ein-schwarzes-fenster-am-bildschirm-reicht";
         private static final String URL = BASE_URL + ID;
 
@@ -95,7 +97,8 @@ public class MediaCCCStreamExtractorTest {
         }
     }
 
-    public static class _36c3PrivacyMessaging extends DefaultStreamExtractorTest {
+    @Nested
+    public class _36c3PrivacyMessaging extends DefaultStreamExtractorTest {
         private static final String ID = "36c3-10565-what_s_left_for_private_messaging";
         private static final String URL = BASE_URL + ID;
 
