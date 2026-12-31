@@ -399,6 +399,15 @@ public class StreamInfo extends Info {
         this.thumbnails = thumbnails;
     }
 
+    /**
+     * The original textual date provided by the service. Should be used as a fallback if
+     * {@link #getUploadDate()} isn't provided by the service, or it fails for some reason.
+     *
+     * <p>If the stream is a live stream, {@code null} should be returned.</p>
+     *
+     * @return the original textual date provided by the service, or {@code null}
+     * @see #getUploadDate()
+     */
     public String getTextualUploadDate() {
         return textualUploadDate;
     }
@@ -407,6 +416,14 @@ public class StreamInfo extends Info {
         this.textualUploadDate = textualUploadDate;
     }
 
+    /**
+     * The date this stream was uploaded.
+     *
+     * <p>If the stream is a live stream, {@code null} should be returned.</p>
+     *
+     * @return the upload date of this stream, or {@code null}
+     * @see #getTextualUploadDate()
+     */
     public DateWrapper getUploadDate() {
         return uploadDate;
     }
@@ -428,6 +445,12 @@ public class StreamInfo extends Info {
         this.duration = duration;
     }
 
+    /**
+     * Get the age limit.
+     *
+     * @return the age which limits the content or {@value StreamExtractor#NO_AGE_LIMIT} if there
+     * is no limit
+     */
     public int getAgeLimit() {
         return ageLimit;
     }
@@ -436,6 +459,12 @@ public class StreamInfo extends Info {
         this.ageLimit = ageLimit;
     }
 
+    /**
+     * This is the stream description.
+     *
+     * @return the description of the stream/video or {@link Description#EMPTY_DESCRIPTION} if the
+     * description is empty.
+     */
     public Description getDescription() {
         return description;
     }
@@ -444,6 +473,11 @@ public class StreamInfo extends Info {
         this.description = description;
     }
 
+    /**
+     * The count of how many people have watched the video/listened to the audio stream.
+     *
+     * @return amount of views or -1 if not available
+     */
     public long getViewCount() {
         return viewCount;
     }
@@ -478,6 +512,11 @@ public class StreamInfo extends Info {
         this.dislikeCount = dislikeCount;
     }
 
+    /**
+     * The name of the creator/uploader of the stream.
+     *
+     * @return the name of the creator/uploader of the stream or an empty string
+     */
     public String getUploaderName() {
         return uploaderName;
     }
@@ -486,6 +525,11 @@ public class StreamInfo extends Info {
         this.uploaderName = uploaderName;
     }
 
+    /**
+     * The URL to the page of the creator/uploader of the stream.
+     *
+     * @return the URL to the page of the creator/uploader of the stream or an empty string
+     */
     public String getUploaderUrl() {
         return uploaderUrl;
     }
@@ -494,6 +538,11 @@ public class StreamInfo extends Info {
         this.uploaderUrl = uploaderUrl;
     }
 
+    /**
+     * The image files/profile pictures/avatars of the creator/uploader of the stream.
+     *
+     * @return the avatars of the creator/uploader of the stream or an empty list
+     */
     @Nonnull
     public List<Image> getUploaderAvatars() {
         return uploaderAvatars;
@@ -503,6 +552,12 @@ public class StreamInfo extends Info {
         this.uploaderAvatars = uploaderAvatars;
     }
 
+    /**
+     * Whether the uploader has been verified by the service's provider.
+     *
+     * @return whether the uploader has been verified by the service's provider
+     * or {@code false} if no verification is implemented by the service's provider
+     */
     public boolean isUploaderVerified() {
         return uploaderVerified;
     }
@@ -511,6 +566,12 @@ public class StreamInfo extends Info {
         this.uploaderVerified = uploaderVerified;
     }
 
+    /**
+     * The subscriber count of the uploader.
+     *
+     * @return the subscriber count of the uploader or
+     * {@link StreamExtractor#UNKNOWN_SUBSCRIBER_COUNT} if not available
+     */
     public long getUploaderSubscriberCount() {
         return uploaderSubscriberCount;
     }
@@ -519,6 +580,11 @@ public class StreamInfo extends Info {
         this.uploaderSubscriberCount = uploaderSubscriberCount;
     }
 
+    /**
+     * The name of the stream's sub-channel.
+     *
+     * @return the name of the stream's sub-channel or an empty string
+     */
     public String getSubChannelName() {
         return subChannelName;
     }
@@ -527,6 +593,11 @@ public class StreamInfo extends Info {
         this.subChannelName = subChannelName;
     }
 
+    /**
+     * The URL to the page of the stream's sub-channel.
+     *
+     * @return the URL to the page of the stream's sub-channel or an empty string
+     */
     public String getSubChannelUrl() {
         return subChannelUrl;
     }
@@ -535,6 +606,11 @@ public class StreamInfo extends Info {
         this.subChannelUrl = subChannelUrl;
     }
 
+    /**
+     * The avatars of the stream's sub-channel.
+     *
+     * @return the avatars of the stream's sub-channel or an empty list
+     */
     @Nonnull
     public List<Image> getSubChannelAvatars() {
         return subChannelAvatars;
@@ -544,6 +620,21 @@ public class StreamInfo extends Info {
         this.subChannelAvatars = subChannelAvatars;
     }
 
+    /**
+     * Get all streams this info contains.
+     *
+     * <p>
+     * Streams are returned as the generic {@link Stream} type, and their type (video, audio,
+     * subtitles whether muxed or demuxed) can be filtered by using the type of higher interfaces.
+     * </p>
+     *
+     * <p>
+     * If no stream cannot be extracted if the video/audio content isn't available, an empty list
+     * is returned.
+     * </p>
+     *
+     * @return an unmodifiable list of available streams
+     */
     @Nonnull
     public List<Stream> getStreams() {
         return streams;
@@ -553,6 +644,11 @@ public class StreamInfo extends Info {
         this.streams = streams;
     }
 
+    /**
+     * Should return a list of streams related to the current stream.
+     *
+     * @return a list of info items showing related videos/streams
+     */
     public List<InfoItem> getRelatedItems() {
         return relatedItems;
     }
@@ -561,6 +657,11 @@ public class StreamInfo extends Info {
         this.relatedItems = relatedItems;
     }
 
+    /**
+     * If the original URL contains a timestamp/seek, this returns the represented position.
+     *
+     * @return the timestamp in seconds or 0 when there is no timestamp
+     */
     public long getStartPosition() {
         return startPosition;
     }
@@ -569,6 +670,11 @@ public class StreamInfo extends Info {
         this.startPosition = startPosition;
     }
 
+    /**
+     * The host of the stream (e.g. peertube.cpy.re).
+     *
+     * @return the host of the stream or an empty string
+     */
     public String getHost() {
         return this.host;
     }
@@ -577,6 +683,11 @@ public class StreamInfo extends Info {
         this.host = host;
     }
 
+    /**
+     * The privacy of the stream (e.g. Public, Private, Unlisted…).
+     *
+     * @return the privacy of the stream
+     */
     public StreamExtractor.Privacy getPrivacy() {
         return this.privacy;
     }
@@ -585,6 +696,11 @@ public class StreamInfo extends Info {
         this.privacy = privacy;
     }
 
+    /**
+     * The name of the category of the stream.
+     *
+     * @return the category of the stream or an empty string
+     */
     public String getCategory() {
         return this.category;
     }
@@ -593,6 +709,11 @@ public class StreamInfo extends Info {
         this.category = category;
     }
 
+    /**
+     * The name of the licence of the stream.
+     *
+     * @return the licence of the stream or an empty string
+     */
     public String getLicence() {
         return this.licence;
     }
@@ -601,6 +722,11 @@ public class StreamInfo extends Info {
         this.licence = licence;
     }
 
+    /**
+     * The locale language of the stream.
+     *
+     * @return the locale language of the stream or {@code null}
+     */
     public Locale getLanguageInfo() {
         return this.language;
     }
@@ -609,6 +735,11 @@ public class StreamInfo extends Info {
         this.language = locale;
     }
 
+    /**
+     * The list of tags of the stream.
+     *
+     * @return the list of tags of the stream or an empty list
+     */
     public List<String> getTags() {
         return this.tags;
     }
@@ -621,10 +752,20 @@ public class StreamInfo extends Info {
         this.supportInfo = support;
     }
 
+    /**
+     * The support information of the stream.
+     *
+     * @return the support information of the stream or an empty string
+     */
     public String getSupportInfo() {
         return this.supportInfo;
     }
 
+    /**
+     * The list of stream segments by timestamps for the stream.
+     *
+     * @return the list of segments of the stream or an empty list
+     */
     public List<StreamSegment> getStreamSegments() {
         return streamSegments;
     }
@@ -637,6 +778,11 @@ public class StreamInfo extends Info {
         this.metaInfo = metaInfo;
     }
 
+    /**
+     * Should return a list of frameset objects that contain stream frame previews.
+     *
+     * @return list of preview frames or an empty list if not supported or not found
+     */
     public List<Frameset> getPreviewFrames() {
         return previewFrames;
     }
@@ -645,11 +791,33 @@ public class StreamInfo extends Info {
         this.previewFrames = previewFrames;
     }
 
+    /**
+     * Meta information about the stream.
+     * <p>
+     * This can be information about the stream creator (e.g. if the creator is a public
+     * broadcaster) or further information on the topic (e.g. hints that the video might contain
+     * conspiracy theories or contains information about a current health situation like the
+     * Covid-19 pandemic).
+     * </p>
+     * The meta information often contains links to external sources like Wikipedia or the WHO.
+     *
+     * @return the meta info of the stream or an empty list
+     */
     @Nonnull
     public List<MetaInfo> getMetaInfo() {
         return this.metaInfo;
     }
 
+    /**
+     * Whether the stream is a short-form content.
+     *
+     * <p>
+     * Short-form contents are contents in the style of TikTok, YouTube Shorts, or Instagram Reels
+     * videos.
+     * </p>
+     *
+     * @return whether the stream is a short-form content
+     */
     public boolean isShortFormContent() {
         return shortFormContent;
     }
@@ -658,6 +826,11 @@ public class StreamInfo extends Info {
         this.shortFormContent = isShortFormContent;
     }
 
+    /**
+     * Get the availability of the stream.
+     *
+     * @return the stream's availability
+     */
     @Nonnull
     public ContentAvailability getContentAvailability() {
         return contentAvailability;
@@ -667,6 +840,9 @@ public class StreamInfo extends Info {
         this.contentAvailability = availability;
     }
 
+    /**
+     * @return {@code true} if this stream has a live chat available
+     */
     public boolean hasLiveChat() {
         return liveChat;
     }
@@ -675,6 +851,9 @@ public class StreamInfo extends Info {
         this.liveChat = liveChat;
     }
 
+    /**
+     * @return the live chat continuation token, or {@code null} if not available
+     */
     public String getLiveChatContinuation() {
         return liveChatContinuation;
     }

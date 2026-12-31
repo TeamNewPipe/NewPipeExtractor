@@ -221,9 +221,10 @@ public abstract class StreamExtractor extends Extractor {
 
     /**
      * The subscriber count of the uploader.
-     * If the subscriber count is not implemented, or is unavailable, return <code>-1</code>.
+     * If the subscriber count is not implemented, or is unavailable, return
+     * {@link UNKNOWN_SUBSCRIBER_COUNT}.
      *
-     * @return the subscriber count of the uploader or {@value UNKNOWN_SUBSCRIBER_COUNT} if not
+     * @return the subscriber count of the uploader or {@link UNKNOWN_SUBSCRIBER_COUNT} if not
      * available
      * @throws ParsingException if there was an error while parsing the subscriber count
      */
@@ -248,12 +249,12 @@ public abstract class StreamExtractor extends Extractor {
     }
 
     /**
-     * The Url to the page of the sub-channel of the stream. This must not be a homepage,
-     * but the page offered by the service the extractor handles. This url will be handled by the
+     * The URL to the page of the stream's sub-channel. This must not be a homepage,
+     * but the page offered by the service the extractor handles. This URL will be handled by the
      * {@link ChannelExtractor}, so be sure to implement that one before you return a value here,
-     * otherwise NewPipe will crash if one selects this url.
+     * otherwise NewPipe will crash if one selects this URL.
      *
-     * @return the url to the page of the sub-channel of the stream or an empty String
+     * @return the URL to the page of the stream's sub-channel or an empty String
      */
     @Nonnull
     public String getSubChannelUrl() throws ParsingException {
@@ -261,10 +262,10 @@ public abstract class StreamExtractor extends Extractor {
     }
 
     /**
-     * The name of the sub-channel of the stream.
+     * The name of the stream's sub-channel.
      * If the name is not available you can simply return an empty string.
      *
-     * @return the name of the sub-channel of the stream or an empty String
+     * @return the name of the stream's sub-channel or an empty String
      */
     @Nonnull
     public String getSubChannelName() throws ParsingException {
@@ -272,7 +273,7 @@ public abstract class StreamExtractor extends Extractor {
     }
 
     /**
-     * The avatars of the sub-channel of the stream.
+     * The avatars of the stream's sub-channel.
      *
      * <p>
      * If they are not available in the stream on specific cases, you must return an empty list for
@@ -284,7 +285,7 @@ public abstract class StreamExtractor extends Extractor {
      * implementation.
      * </p>
      *
-     * @return the avatars of the sub-channel of the stream or an empty list (default)
+     * @return the avatars of the stream's sub-channel or an empty list (default)
      * @throws ParsingException if there was an error while parsing the avatars for the sub-channel
      */
     @Nonnull
