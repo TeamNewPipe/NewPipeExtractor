@@ -1,3 +1,6 @@
+// SPDX-Copyright: 2026 NewPipe Extractor contributors <team@newpipe.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package org.schabi.newpipe.extractor.services.youtube.stream;
 
 import org.schabi.newpipe.extractor.stream.StreamingProtocol;
