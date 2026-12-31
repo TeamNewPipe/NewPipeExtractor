@@ -5,20 +5,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.schabi.newpipe.extractor.ExtractorAsserts.assertContainsImageUrlInImageCollection;
 import static org.schabi.newpipe.extractor.ServiceList.MediaCCC;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.schabi.newpipe.extractor.InitNewPipeTest;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.services.DefaultStreamExtractorTest;
 import org.schabi.newpipe.extractor.services.media_ccc.extractors.MediaCCCStreamExtractor;
-import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.StreamExtractor;
 import org.schabi.newpipe.extractor.stream.StreamType;
+import org.schabi.newpipe.extractor.stream.interfaces.base.BaseAudioStream;
+import org.schabi.newpipe.extractor.stream.interfaces.base.BaseMuxedStream;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
@@ -27,7 +30,8 @@ import javax.annotation.Nullable;
 public class MediaCCCStreamExtractorTest {
     private static final String BASE_URL = "https://media.ccc.de/v/";
 
-    public static class Gpn18Tmux extends DefaultStreamExtractorTest implements InitNewPipeTest {
+    @Nested
+    public class Gpn18Tmux extends DefaultStreamExtractorTest implements InitNewPipeTest {
         private static final String ID = "gpn18-105-tmux-warum-ein-schwarzes-fenster-am-bildschirm-reicht";
         private static final String URL = BASE_URL + ID;
 
@@ -52,6 +56,7 @@ public class MediaCCCStreamExtractorTest {
         @Override public long expectedLikeCountAtLeast() { return -1; }
         @Override public long expectedDislikeCountAtLeast() { return -1; }
         @Override public boolean expectedHasRelatedItems() { return false; }
+        @Override public boolean expectedHasVideoStreams() { return false; } // Only muxed video and audio streams are available
         @Override public boolean expectedHasSubtitles() { return false; }
         @Override public boolean expectedHasFrames() { return false; }
         @Override public List<String> expectedTags() { return Arrays.asList("gpn18", "105"); }
@@ -77,25 +82,23 @@ public class MediaCCCStreamExtractorTest {
         }
 
         @Override
-        @Test
-        public void testVideoStreams() throws Exception {
-            super.testVideoStreams();
-            assertEquals(4, extractor().getVideoStreams().size());
+        protected void testMuxedStreams(@Nonnull final List<BaseMuxedStream> muxedStreams) {
+            super.testMuxedStreams(muxedStreams);
+            assertEquals(4, muxedStreams.size());
         }
 
         @Override
-        @Test
-        public void testAudioStreams() throws Exception {
-            super.testAudioStreams();
-            final List<AudioStream> audioStreams = extractor().getAudioStreams();
+        protected void testAudioStreams(@Nonnull final List<BaseAudioStream> audioStreams) {
+            super.testAudioStreams(audioStreams);
             assertEquals(2, audioStreams.size());
             final Locale expectedLocale = Locale.forLanguageTag("deu");
             assertTrue(audioStreams.stream().allMatch(audioStream ->
-                    Objects.equals(audioStream.getAudioLocale(), expectedLocale)));
+                    Objects.equals(audioStream.getLocale(), expectedLocale)));
         }
     }
 
-    public static class _36c3PrivacyMessaging extends DefaultStreamExtractorTest {
+    @Nested
+    public class _36c3PrivacyMessaging extends DefaultStreamExtractorTest {
         private static final String ID = "36c3-10565-what_s_left_for_private_messaging";
         private static final String URL = BASE_URL + ID;
 
@@ -126,7 +129,7 @@ public class MediaCCCStreamExtractorTest {
         @Override public long expectedLikeCountAtLeast() { return -1; }
         @Override public long expectedDislikeCountAtLeast() { return -1; }
         @Override public boolean expectedHasRelatedItems() { return false; }
-        @Override public boolean expectedHasSubtitles() { return false; }
+        @Override public boolean expectedHasVideoStreams() { return false; } // Only muxed video and audio streams are available
         @Override public boolean expectedHasFrames() { return false; }
         @Override public List<String> expectedTags() { return Arrays.asList("36c3", "10565", "2019", "Security", "Main"); }
 
@@ -149,21 +152,18 @@ public class MediaCCCStreamExtractorTest {
         }
 
         @Override
-        @Test
-        public void testVideoStreams() throws Exception {
-            super.testVideoStreams();
-            assertEquals(8, extractor().getVideoStreams().size());
+        protected void testMuxedStreams(@Nonnull final List<BaseMuxedStream> muxedStreams) {
+            super.testMuxedStreams(muxedStreams);
+            assertEquals(7, muxedStreams.size());
         }
 
         @Override
-        @Test
-        public void testAudioStreams() throws Exception {
-            super.testAudioStreams();
-            final List<AudioStream> audioStreams = extractor().getAudioStreams();
+        protected void testAudioStreams(@Nonnull final List<BaseAudioStream> audioStreams) {
+            super.testAudioStreams(audioStreams);
             assertEquals(2, audioStreams.size());
             final Locale expectedLocale = Locale.forLanguageTag("eng");
             assertTrue(audioStreams.stream().allMatch(audioStream ->
-                    Objects.equals(audioStream.getAudioLocale(), expectedLocale)));
+                    Objects.equals(audioStream.getLocale(), expectedLocale)));
         }
 
         @Override
