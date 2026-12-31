@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 
 /**
- * An {@link ManifestStream} implementation supporting URIs.
+ * A {@link ManifestStream} implementation supporting URIs.
  */
 public class UriManifestStream implements ManifestStream {
 

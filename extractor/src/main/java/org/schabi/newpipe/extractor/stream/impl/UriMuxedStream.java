@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * An {@link MuxedStream} implementation supporting URIs.
+ * A {@link MuxedStream} implementation supporting URIs.
  */
 public class UriMuxedStream extends BaseMuxedStreamImpl implements MuxedStream {
 

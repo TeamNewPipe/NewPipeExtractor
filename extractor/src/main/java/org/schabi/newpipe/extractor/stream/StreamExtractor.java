@@ -116,6 +116,7 @@ public abstract class StreamExtractor extends Extractor {
      *
      * @return The description of the stream/video or {@link Description#EMPTY_DESCRIPTION} if the
      * description is empty.
+     * @throws ParsingException if there was an error while parsing the description
      */
     @Nonnull
     public Description getDescription() throws ParsingException {
@@ -154,9 +155,10 @@ public abstract class StreamExtractor extends Extractor {
 
     /**
      * The count of how many people have watched the video/listened to the audio stream.
-     * If the current stream has no view count or its not available simply return -1
+     * If the current stream has no view count or it is not available simply return -1
      *
      * @return amount of views or -1 if not available.
+     * @throws ParsingException if there was an error while parsing the view count
      */
     public long getViewCount() throws ParsingException {
         return -1;
@@ -164,9 +166,10 @@ public abstract class StreamExtractor extends Extractor {
 
     /**
      * The amount of likes a video/audio stream got.
-     * If the current stream has no likes or its not available simply return -1
+     * If the current stream has no likes or it is not available simply return -1
      *
      * @return the amount of likes the stream got or -1 if not available.
+     * @throws ParsingException if there was an error while parsing the like count
      */
     public long getLikeCount() throws ParsingException {
         return -1;
@@ -174,21 +177,23 @@ public abstract class StreamExtractor extends Extractor {
 
     /**
      * The amount of dislikes a video/audio stream got.
-     * If the current stream has no dislikes or its not available simply return -1
+     * If the current stream has no dislikes or it is not available simply return -1
      *
-     * @return the amount of likes the stream got or -1 if not available.
+     * @return the amount of dislikes the stream got or -1 if not available.
+     * @throws ParsingException if there was an error while parsing the dislike count
      */
     public long getDislikeCount() throws ParsingException {
         return -1;
     }
 
     /**
-     * The Url to the page of the creator/uploader of the stream. This must not be a homepage,
-     * but the page offered by the service the extractor handles. This url will be handled by the
+     * The URL to the page of the creator/uploader of the stream. This must not be a homepage,
+     * but the page offered by the service the extractor handles. This URL will be handled by the
      * {@link ChannelExtractor}, so be sure to implement that one before you return a value here,
-     * otherwise NewPipe will crash if one selects this url.
+     * otherwise NewPipe will crash if one selects this URL.
      *
-     * @return the url to the page of the creator/uploader of the stream or an empty string
+     * @return the URL to the page of the creator/uploader of the stream or an empty string
+     * @throws ParsingException if there was an error while parsing the uploader URL
      */
     @Nonnull
     public abstract String getUploaderUrl() throws ParsingException;
@@ -197,7 +202,8 @@ public abstract class StreamExtractor extends Extractor {
      * The name of the creator/uploader of the stream.
      * If the name is not available you can simply return an empty string.
      *
-     * @return the name of the creator/uploader of the stream or an empty tring
+     * @return the name of the creator/uploader of the stream or an empty String
+     * @throws ParsingException if there was an error while parsing the uploader name
      */
     @Nonnull
     public abstract String getUploaderName() throws ParsingException;
@@ -207,6 +213,7 @@ public abstract class StreamExtractor extends Extractor {
      * If there is no verification implemented, return <code>false</code>.
      *
      * @return whether the uploader has been verified by the service's provider
+     * @throws ParsingException if there was an error while parsing the verification status
      */
     public boolean isUploaderVerified() throws ParsingException {
         return false;
@@ -218,6 +225,7 @@ public abstract class StreamExtractor extends Extractor {
      *
      * @return the subscriber count of the uploader or {@value UNKNOWN_SUBSCRIBER_COUNT} if not
      * available
+     * @throws ParsingException if there was an error while parsing the subscriber count
      */
     public long getUploaderSubscriberCount() throws ParsingException {
         return UNKNOWN_SUBSCRIBER_COUNT;
@@ -228,10 +236,11 @@ public abstract class StreamExtractor extends Extractor {
      *
      * <p>
      * If they are not available in the stream on specific cases, you must return an empty list for
-     * these ones, like it is made by default.
+     * these, like it is made by default.
      * </p>
      *
      * @return the avatars of the sub-channel of the stream or an empty list (default)
+     * @throws ParsingException if there was an error while parsing the avatars
      */
     @Nonnull
     public List<Image> getUploaderAvatars() throws ParsingException {
@@ -267,7 +276,7 @@ public abstract class StreamExtractor extends Extractor {
      *
      * <p>
      * If they are not available in the stream on specific cases, you must return an empty list for
-     * these ones, like it is made by default.
+     * these, like it is made by default.
      * </p>
      *
      * <p>
@@ -276,6 +285,7 @@ public abstract class StreamExtractor extends Extractor {
      * </p>
      *
      * @return the avatars of the sub-channel of the stream or an empty list (default)
+     * @throws ParsingException if there was an error while parsing the avatars for the sub-channel
      */
     @Nonnull
     public List<Image> getSubChannelAvatars() throws ParsingException {
@@ -339,22 +349,6 @@ public abstract class StreamExtractor extends Extractor {
     }
 
     /**
-     * @return The result of {@link #getRelatedItems()} if it is a
-     * {@link StreamInfoItemsCollector}, <code>null</code> otherwise
-     * @deprecated Use {@link #getRelatedItems()}. May be removed in a future version.
-     */
-    @Deprecated
-    @Nullable
-    public StreamInfoItemsCollector getRelatedStreams() throws IOException, ExtractionException {
-        final InfoItemsCollector<?, ?> collector = getRelatedItems();
-        if (collector instanceof StreamInfoItemsCollector) {
-            return (StreamInfoItemsCollector) collector;
-        } else {
-            return null;
-        }
-    }
-
-    /**
      * Should return a list of Frameset object that contains preview of stream frames
      *
      * @return list of preview frames or empty list if frames preview is not supported or not found
@@ -377,10 +371,11 @@ public abstract class StreamExtractor extends Extractor {
     //////////////////////////////////////////////////////////////////
     ///  Helper
     //////////////////////////////////////////////////////////////////
+    // region: helper
 
     /**
      * Override this function if the format of timestamp in the url is not the same format as that
-     * from youtube.
+     * from YouTube.
      *
      * @return the time stamp/seek for the video in seconds
      */
@@ -427,7 +422,7 @@ public abstract class StreamExtractor extends Extractor {
     }
 
     /**
-     * The host of the stream (Eg. peertube.cpy.re).
+     * The host of the stream (e.g. peertube.cpy.re).
      * If the host is not available, or if the service doesn't use
      * a federated system, but a centralised system,
      * you can simply return an empty string.
@@ -440,7 +435,7 @@ public abstract class StreamExtractor extends Extractor {
     }
 
     /**
-     * The privacy of the stream (Eg. Public, Private, Unlisted…).
+     * The privacy of the stream (e.g. Public, Private, Unlisted…).
      *
      * @return the privacy of the stream.
      */

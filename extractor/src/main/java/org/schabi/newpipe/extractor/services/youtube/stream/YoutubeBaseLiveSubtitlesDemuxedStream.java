@@ -13,7 +13,7 @@ import java.util.Locale;
 
 /**
  * Base class for subtitles demuxed streams of YouTube livestreams and ended livestreams, which
- * have been not reencoded yet.
+ * have been not re-encoded yet.
  *
  * <p>
  * Instances of this class aren't meant to be built by extractor users, only YouTube extractors.

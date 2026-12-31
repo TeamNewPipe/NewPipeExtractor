@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * An {@link SubtitlesStream} implementation supporting URIs.
+ * A {@link SubtitlesStream} implementation supporting URIs.
  */
 public class UriSubtitlesStream extends BaseSubtitlesStreamImpl implements SubtitlesStream {
 

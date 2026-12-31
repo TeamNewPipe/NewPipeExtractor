@@ -30,7 +30,7 @@ public enum StreamingProtocol {
     HLS,
 
     /**
-     * A custom delivery protocol.
+     * A custom, service specific delivery protocol.
      */
     CUSTOM
 }

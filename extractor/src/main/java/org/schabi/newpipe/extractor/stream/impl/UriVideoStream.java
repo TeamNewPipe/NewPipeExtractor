@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 import java.util.Locale;
 
 /**
- * An {@link VideoStream} implementation supporting URIs.
+ * A {@link VideoStream} implementation supporting URIs.
  */
 public class UriVideoStream extends BaseVideoStreamImpl implements VideoStream {
 
