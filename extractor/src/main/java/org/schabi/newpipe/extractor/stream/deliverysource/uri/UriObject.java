@@ -5,6 +5,7 @@ package org.schabi.newpipe.extractor.stream.deliverysource.uri;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -16,6 +17,9 @@ import java.util.Objects;
  * </p>
  */
 public final class UriObject implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     /**
      * Constant representing the expiration of this URI is not known.
@@ -31,7 +35,7 @@ public final class UriObject implements Serializable {
     private final String uri;
     private final long expirationTimestamp;
     @Nullable
-    private final UriRefresher refresher;
+    private final transient UriRefresher refresher;
 
     /**
      * Construct a new {@link UriObject instance}.

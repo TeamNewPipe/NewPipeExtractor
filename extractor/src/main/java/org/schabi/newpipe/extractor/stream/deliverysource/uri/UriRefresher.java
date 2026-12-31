@@ -3,8 +3,6 @@
 
 package org.schabi.newpipe.extractor.stream.deliverysource.uri;
 
-import java.io.Serializable;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -17,7 +15,7 @@ import javax.annotation.Nullable;
  * instead.
  * </p>
  */
-public interface UriRefresher extends Serializable {
+public interface UriRefresher {
 
     /**
      * Refreshes a URI to a new one, using optionally this URI.
