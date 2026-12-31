@@ -33,8 +33,44 @@ import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper
 public final class YoutubeStreamHelper {
 
     private static final String PLAYER = "player";
+    private static final String SERVICE_INTEGRITY_DIMENSIONS = "serviceIntegrityDimensions";
+    private static final String PO_TOKEN = "poToken";
+    private static final String BASE_YT_DESKTOP_WATCH_URL = "https://www.youtube.com/watch?v=";
 
     private YoutubeStreamHelper() {
+    }
+
+
+    @Nonnull
+    public static JsonObject getWebFullPlayerResponse(
+            @Nonnull final Localization localization,
+            @Nonnull final ContentCountry contentCountry,
+            @Nonnull final String videoId,
+            @Nonnull final String cpn,
+            @Nonnull final PoTokenResult webPoTokenResult,
+            final int signatureTimestamp) throws IOException, ExtractionException {
+        final InnertubeClientRequestInfo innertubeClientRequestInfo =
+                InnertubeClientRequestInfo.ofWebClient();
+        innertubeClientRequestInfo.clientInfo.clientVersion = getClientVersion();
+        innertubeClientRequestInfo.clientInfo.visitorData = webPoTokenResult.visitorData;
+
+        final JsonBuilder<JsonObject> builder = prepareJsonBuilder(localization, contentCountry,
+                innertubeClientRequestInfo, null);
+
+        addVideoIdCpnAndOkChecks(builder, videoId, cpn);
+
+        addPlaybackContext(builder, BASE_YT_DESKTOP_WATCH_URL + videoId, signatureTimestamp);
+
+        addPoToken(builder, webPoTokenResult.playerRequestPoToken);
+
+        final byte[] body = JsonWriter.string(builder.done())
+                .getBytes(StandardCharsets.UTF_8);
+
+        final String url = YOUTUBEI_V1_URL + PLAYER + "?" + DISABLE_PRETTY_PRINT_PARAMETER;
+
+        return JsonUtils.toJsonObject(getValidJsonResponseBody(
+                getDownloader().postWithContentTypeJson(
+                        url, getYouTubeHeaders(), body, localization)));
     }
 
     @Nonnull
@@ -114,5 +150,23 @@ public final class YoutubeStreamHelper {
 
         builder.value(CONTENT_CHECK_OK, true)
                 .value(RACY_CHECK_OK, true);
+    }
+
+    private static void addPlaybackContext(@Nonnull final JsonBuilder<JsonObject> builder,
+                                           @Nonnull final String referer,
+                                           final int signatureTimestamp) {
+        builder.object("playbackContext")
+                .object("contentPlaybackContext")
+                .value("signatureTimestamp", signatureTimestamp)
+                .value("referer", referer)
+                .end()
+                .end();
+    }
+
+    private static void addPoToken(@Nonnull final JsonBuilder<JsonObject> builder,
+                                   @Nonnull final String poToken) {
+        builder.object(SERVICE_INTEGRITY_DIMENSIONS)
+                .value(PO_TOKEN, poToken)
+                .end();
     }
 }

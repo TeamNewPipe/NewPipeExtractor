@@ -156,6 +156,9 @@ public class YoutubeStreamExtractor extends StreamExtractor {
     private static final Pattern EXPIRE_GOOGLEVIDEO_URL_PATH_PATTERN =
             Pattern.compile("/expire/([^/]+)");
 
+    @Nullable
+    private static PoTokenProvider poTokenProvider;
+
     private JsonObject mainPlayerResponse;
     private JsonObject nextResponse;
 
@@ -1249,7 +1252,8 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final Localization localization = getExtractorLocalization();
         final ContentCountry contentCountry = getExtractorContentCountry();
 
-        fetchVisionOsClient(localization, contentCountry, videoId);
+        fetchWebFullClient(localization, contentCountry, videoId);
+//        fetchVisionOsClient(localization, contentCountry, videoId);
         setStreamType();
 
         fetchWebClientMetadataAndSetThumbnails(localization, contentCountry, videoId);
@@ -1366,6 +1370,41 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         playerResponseAndClientInfos.add(new PlayerResponseAndClientInfo(mainPlayerResponse,
                 innertubeClientRequestInfo.clientInfo, innertubeClientRequestInfo.deviceInfo,
                 headers, visionOsCpn, null));
+    }
+
+    private void fetchWebFullClient(
+            @Nonnull final Localization localization,
+            @Nonnull final ContentCountry contentCountry,
+            @Nonnull final String videoId) throws ExtractionException, IOException {
+
+        var html5Cpn = generateContentPlaybackNonce();
+
+        final var poTokenProviderInstance = poTokenProvider;
+        if (poTokenProviderInstance == null) {
+            return; // TODO
+        }
+        final var poTokenResult = poTokenProviderInstance.getWebClientPoToken(videoId);
+        if (poTokenResult == null) {
+            return; // TODO
+        }
+
+        mainPlayerResponse = YoutubeStreamHelper.getWebFullPlayerResponse(
+                localization, contentCountry, videoId, html5Cpn,
+                poTokenResult, YoutubeJavaScriptPlayerManager.getSignatureTimestamp(videoId));
+
+        checkPlayabilityStatus(mainPlayerResponse.getObject(PLAYABILITY_STATUS));
+        if (isPlayerResponseNotValid(mainPlayerResponse, videoId)) {
+            throw new ExtractionException("WEB player response is not valid");
+        }
+
+        final Map<String, List<String>> headers = Map.of("User-Agent",
+                List.of("Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"));
+        final InnertubeClientRequestInfo innertubeClientRequestInfo =
+                InnertubeClientRequestInfo.ofWebClient();
+
+        playerResponseAndClientInfos.add(new PlayerResponseAndClientInfo(mainPlayerResponse,
+                innertubeClientRequestInfo.clientInfo, innertubeClientRequestInfo.deviceInfo,
+                headers, html5Cpn, poTokenResult.streamingDataPoToken));
     }
 
     private void fetchWebClientMetadataAndSetThumbnails(
@@ -1714,13 +1753,13 @@ public class YoutubeStreamExtractor extends StreamExtractor {
      * Note that any provider change will be only applied on the next {@link #fetchPage()} request.
      * </p>
      *
-     * @param poTokenProvider the {@link PoTokenProvider} instance to set, which can be null to
+     * @param thePoTokenProvider the {@link PoTokenProvider} instance to set, which can be null to
      *                        remove a provider already passed
      * @see PoTokenProvider
      */
     @SuppressWarnings("unused")
-    public static void setPoTokenProvider(@Nullable final PoTokenProvider poTokenProvider) {
-        // Nothing to do for now, see why in the Javadoc
+    public static void setPoTokenProvider(@Nullable final PoTokenProvider thePoTokenProvider) {
+        poTokenProvider = thePoTokenProvider;
     }
 
     record PlayerResponseAndClientInfo(
