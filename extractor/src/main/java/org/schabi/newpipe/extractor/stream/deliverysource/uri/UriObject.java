@@ -5,6 +5,7 @@ package org.schabi.newpipe.extractor.stream.deliverysource.uri;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.io.Serializable;
 import java.util.Objects;
 
 /**
@@ -14,7 +15,7 @@ import java.util.Objects;
  * URIs are stored as strings and can be eventually refreshed with a {@link UriRefresher}.
  * </p>
  */
-public final class UriObject {
+public final class UriObject implements Serializable {
 
     /**
      * Constant representing the expiration of this URI is not known.
