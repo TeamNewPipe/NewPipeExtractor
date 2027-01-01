@@ -64,7 +64,7 @@ public final class YoutubeSabrStream extends UriManifestStream implements BaseMu
             @Nonnull final SabrData sabrData,
             @Nullable final String poToken,
             @Nonnull final DeliverySource deliverySource) {
-        super(id, null, deliverySource, StreamingProtocol.SABR);
+        super(id, null, deliverySource, StreamingProtocol.CUSTOM);
         this.audioStreams = audioStreams;
         this.videoStreams = videoStreams;
         this.liveSubtitlesStreams = liveSubtitlesStreams;
