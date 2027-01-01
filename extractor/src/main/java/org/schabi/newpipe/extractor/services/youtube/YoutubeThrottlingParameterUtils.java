@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2027 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package org.schabi.newpipe.extractor.services.youtube;
 
 import static org.schabi.newpipe.extractor.utils.Parser.matchMultiplePatterns;
@@ -130,7 +133,7 @@ final class YoutubeThrottlingParameterUtils {
         // Assert the extracted deobfuscation function is valid
         JavaScript.compileOrThrow(deobfuscationFunction);
 
-        return buildHelperFunction(javaScriptPlayerCode, deobfuscationFunction);
+        return buildHelperFunction(javaScriptPlayerCode, functionName);
     }
 
     /**

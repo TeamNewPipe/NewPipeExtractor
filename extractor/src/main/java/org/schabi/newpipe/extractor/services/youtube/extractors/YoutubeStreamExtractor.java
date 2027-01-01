@@ -30,10 +30,10 @@ import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.VIDEO_ID;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.fixThumbnailUrl;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.generateContentPlaybackNonce;
+import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getClientVersion;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getImagesFromThumbnailsArray;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getJsonPostResponse;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getTextFromObject;
-import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.getVisionOsUserAgent;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.prepareDesktopJsonBuilder;
 import static org.schabi.newpipe.extractor.services.youtube.extractors.ItagUtils.getItagDataFromAudioFormat;
 import static org.schabi.newpipe.extractor.services.youtube.extractors.ItagUtils.getItagDataFromVideoFormat;
@@ -56,8 +56,8 @@ import org.schabi.newpipe.extractor.exceptions.GeographicRestrictionException;
 import org.schabi.newpipe.extractor.exceptions.PaidContentException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.exceptions.PrivateContentException;
-import org.schabi.newpipe.extractor.exceptions.YoutubeMusicPremiumContentException;
 import org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException;
+import org.schabi.newpipe.extractor.exceptions.YoutubeMusicPremiumContentException;
 import org.schabi.newpipe.extractor.linkhandler.LinkHandler;
 import org.schabi.newpipe.extractor.localization.ContentCountry;
 import org.schabi.newpipe.extractor.localization.DateWrapper;
@@ -66,6 +66,7 @@ import org.schabi.newpipe.extractor.localization.TimeAgoParser;
 import org.schabi.newpipe.extractor.localization.TimeAgoPatternsManager;
 import org.schabi.newpipe.extractor.services.youtube.InnertubeClientRequestInfo;
 import org.schabi.newpipe.extractor.services.youtube.PoTokenProvider;
+import org.schabi.newpipe.extractor.services.youtube.PoTokenResult;
 import org.schabi.newpipe.extractor.services.youtube.YoutubeJavaScriptPlayerManager;
 import org.schabi.newpipe.extractor.services.youtube.YoutubeMetaInfoHelper;
 import org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper;
@@ -95,6 +96,7 @@ import org.schabi.newpipe.extractor.stream.interfaces.base.BaseSubtitlesStream;
 import org.schabi.newpipe.extractor.stream.mediaformat.AudioMediaFormat;
 import org.schabi.newpipe.extractor.stream.mediaformat.SubtitlesMediaFormat;
 import org.schabi.newpipe.extractor.stream.mediaformat.VideoMediaFormat;
+import org.schabi.newpipe.extractor.utils.ExtractorLogger;
 import org.schabi.newpipe.extractor.utils.JsonUtils;
 import org.schabi.newpipe.extractor.utils.LocaleCompat;
 import org.schabi.newpipe.extractor.utils.Pair;
@@ -121,6 +123,8 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class YoutubeStreamExtractor extends StreamExtractor {
+
+    private static final String TAG = YoutubeStreamExtractor.class.getSimpleName();
 
     private static final String PREMIERED = "Premiered ";
     private static final String PREMIERED_ON = "Premiered on ";
@@ -1010,7 +1014,19 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         playerResponseAndClientInfos.forEach(playerResponseAndClientInfo -> {
             final JsonObject streamingData =
                     playerResponseAndClientInfo.playerResponse.getObject(STREAMING_DATA);
-            final String sabrStreamingUrl = streamingData.getString("serverAbrStreamingUrl");
+            String url = streamingData.getString("serverAbrStreamingUrl");
+            if (!isNullOrEmpty(url)) {
+                try {
+                    url = YoutubeJavaScriptPlayerManager
+                            .getUrlWithThrottlingParameterDeobfuscated(videoId, url);
+                } catch (final ParsingException e) {
+                    ExtractorLogger.w(TAG,
+                            "Could not deobfuscate the n parameter of the SABR streaming URL, "
+                                    + "disabling SABR for this video", e);
+                    url = null;
+                }
+            }
+            final String sabrStreamingUrl = url;
 
             // These variables can't be initialized with null and modified to non-null values if
             // SABR data is not null due to the lambdas below, to avoid creating new variables, use
@@ -1253,7 +1269,6 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         final ContentCountry contentCountry = getExtractorContentCountry();
 
         fetchWebFullClient(localization, contentCountry, videoId);
-//        fetchVisionOsClient(localization, contentCountry, videoId);
         setStreamType();
 
         fetchWebClientMetadataAndSetThumbnails(localization, contentCountry, videoId);
@@ -1348,49 +1363,31 @@ public class YoutubeStreamExtractor extends StreamExtractor {
         throw new ContentNotAvailableException("Got error " + status + ": \"" + reason + "\"");
     }
 
-    private void fetchVisionOsClient(@Nonnull final Localization localization,
-                                     @Nonnull final ContentCountry contentCountry,
-                                     @Nonnull final String videoId) throws IOException,
-            ExtractionException {
-        final String visionOsCpn = generateContentPlaybackNonce();
-
-        mainPlayerResponse = YoutubeStreamHelper.getVisionOsPlayerResponse(contentCountry,
-                localization, videoId, visionOsCpn);
-
-        checkPlayabilityStatus(mainPlayerResponse.getObject(PLAYABILITY_STATUS));
-        if (isPlayerResponseNotValid(mainPlayerResponse, videoId)) {
-            throw new ExtractionException("VISIONOS player response is not valid");
-        }
-
-        final Map<String, List<String>> headers = Map.of("User-Agent",
-                List.of(getVisionOsUserAgent(localization)));
-        final InnertubeClientRequestInfo innertubeClientRequestInfo =
-                InnertubeClientRequestInfo.ofVisionOsClient();
-
-        playerResponseAndClientInfos.add(new PlayerResponseAndClientInfo(mainPlayerResponse,
-                innertubeClientRequestInfo.clientInfo, innertubeClientRequestInfo.deviceInfo,
-                headers, visionOsCpn, null));
-    }
-
     private void fetchWebFullClient(
             @Nonnull final Localization localization,
             @Nonnull final ContentCountry contentCountry,
             @Nonnull final String videoId) throws ExtractionException, IOException {
 
-        var html5Cpn = generateContentPlaybackNonce();
+        final var html5Cpn = generateContentPlaybackNonce();
 
-        final var poTokenProviderInstance = poTokenProvider;
-        if (poTokenProviderInstance == null) {
-            return; // TODO
-        }
-        final var poTokenResult = poTokenProviderInstance.getWebClientPoToken(videoId);
-        if (poTokenResult == null) {
-            return; // TODO
-        }
+        // The poToken is optional: if no provider has been registered, or if the provider cannot
+        // mint one for this video, the player request is still performed, just without a poToken.
+        // Returning early here would leave mainPlayerResponse unset and make setStreamType()
+        // throw a NullPointerException.
+        final PoTokenResult poTokenResult = poTokenProvider == null
+                ? null
+                : poTokenProvider.getWebClientPoToken(videoId);
+
+        // Resolved once, so that the player request and the streams built from its response
+        // (including SabrData) all use the version the poToken was generated for
+        final String clientVersion = poTokenResult != null && poTokenResult.clientVersion != null
+                ? poTokenResult.clientVersion
+                : getClientVersion();
 
         mainPlayerResponse = YoutubeStreamHelper.getWebFullPlayerResponse(
                 localization, contentCountry, videoId, html5Cpn,
-                poTokenResult, YoutubeJavaScriptPlayerManager.getSignatureTimestamp(videoId));
+                poTokenResult, clientVersion,
+                YoutubeJavaScriptPlayerManager.getSignatureTimestamp(videoId));
 
         checkPlayabilityStatus(mainPlayerResponse.getObject(PLAYABILITY_STATUS));
         if (isPlayerResponseNotValid(mainPlayerResponse, videoId)) {
@@ -1401,10 +1398,12 @@ public class YoutubeStreamExtractor extends StreamExtractor {
                 List.of("Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"));
         final InnertubeClientRequestInfo innertubeClientRequestInfo =
                 InnertubeClientRequestInfo.ofWebClient();
+        innertubeClientRequestInfo.clientInfo.clientVersion = clientVersion;
 
         playerResponseAndClientInfos.add(new PlayerResponseAndClientInfo(mainPlayerResponse,
                 innertubeClientRequestInfo.clientInfo, innertubeClientRequestInfo.deviceInfo,
-                headers, html5Cpn, poTokenResult.streamingDataPoToken));
+                headers, html5Cpn,
+                poTokenResult == null ? null : poTokenResult.streamingDataPoToken));
     }
 
     private void fetchWebClientMetadataAndSetThumbnails(
@@ -1732,11 +1731,6 @@ public class YoutubeStreamExtractor extends StreamExtractor {
      * Set the {@link PoTokenProvider} instance to be used for fetching {@code poToken}s.
      *
      * <p>
-     * <b>This method currently doesn't do anything, as the extractor doesn't use any client
-     * supporting poTokens until SABR support is added to the extractor.</b>
-     * </p>
-     *
-     * <p>
      * This method allows setting an implementation of {@link PoTokenProvider} which will be used
      * to obtain poTokens required for YouTube player requests and streaming URLs. These tokens
      * are used by YouTube to verify the integrity of the user's device or browser and are required
@@ -1757,7 +1751,6 @@ public class YoutubeStreamExtractor extends StreamExtractor {
      *                        remove a provider already passed
      * @see PoTokenProvider
      */
-    @SuppressWarnings("unused")
     public static void setPoTokenProvider(@Nullable final PoTokenProvider thePoTokenProvider) {
         poTokenProvider = thePoTokenProvider;
     }

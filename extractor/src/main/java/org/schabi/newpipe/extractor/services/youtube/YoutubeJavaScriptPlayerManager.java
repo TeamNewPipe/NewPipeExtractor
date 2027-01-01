@@ -247,9 +247,11 @@ public final class YoutubeJavaScriptPlayerManager {
                 throttlingDeobfFuncExtractionEx = e;
                 throw e;
             } catch (final Exception e) {
+                // Wrap unchecked exceptions (such as the Rhino ones), so that callers handling
+                // ParsingException can fall back on the first failure too
                 throttlingDeobfFuncExtractionEx = new ParsingException(
                         "Could not get throttling parameter deobfuscation JavaScript function", e);
-                throw e;
+                throw throttlingDeobfFuncExtractionEx;
             }
         }
 

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package org.schabi.newpipe.extractor.services.youtube;
 
 import javax.annotation.Nonnull;
@@ -35,6 +38,12 @@ public final class PoTokenResult {
     public final String streamingDataPoToken;
 
     /**
+     * The client version the tokens were generated for, or null to use the extractor's own.
+     */
+    @Nullable
+    public final String clientVersion;
+
+    /**
      * Construct a {@link PoTokenResult} instance.
      *
      * @param visitorData          see {@link #visitorData}
@@ -45,8 +54,16 @@ public final class PoTokenResult {
     public PoTokenResult(@Nonnull final String visitorData,
                          @Nonnull final String playerRequestPoToken,
                          @Nullable final String streamingDataPoToken) {
+        this(visitorData, playerRequestPoToken, streamingDataPoToken, null);
+    }
+
+    public PoTokenResult(@Nonnull final String visitorData,
+                         @Nonnull final String playerRequestPoToken,
+                         @Nullable final String streamingDataPoToken,
+                         @Nullable final String clientVersion) {
         this.visitorData = Objects.requireNonNull(visitorData);
         this.playerRequestPoToken = Objects.requireNonNull(playerRequestPoToken);
         this.streamingDataPoToken = streamingDataPoToken;
+        this.clientVersion = clientVersion;
     }
 }
