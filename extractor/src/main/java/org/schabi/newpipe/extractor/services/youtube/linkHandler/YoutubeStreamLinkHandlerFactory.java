@@ -1,3 +1,4 @@
+
 /*
  * Created by Christian Schabesberger on 02.02.16.
  *
@@ -25,11 +26,15 @@ import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.isYoutubeServiceURL;
 import static org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper.isYoutubeURL;
 
+import org.schabi.newpipe.extractor.exceptions.ExtractionException;
 import org.schabi.newpipe.extractor.exceptions.FoundAdException;
 import org.schabi.newpipe.extractor.exceptions.ParsingException;
 import org.schabi.newpipe.extractor.linkhandler.LinkHandlerFactory;
+import org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper;
+import org.schabi.newpipe.extractor.NewPipe;
 import org.schabi.newpipe.extractor.utils.Utils;
 
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -163,6 +168,19 @@ public final class YoutubeStreamLinkHandlerFactory extends LinkHandlerFactory {
 
                     final String viewQueryValue = Utils.getQueryValue(decodedURL, "v");
                     return assertIsId(viewQueryValue);
+                }
+                if (host.equalsIgnoreCase("music.youtube.com")) {
+                    final String viewQueryValue = Utils.getQueryValue(url, "v");
+
+                    if (NewPipe.getDownloader() == null) {
+                        return assertIsId(viewQueryValue);
+                    }
+
+                    try {
+                        return YoutubeParsingHelper.resolveMusicUrl(urlString);
+                    } catch (final IOException | ExtractionException e) {
+                        throw new ParsingException("Could not resolve YouTube Music URL", e);
+                    }
                 }
 
                 final String maybeId = getIdFromSubpathsInPath(path);

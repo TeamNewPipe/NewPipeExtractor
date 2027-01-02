@@ -687,4 +687,19 @@ public class YoutubeStreamExtractorDefaultTest {
                     }));
         }
     }
+
+    public static class YoutubeMusicRedirectTest extends DefaultSimpleExtractorTest<StreamExtractor>
+        implements InitYoutubeTest {
+
+        @Override
+        protected StreamExtractor createExtractor() throws Exception {
+            return YouTube.getStreamExtractor(
+                    "https://music.youtube.com/watch?v=IR_zWQqbzAM");
+        }
+
+        @Test
+        void testRedirectedVideoCanBeFetched() throws Exception {
+            assertNotNull(extractor().getName());
+        }
+    }
 }

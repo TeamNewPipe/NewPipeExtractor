@@ -1014,6 +1014,46 @@ public final class YoutubeParsingHelper {
         return responseBody;
     }
 
+    public static String resolveMusicUrl(final String url)
+            throws IOException, ExtractionException {
+        // @formatter:off
+        final byte[] body = JsonWriter.string()
+                .object()
+                    .object("context")
+                        .object("client")
+                            .value("clientName", "WEB_REMIX")
+                            .value("clientVersion", getYoutubeMusicClientVersion())
+                            .value("hl", "en-GB")
+                            .value("gl", ContentCountry.DEFAULT.getCountryCode())
+                            .value("platform", "DESKTOP")
+                            .value("utcOffsetMinutes", 0)
+                        .end()
+                        .object("request")
+                            .array("internalExperimentFlags")
+                            .end()
+                            .value("useSsl", true)
+                        .end()
+                        .object("user")
+                            .value("lockedSafetyMode", false)
+                        .end()
+                    .end()
+                    .value("url", url)
+                .end()
+                .done()
+                .getBytes(StandardCharsets.UTF_8);
+        // @formatter:on
+
+        final JsonObject jsonResponse = JsonUtils.toJsonObject(getValidJsonResponseBody(
+                getDownloader().postWithContentTypeJson(
+                        "https://music.youtube.com/youtubei/v1/navigation/resolve_url?"
+                                + DISABLE_PRETTY_PRINT_PARAMETER,
+                        getYoutubeMusicHeaders(), body, Localization.DEFAULT)));
+
+        return jsonResponse.getObject("endpoint")
+                .getObject("watchEndpoint")
+                .getString("videoId");
+    }
+
     public static JsonObject getJsonPostResponse(@Nonnull final String endpoint,
                                                  final byte[] body,
                                                  @Nonnull final Localization localization)
